@@ -1,0 +1,3536 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f6f0e1">
+<title>竹蜻蜓工坊 · 一片会飞的竹叶</title>
+<meta name="description" content="给孩子的竹蜻蜓工坊：拆开看结构、自己设计叶片、按住搓一搓试飞、一次只改一个参数做实验，再把 1:1 图纸打印出来真做一只。单文件离线可玩。">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='15' fill='%23f6f0e1'/><path d='M32 8c9 0 16 7 16 16 0 12-9 21-16 31-7-10-16-19-16-31C16 15 23 8 32 8Z' fill='%236d8e4f'/><path d='M32 12v36M32 26l9-7M32 34l-9-7' stroke='%23f6f0e1' stroke-width='2.4' stroke-linecap='round' fill='none'/></svg>">
+<style>
+:root{
+  color-scheme:light;
+  --paper:#f6f0e1;
+  --paper-2:#efe5cf;
+  --paper-3:#e5d7ba;
+  --cream:#fffdf4;
+  --ink:#2c3a2a;
+  --ink-2:#4d5b45;
+  --muted:#7b856d;
+  --faint:#9fa991;
+  --bamboo:#6d8e4f;
+  --bamboo-d:#405a34;
+  --bamboo-l:#aec78c;
+  --bamboo-wash:#e7edd8;
+  --sap:#d9b45f;
+  --sap-d:#b58a3b;
+  --clay:#c76a43;
+  --clay-d:#9f4f2e;
+  --sky:#d8ece5;
+  --sky-2:#b6dcd2;
+  --sky-d:#5f9e92;
+  --line:rgba(44,58,42,.16);
+  --line-s:rgba(44,58,42,.085);
+  --line-m:rgba(44,58,42,.24);
+  --shadow-s:0 1px 2px rgba(44,58,42,.08), 0 8px 16px -12px rgba(44,58,42,.26);
+  --shadow-m:0 2px 4px rgba(44,58,42,.06), 0 22px 40px -28px rgba(44,58,42,.38);
+  --shadow-l:0 34px 64px -42px rgba(44,58,42,.55);
+  --r-s:10px; --r-m:16px; --r-l:24px; --r-xl:30px;
+  --rail-h:66px;
+  --sans:"PingFang SC","HarmonyOS Sans SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",system-ui,-apple-system,sans-serif;
+  --round:"Yuanti SC","YouYuan","Hiragino Sans GB","PingFang SC","Microsoft YaHei",sans-serif;
+  --hand:"Kaiti SC","STKaiti","KaiTi","FangSong","Songti SC",serif;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Songti SC","Noto Serif SC",serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{
+  min-height:100vh; min-height:100dvh;
+  font-family:var(--sans); font-size:15px; line-height:1.6; color:var(--ink);
+  background:
+    radial-gradient(900px 620px at 6% -12%, rgba(217,180,95,.30), transparent 62%),
+    radial-gradient(760px 700px at 102% -4%, rgba(109,142,79,.17), transparent 58%),
+    radial-gradient(900px 500px at 50% 110%, rgba(199,106,67,.10), transparent 62%),
+    linear-gradient(180deg,#f9f4e7 0%,#f4ebd9 52%,#f7f1e3 100%);
+  background-attachment:fixed;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+  overflow:hidden;
+}
+body.modal-open{overflow:hidden}
+body::before{
+  content:""; position:fixed; inset:0; z-index:0; pointer-events:none; opacity:.05;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='170' height='170'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='170' height='170' filter='url(%23n)' opacity='.7'/%3E%3C/svg%3E");
+  mix-blend-mode:multiply;
+}
+body::after{
+  content:""; position:fixed; inset:0; z-index:0; pointer-events:none; opacity:.22;
+  background-image:linear-gradient(rgba(64,90,52,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(64,90,52,.08) 1px,transparent 1px);
+  background-size:26px 26px;
+  mask-image:radial-gradient(120% 100% at 50% 0%,#000 20%,transparent 78%);
+  -webkit-mask-image:radial-gradient(120% 100% at 50% 0%,#000 20%,transparent 78%);
+}
+::selection{background:rgba(109,142,79,.26);color:var(--ink)}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;touch-action:manipulation}
+button:disabled{cursor:not-allowed;opacity:.55}
+input{font:inherit}
+a{color:inherit}
+svg{display:block}
+:focus-visible{outline:2px solid var(--clay);outline-offset:3px;border-radius:8px}
+[hidden]{display:none!important}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+/* ---------------- 顶部工作台横梁 ---------------- */
+.rail{
+  position:relative; z-index:40;
+  height:var(--rail-h); padding:0 20px;
+  display:grid; grid-template-columns:auto 1fr auto; align-items:center; gap:18px;
+  border-bottom:1px solid var(--line);
+  background:linear-gradient(180deg,rgba(255,253,244,.94),rgba(250,244,231,.84));
+  backdrop-filter:blur(14px) saturate(1.05); -webkit-backdrop-filter:blur(14px) saturate(1.05);
+  box-shadow:0 1px 0 rgba(255,255,255,.7), 0 18px 30px -30px rgba(44,58,42,.5);
+}
+.back{
+  display:inline-flex; align-items:center; gap:6px; height:32px; padding:0 11px;
+  border:1px solid var(--line); border-radius:999px; background:rgba(255,253,244,.7);
+  color:var(--muted); text-decoration:none; font-size:11.5px; letter-spacing:.04em;
+  transition:border-color .2s,background .2s,color .2s,transform .2s; white-space:nowrap;
+}
+.back:hover{border-color:var(--line-m); background:var(--cream); color:var(--ink); transform:translateX(-1px)}
+.brand{display:flex; align-items:center; gap:11px; min-width:0; justify-self:start}
+.brand-mark{
+  width:42px; height:42px; flex:none; border-radius:50%;
+  display:grid; place-items:center;
+  background:radial-gradient(circle at 34% 26%,#fffdf1,#e8eed8 58%,#cfdcb5);
+  border:1px solid rgba(64,90,52,.28);
+  box-shadow:inset 0 1px 0 #fff, 0 6px 14px -8px rgba(64,90,52,.55);
+}
+.brand-mark svg{width:25px;height:29px;transform:rotate(-8deg)}
+.brand h1{
+  margin:0; font-family:var(--round); font-weight:800; font-size:20px; letter-spacing:.1em;
+  color:var(--bamboo-d); white-space:nowrap; line-height:1.15;
+}
+.brand .en{
+  margin-top:2px; font-family:var(--serif); font-style:italic; font-size:8.5px;
+  letter-spacing:.2em; color:var(--faint); text-transform:uppercase; white-space:nowrap;
+}
+.stations{
+  display:flex; align-items:center; justify-content:center; gap:3px;
+  justify-self:center; min-width:0; max-width:100%;
+  padding:4px; border:1px solid var(--line); border-radius:999px;
+  background:rgba(255,253,244,.6);
+  box-shadow:inset 0 1px 3px rgba(44,58,42,.05);
+}
+.station{
+  display:inline-flex; align-items:center; gap:7px; height:36px; padding:0 14px 0 11px;
+  border-radius:999px; color:var(--ink-2); white-space:nowrap;
+  transition:background .25s,color .25s,box-shadow .25s,transform .2s;
+}
+.station i{
+  font-family:var(--serif); font-style:italic; font-size:10.5px; letter-spacing:.05em;
+  color:var(--faint); font-variant-numeric:oldstyle-nums;
+}
+.station span{font-size:12.5px; letter-spacing:.08em; font-weight:600}
+.station:hover{background:var(--bamboo-wash); color:var(--bamboo-d)}
+.station[aria-current="page"]{
+  background:linear-gradient(160deg,#7e9c5c,#5c7a41); color:#fffdf0;
+  box-shadow:0 4px 10px -5px rgba(64,90,52,.75), inset 0 1px 0 rgba(255,255,255,.24);
+}
+.station[aria-current="page"] i{color:rgba(255,253,240,.65)}
+.rail-tools{display:flex; align-items:center; gap:6px; justify-self:end}
+.tool{
+  display:inline-flex; align-items:center; justify-content:center; gap:6px;
+  height:34px; min-width:34px; padding:0 10px; border-radius:999px;
+  border:1px solid var(--line); background:rgba(255,253,244,.72);
+  color:var(--ink-2); font-size:11.5px; letter-spacing:.03em;
+  transition:border-color .2s,background .2s,color .2s;
+}
+.tool:hover{border-color:var(--line-m); background:var(--cream); color:var(--ink)}
+.tool svg{width:16px;height:16px}
+.tool b{font-family:var(--serif); font-weight:600; font-style:italic; color:var(--clay-d); font-variant-numeric:tabular-nums}
+.tool.stamps{padding:0 11px}
+
+/* ---------------- 主区域 ---------------- */
+.app{position:relative; z-index:2; height:calc(100vh - var(--rail-h)); height:calc(100dvh - var(--rail-h)); min-height:0}
+.view{
+  display:none; height:100%; padding:16px 20px 20px;
+  grid-template-columns:minmax(0,1fr) 376px; gap:18px;
+}
+.view.on{display:grid; animation:viewIn .45s cubic-bezier(.22,1,.36,1)}
+@keyframes viewIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.stage{
+  position:relative; min-width:0; min-height:0; overflow:hidden; isolation:isolate;
+  border:1px solid var(--line); border-radius:var(--r-xl);
+  background:linear-gradient(160deg,#fffdf6,#f6efdf);
+  box-shadow:inset 0 1px 0 #fff, var(--shadow-m);
+}
+.panel{
+  position:relative; min-height:0; overflow:auto; overscroll-behavior:contain;
+  padding:22px 22px 26px; border:1px solid var(--line); border-radius:var(--r-l);
+  background:linear-gradient(180deg,rgba(255,253,244,.94),rgba(250,245,233,.9));
+  box-shadow:inset 0 1px 0 #fff, var(--shadow-s);
+  scrollbar-width:thin; scrollbar-color:rgba(64,90,52,.28) transparent;
+}
+.panel::-webkit-scrollbar{width:9px}
+.panel::-webkit-scrollbar-thumb{background:rgba(64,90,52,.22);border:3px solid transparent;background-clip:content-box;border-radius:99px}
+.panel::-webkit-scrollbar-track{background:transparent}
+.panel-head{display:flex; align-items:flex-start; gap:12px; margin-bottom:6px}
+.panel-no{
+  flex:none; width:34px; height:34px; margin-top:2px; display:grid; place-items:center;
+  border:1.5px solid var(--line-m); border-radius:50%;
+  font-family:var(--serif); font-style:italic; font-size:14px; color:var(--bamboo-d);
+  background:var(--bamboo-wash); box-shadow:inset 0 1px 0 #fff;
+}
+.panel-head h2{
+  font-family:var(--round); font-weight:800; font-size:21px; letter-spacing:.08em;
+  color:var(--ink); line-height:1.25;
+}
+.panel-head .en{
+  margin-top:2px; font-family:var(--serif); font-style:italic; font-size:10px;
+  letter-spacing:.16em; text-transform:uppercase; color:var(--faint);
+}
+.panel-lead{
+  margin:10px 0 16px; font-family:var(--hand); font-size:15.5px; line-height:1.75; color:var(--ink-2);
+}
+.panel-lead em{font-style:normal; background:linear-gradient(transparent 62%,rgba(217,180,95,.5) 62%); padding:0 1px}
+.panel .foot-cta{margin-top:16px; display:flex; gap:8px; flex-wrap:wrap}
+
+/* ---------------- 共用小件 ---------------- */
+.section-label{
+  display:flex; align-items:center; gap:9px; margin:18px 0 10px;
+  font-size:10.5px; letter-spacing:.16em; text-transform:uppercase; color:var(--muted);
+}
+.section-label::after{content:""; flex:1; height:1px; background:var(--line-s)}
+.section-label b{font-weight:700; color:var(--ink-2); letter-spacing:.12em; font-size:10.5px}
+.hand{font-family:var(--hand)}
+.muted{color:var(--muted)}
+.small{font-size:12px; line-height:1.65}
+
+.btn{
+  display:inline-flex; align-items:center; justify-content:center; gap:8px;
+  min-height:40px; padding:0 15px; border-radius:12px;
+  border:1.5px solid var(--line-m); background:var(--cream); color:var(--ink);
+  font-size:13px; font-weight:600; letter-spacing:.03em;
+  box-shadow:0 3px 0 rgba(44,58,42,.14), var(--shadow-s);
+  transition:transform .16s,box-shadow .16s,background .2s,border-color .2s,color .2s;
+  text-decoration:none;
+}
+.btn:hover{background:#fff; border-color:var(--bamboo); transform:translateY(-1px)}
+.btn:active{transform:translateY(2px); box-shadow:0 0 0 rgba(0,0,0,0), inset 0 1px 3px rgba(44,58,42,.12)}
+.btn svg{width:17px;height:17px;flex:none}
+.btn.primary{
+  background:linear-gradient(160deg,#7e9c5c,#5b7940); border-color:#4c6837; color:#fffdf0;
+  box-shadow:0 3px 0 #3c552c, 0 14px 22px -16px rgba(64,90,52,.8);
+}
+.btn.primary:hover{background:linear-gradient(160deg,#88a765,#62824a); border-color:#4c6837}
+.btn.clay{
+  background:linear-gradient(160deg,#d47b52,#b85c36); border-color:#a34e2d; color:#fff9ee;
+  box-shadow:0 3px 0 #8d4326, 0 14px 22px -16px rgba(159,79,46,.7);
+}
+.btn.clay:hover{background:linear-gradient(160deg,#dd8860,#c2653d)}
+.btn.ghost{box-shadow:none; background:transparent; border-color:var(--line); color:var(--muted)}
+.btn.ghost:hover{background:var(--bamboo-wash); color:var(--bamboo-d); border-color:var(--bamboo-l)}
+.btn.wide{width:100%}
+.btn.sm{min-height:33px; padding:0 11px; font-size:12px; border-radius:9px}
+.btn.lg{min-height:52px; font-size:15px; border-radius:14px}
+.btn[aria-pressed="true"]{background:var(--bamboo-wash); border-color:var(--bamboo); color:var(--bamboo-d)}
+
+.tag{
+  display:inline-flex; align-items:center; gap:6px; padding:4px 9px;
+  border:1px solid var(--line); border-radius:999px; background:rgba(255,253,244,.8);
+  font-size:10.5px; letter-spacing:.07em; color:var(--muted); white-space:nowrap;
+}
+.tag b{color:var(--ink-2); font-weight:600}
+.tag.clay{border-color:rgba(199,106,67,.3); background:rgba(199,106,67,.09); color:var(--clay-d)}
+.tag.bamboo{border-color:rgba(109,142,79,.32); background:var(--bamboo-wash); color:var(--bamboo-d)}
+
+.note-card{
+  position:relative; margin-top:14px; padding:13px 14px 13px 16px;
+  border:1px dashed rgba(64,90,52,.3); border-radius:var(--r-m);
+  background:rgba(255,253,244,.75);
+  font-family:var(--hand); font-size:14px; line-height:1.72; color:var(--ink-2);
+}
+.note-card::before{
+  content:"✎"; position:absolute; right:10px; bottom:6px;
+  font-family:var(--serif); font-size:15px; color:rgba(64,90,52,.35); transform:rotate(-8deg);
+}
+.note-card b{font-weight:700; color:var(--ink); font-family:var(--sans); font-size:13.5px}
+.note-card .k{font-family:var(--sans); font-size:12px; color:var(--bamboo-d); background:var(--bamboo-wash); padding:0 4px; border-radius:4px}
+
+.tape{
+  position:absolute; width:78px; height:23px; z-index:3; pointer-events:none;
+  background:linear-gradient(180deg,rgba(240,221,158,.72),rgba(229,203,128,.62));
+  border-left:1px dashed rgba(255,255,255,.5); border-right:1px dashed rgba(255,255,255,.5);
+  box-shadow:0 2px 6px -3px rgba(44,58,42,.4);
+  clip-path:polygon(2% 0,98% 4%,100% 96%,0 100%);
+  opacity:.9;
+}
+.stage-tag{
+  position:absolute; left:18px; top:16px; z-index:4;
+  display:flex; align-items:center; gap:9px; padding:7px 13px 7px 10px;
+  background:rgba(255,253,244,.94); border:1px solid var(--line);
+  border-radius:5px; box-shadow:0 6px 16px -10px rgba(44,58,42,.5);
+  transform:rotate(-1.2deg);
+}
+.stage-tag .no{
+  font-family:var(--serif); font-style:italic; font-size:12px; color:var(--clay);
+  font-variant-numeric:oldstyle-nums;
+}
+.stage-tag .cn{font-family:var(--hand); font-size:14.5px; letter-spacing:.06em; color:var(--ink)}
+.stage-tag .en{font-family:var(--serif); font-style:italic; font-size:8.5px; letter-spacing:.14em; color:var(--faint); text-transform:uppercase}
+.stage-hint{
+  position:absolute; left:20px; bottom:16px; z-index:4; max-width:min(56%,420px);
+  display:flex; align-items:flex-start; gap:8px;
+  font-family:var(--hand); font-size:13.5px; line-height:1.55; color:var(--ink-2);
+  text-shadow:0 1px 0 rgba(255,253,244,.9);
+}
+.stage-hint::before{content:"↳"; color:var(--clay); font-family:var(--serif)}
+.stage-actions{
+  position:absolute; right:16px; bottom:14px; z-index:4; display:flex; align-items:center; gap:8px;
+}
+.stage-actions .btn{background:rgba(255,253,244,.92)}
+.stage-actions .btn.primary{background:linear-gradient(160deg,#7e9c5c,#5b7940); border-color:#4c6837; color:#fffdf0; box-shadow:0 3px 0 #3c552c, 0 14px 22px -16px rgba(64,90,52,.8)}
+.stage-actions .btn.primary:hover{background:linear-gradient(160deg,#88a765,#62824a); border-color:#4c6837}
+
+/* ---------------- 认识 ---------------- */
+#view-learn .stage{background:
+  radial-gradient(600px 400px at 78% 12%, rgba(217,180,95,.16), transparent 65%),
+  linear-gradient(160deg,#fffdf6,#f3ecd9)}
+.learn-svg{position:absolute; inset:0; width:100%; height:100%}
+.parts-tray{
+  position:absolute; right:16px; top:70px; z-index:4; display:flex; flex-direction:column; gap:7px;
+  width:132px;
+}
+.tray-btn{
+  display:flex; align-items:center; gap:8px; padding:8px 10px;
+  border:1px solid var(--line); border-radius:10px; background:rgba(255,253,244,.9);
+  font-size:12px; color:var(--ink-2); text-align:left;
+  box-shadow:0 2px 8px -6px rgba(44,58,42,.5);
+  transition:border-color .2s,background .2s,transform .2s;
+}
+.tray-btn svg{width:22px;height:22px;flex:none}
+.tray-btn:hover{border-color:var(--bamboo); background:#fff; transform:translateX(-2px)}
+.tray-btn[aria-pressed="true"]{border-color:var(--bamboo); background:var(--bamboo-wash); color:var(--bamboo-d)}
+.tray-btn .done{margin-left:auto; color:var(--bamboo); font-size:11px}
+.part-card{
+  margin-top:10px; padding:13px 14px; border-radius:var(--r-m);
+  background:linear-gradient(160deg,#fffdf4,#f5efdf);
+  border:1px solid var(--line); box-shadow:var(--shadow-s);
+  min-height:104px;
+}
+.part-card h3{font-family:var(--round); font-size:16px; letter-spacing:.05em; color:var(--ink)}
+.part-card h3 span{font-family:var(--serif); font-style:italic; font-size:10px; letter-spacing:.1em; color:var(--faint); margin-left:6px; text-transform:uppercase}
+.part-card p{margin-top:5px; font-size:12.5px; line-height:1.7; color:var(--ink-2)}
+.part-card .fact{margin-top:7px; font-family:var(--hand); font-size:12.5px; color:var(--clay-d)}
+.parts-progress{display:flex; align-items:center; gap:6px; margin-top:12px; font-size:11.5px; color:var(--muted)}
+.parts-progress i{width:7px;height:7px;border-radius:50%;background:var(--paper-3);display:inline-block}
+.parts-progress i.on{background:var(--bamboo)}
+.parts-progress span{margin-left:auto}
+.flow-toggle{display:flex; align-items:center; gap:8px; margin-top:12px}
+
+/* ---------------- 设计 ---------------- */
+#view-design .stage{
+  background:
+    radial-gradient(560px 420px at 50% 46%, rgba(255,255,255,.7), transparent 68%),
+    linear-gradient(150deg,#8fa86c,#6e8b51 55%,#5f7b45);
+}
+#view-design .stage::before{
+  content:""; position:absolute; inset:0; pointer-events:none; opacity:.5;
+  background-image:linear-gradient(rgba(255,255,255,.14) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.14) 1px,transparent 1px);
+  background-size:22px 22px;
+  mask-image:radial-gradient(120% 100% at 50% 30%,#000 30%,transparent 85%);
+  -webkit-mask-image:radial-gradient(120% 100% at 50% 30%,#000 30%,transparent 85%);
+}
+#view-design .stage-tag{background:rgba(255,253,244,.95)}
+#view-design .stage-hint{color:#f4f2df; text-shadow:0 1px 3px rgba(30,45,25,.45)}
+.design-svg{position:absolute; inset:0; width:100%; height:100%}
+.design-svg .spin-group{transform-origin:360px 252px}
+.design-svg.spinning .spin-group{animation:spinBlades 3.4s linear infinite}
+@keyframes spinBlades{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+.design-svg .blade-hi{pointer-events:none}
+.design-card{
+  position:absolute; left:18px; bottom:52px; z-index:3;
+  padding:8px 12px; border:1px solid rgba(255,255,255,.4); border-radius:8px;
+  background:rgba(30,46,26,.22); color:#f7f4e4; backdrop-filter:blur(4px);
+  font-family:var(--hand); font-size:12.5px; line-height:1.5;
+}
+.design-card b{font-family:var(--sans); font-size:11px; letter-spacing:.08em; color:#f0e3b6}
+.control{margin-top:15px}
+.control-head{display:flex; align-items:baseline; justify-content:space-between; gap:8px; margin-bottom:2px}
+.control-head label,.control-head .lbl{font-size:12.5px; font-weight:600; color:var(--ink-2); letter-spacing:.02em}
+.control-head output{
+  font-family:var(--serif); font-style:italic; font-size:16px; color:var(--bamboo-d);
+  font-variant-numeric:tabular-nums;
+}
+.control-head output small{font-family:var(--sans); font-style:normal; font-size:10px; color:var(--faint); margin-left:2px}
+.control-note{font-size:10.5px; color:var(--faint); margin-top:-1px}
+input[type="range"]{
+  -webkit-appearance:none; appearance:none; width:100%; height:30px; background:transparent; cursor:pointer;
+  --fill:50%;
+}
+input[type="range"]::-webkit-slider-runnable-track{
+  height:8px; border-radius:99px; border:1px solid rgba(44,58,42,.18);
+  background:linear-gradient(90deg,var(--bamboo) 0 var(--fill),#e4dcc7 var(--fill) 100%);
+  box-shadow:inset 0 1px 2px rgba(44,58,42,.12);
+}
+input[type="range"]::-moz-range-track{
+  height:8px; border-radius:99px; border:1px solid rgba(44,58,42,.18);
+  background:linear-gradient(90deg,var(--bamboo) 0 var(--fill),#e4dcc7 var(--fill) 100%);
+}
+input[type="range"]::-webkit-slider-thumb{
+  -webkit-appearance:none; width:24px; height:24px; margin-top:-9px; border-radius:50%;
+  border:2px solid #fffdf4;
+  background:radial-gradient(circle at 36% 30%,#fff8e4,#d9b45f 58%,#a97f34);
+  box-shadow:0 2px 6px rgba(44,58,42,.35), inset 0 1px 1px rgba(255,255,255,.7);
+  transition:transform .15s;
+}
+input[type="range"]::-moz-range-thumb{
+  width:22px;height:22px;border-radius:50%;border:2px solid #fffdf4;
+  background:radial-gradient(circle at 36% 30%,#fff8e4,#d9b45f 58%,#a97f34);
+  box-shadow:0 2px 6px rgba(44,58,42,.35);
+}
+input[type="range"]:active::-webkit-slider-thumb{transform:scale(1.12)}
+.seg{display:flex; gap:6px}
+.seg button{
+  flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px;
+  min-height:52px; padding:5px 4px; border:1.5px solid var(--line); border-radius:10px;
+  background:rgba(255,253,244,.7); color:var(--ink-2); font-size:11px; line-height:1.2;
+  transition:border-color .2s,background .2s,color .2s,transform .15s;
+}
+.seg button svg{width:34px;height:24px}
+.seg button:hover{border-color:var(--bamboo-l); background:#fff}
+.seg button[aria-pressed="true"]{border-color:var(--bamboo); background:var(--bamboo-wash); color:var(--bamboo-d); box-shadow:inset 0 1px 0 #fff}
+.seg button:active{transform:translateY(1px)}
+.swatches{display:flex; gap:8px; flex-wrap:wrap}
+.swatch{
+  position:relative; width:36px; height:36px; border-radius:50%;
+  border:2px solid #fffdf4; box-shadow:0 0 0 1.5px var(--line), 0 2px 5px rgba(44,58,42,.2);
+  transition:transform .15s, box-shadow .2s;
+}
+.swatch::after{
+  content:""; position:absolute; inset:4px; border-radius:50%;
+  background:linear-gradient(140deg,transparent 40%,rgba(255,255,255,.34) 41%,transparent 62%);
+}
+.swatch:hover{transform:translateY(-2px)}
+.swatch[aria-pressed="true"]{box-shadow:0 0 0 2px var(--bamboo-d), 0 3px 8px rgba(44,58,42,.3)}
+.swatch[aria-pressed="true"]::before{
+  content:"✓"; position:absolute; inset:0; display:grid; place-items:center;
+  color:#fffdf4; font-size:14px; font-weight:800; text-shadow:0 1px 2px rgba(0,0,0,.3);
+}
+.presets{display:flex; gap:6px; flex-wrap:wrap}
+.preset{
+  padding:5px 10px; border:1px dashed var(--line-m); border-radius:999px;
+  font-size:11.5px; color:var(--muted); background:rgba(255,253,244,.5);
+  transition:border-color .2s,color .2s,background .2s;
+}
+.preset:hover{border-color:var(--bamboo); color:var(--bamboo-d); background:var(--bamboo-wash)}
+.readouts{display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:16px}
+.readout{
+  padding:9px 10px; border:1px solid var(--line-s); border-radius:10px;
+  background:rgba(255,253,244,.66);
+}
+.readout .k{font-size:9.5px; letter-spacing:.1em; text-transform:uppercase; color:var(--faint)}
+.readout .v{font-family:var(--serif); font-size:19px; color:var(--ink); line-height:1.25; font-variant-numeric:tabular-nums}
+.readout .v small{font-family:var(--sans); font-size:10px; color:var(--muted); margin-left:2px}
+.readout .sub{font-size:10.5px; color:var(--muted); margin-top:1px}
+.meter{margin-top:12px}
+.meter .top{display:flex; align-items:baseline; justify-content:space-between; font-size:11px; color:var(--muted)}
+.meter .top b{font-size:11.5px; color:var(--ink-2); font-weight:600}
+.meter-track{height:7px; margin-top:4px; border-radius:99px; background:#e6dfcb; overflow:hidden; border:1px solid rgba(44,58,42,.08)}
+.meter-track i{display:block; height:100%; border-radius:99px; background:linear-gradient(90deg,#a9c184,#6d8e4f); transition:width .5s cubic-bezier(.22,1,.36,1)}
+.meter-track.warm i{background:linear-gradient(90deg,#e6c77c,#c76a43)}
+.design-warning{
+  margin-top:10px; padding:8px 11px; border-radius:9px; font-size:11.5px; line-height:1.55;
+  background:rgba(199,106,67,.1); border:1px solid rgba(199,106,67,.28); color:var(--clay-d);
+  display:none;
+}
+.design-warning.on{display:block}
+
+/* ---------------- 试飞 ---------------- */
+#view-flight .stage{background:#d8ece5}
+#view-flight .stage-hint{color:#f8f5e6; text-shadow:0 1px 4px rgba(30,45,25,.6)}
+.flight-canvas{position:absolute; inset:0; width:100%; height:100%; display:block}
+.flight-hud{position:absolute; left:16px; top:82px; z-index:4; display:flex; gap:6px; flex-wrap:wrap; max-width:calc(100% - 32px)}
+.hud-item{
+  min-width:74px; padding:6px 10px; border-radius:9px;
+  background:rgba(255,253,244,.88); border:1px solid rgba(44,58,42,.14);
+  box-shadow:0 5px 12px -10px rgba(44,58,42,.6); backdrop-filter:blur(3px);
+}
+.hud-item .k{display:block; font-size:8.5px; letter-spacing:.12em; color:var(--faint); text-transform:uppercase}
+.hud-item .v{font-family:var(--serif); font-size:17px; line-height:1.2; color:var(--ink); font-variant-numeric:tabular-nums}
+.hud-item .v small{font-family:var(--sans); font-size:9px; color:var(--muted); margin-left:1px}
+.flight-result{
+  position:absolute; left:50%; top:50%; z-index:6; transform:translate(-50%,-46%);
+  width:min(340px,calc(100% - 40px)); padding:16px 18px 15px;
+  background:linear-gradient(170deg,#fffdf4,#f7efdc);
+  border:1px solid var(--line); border-radius:16px; box-shadow:var(--shadow-l);
+  text-align:center; animation:popIn .38s cubic-bezier(.2,1.3,.4,1);
+}
+@keyframes popIn{from{opacity:0;transform:translate(-50%,-42%) scale(.94)}to{opacity:1;transform:translate(-50%,-46%) scale(1)}}
+.flight-result .rg{font-family:var(--serif); font-style:italic; font-size:10px; letter-spacing:.16em; color:var(--faint); text-transform:uppercase}
+.flight-result .big{font-family:var(--serif); font-size:38px; line-height:1.1; color:var(--bamboo-d); margin:2px 0 0; font-variant-numeric:tabular-nums}
+.flight-result .big small{font-family:var(--sans); font-size:13px; color:var(--muted)}
+.flight-result .sub{font-size:11.5px; color:var(--muted); margin-top:3px}
+.flight-result .row{display:flex; gap:6px; justify-content:center; margin-top:11px; flex-wrap:wrap}
+.flight-result .row .btn{min-height:34px; padding:0 11px; font-size:12px}
+.charge-wrap{display:flex; align-items:center; gap:13px; margin-top:6px}
+.charge-btn{
+  position:relative; flex:1; min-height:62px; border-radius:16px; overflow:hidden;
+  border:1.5px solid #a34e2d; color:#fff9ee; font-weight:700; font-size:15px; letter-spacing:.06em;
+  background:linear-gradient(160deg,#d47b52,#b85c36);
+  box-shadow:0 4px 0 #8d4326, 0 18px 26px -18px rgba(159,79,46,.8);
+  transition:transform .12s,box-shadow .12s;
+  touch-action:none; user-select:none; -webkit-user-select:none;
+}
+.charge-btn .fill{
+  position:absolute; inset:0; transform-origin:left center; transform:scaleX(0);
+  background:linear-gradient(160deg,#f0c873,#dda63f); opacity:.5;
+}
+.charge-btn .lbl{position:relative; z-index:1; display:flex; align-items:center; justify-content:center; gap:8px}
+.charge-btn .lbl svg{width:22px;height:22px}
+.charge-btn:active{transform:translateY(2px); box-shadow:0 2px 0 #8d4326}
+.charge-btn.charging{transform:translateY(2px); box-shadow:0 2px 0 #8d4326}
+.charge-btn:disabled{filter:saturate(.5)}
+.charge-dial{
+  position:relative; width:58px; height:58px; border-radius:50%; flex:none;
+  background:conic-gradient(var(--clay) calc(var(--p,0)*1%), #e7ddc7 0);
+  display:grid; place-items:center; box-shadow:inset 0 0 0 1px rgba(44,58,42,.12);
+}
+.charge-dial::before{content:""; position:absolute; inset:6px; border-radius:50%; background:var(--cream); border:1px solid var(--line-s)}
+.charge-dial b{position:relative; z-index:1; font-family:var(--serif); font-size:13px; color:var(--clay-d)}
+.flight-tools{display:flex; align-items:center; justify-content:space-between; gap:8px; margin-top:10px; flex-wrap:wrap}
+.switch{display:inline-flex; align-items:center; gap:7px; font-size:11.5px; color:var(--muted); cursor:pointer}
+.switch input{position:absolute; opacity:0; width:1px;height:1px}
+.switch .track{
+  width:34px; height:19px; border-radius:99px; background:#ddd4bf; position:relative; transition:background .2s;
+  border:1px solid rgba(44,58,42,.12);
+}
+.switch .track::after{
+  content:""; position:absolute; top:1.5px; left:2px; width:14px; height:14px; border-radius:50%;
+  background:#fffdf4; box-shadow:0 1px 2px rgba(0,0,0,.2); transition:transform .2s;
+}
+.switch input:checked + .track{background:var(--bamboo)}
+.switch input:checked + .track::after{transform:translateX(15px)}
+.switch input:focus-visible + .track{outline:2px solid var(--clay); outline-offset:2px}
+.compare-rack{margin-top:14px}
+.compare-slots{display:grid; gap:6px; margin-top:7px}
+.slot{
+  display:flex; align-items:center; gap:9px; padding:7px 9px;
+  border:1px solid var(--line-s); border-radius:9px; background:rgba(255,253,244,.65);
+  font-size:11.5px; color:var(--ink-2);
+}
+.slot .dot{width:12px;height:12px;border-radius:50%;flex:none;border:1px solid rgba(0,0,0,.15);box-shadow:inset 0 1px 1px rgba(255,255,255,.5)}
+.slot .nm{font-weight:600; color:var(--ink); white-space:nowrap}
+.slot .dim{color:var(--muted); font-size:10.5px}
+.slot .alt{margin-left:auto; font-family:var(--serif); font-size:13px; color:var(--bamboo-d); font-variant-numeric:tabular-nums; white-space:nowrap}
+.slot .x{width:20px;height:20px;border-radius:50%;color:var(--faint);font-size:13px;line-height:1;display:grid;place-items:center}
+.slot .x:hover{background:rgba(199,106,67,.12); color:var(--clay-d)}
+.slot.empty{border-style:dashed; color:var(--faint); justify-content:center; font-family:var(--hand); font-size:12px}
+
+/* ---------------- 实验 ---------------- */
+#view-experiment .stage{
+  background:
+    linear-gradient(rgba(255,253,246,.92),rgba(255,253,246,.92)),
+    repeating-linear-gradient(0deg,transparent 0 27px,rgba(109,142,79,.18) 27px 28px),
+    repeating-linear-gradient(90deg,transparent 0 27px,rgba(109,142,79,.12) 27px 28px);
+}
+.exp-lockbar{
+  position:absolute; left:18px; right:18px; top:94px; z-index:3;
+  display:flex; align-items:center; gap:6px; flex-wrap:wrap;
+}
+.exp-lock{
+  display:inline-flex; align-items:center; gap:4px; padding:4px 8px;
+  border:1px dashed var(--line-m); border-radius:7px; background:rgba(255,253,244,.76);
+  font-size:10.5px; color:var(--muted); white-space:nowrap;
+}
+.exp-lock svg{width:11px;height:11px;opacity:.65}
+.exp-lock b{color:var(--ink-2); font-weight:600; font-variant-numeric:tabular-nums}
+.exp-lock.new{border-style:solid; border-color:var(--clay); color:var(--clay-d); background:rgba(199,106,67,.08)}
+.chart-wrap{position:absolute; left:16px; right:16px; bottom:14px; top:136px; z-index:2}
+#expChart{width:100%; height:100%; overflow:visible}
+.chart-empty{
+  position:absolute; inset:0; display:grid; place-items:center; text-align:center;
+  font-family:var(--hand); font-size:15px; color:var(--muted); pointer-events:none;
+}
+.chart-empty b{display:block; font-family:var(--round); font-size:17px; color:var(--ink-2); margin-bottom:3px}
+.chart-tip{
+  position:absolute; z-index:5; pointer-events:none; transform:translate(-50%,-110%);
+  padding:5px 8px; border-radius:7px; background:rgba(44,58,42,.9); color:#fffdf4;
+  font-size:10.5px; white-space:nowrap; opacity:0; transition:opacity .15s;
+}
+.chart-tip.on{opacity:1}
+.exp-vars{display:grid; grid-template-columns:1fr 1fr; gap:6px; margin-top:4px}
+.exp-var{
+  display:flex; align-items:center; gap:7px; padding:8px 9px;
+  border:1.5px solid var(--line); border-radius:10px; background:rgba(255,253,244,.7);
+  font-size:11.5px; color:var(--ink-2); text-align:left;
+  transition:border-color .2s,background .2s,color .2s;
+}
+.exp-var svg{width:17px;height:17px;flex:none;opacity:.75}
+.exp-var:hover{border-color:var(--bamboo-l); background:#fff}
+.exp-var[aria-pressed="true"]{border-color:var(--bamboo); background:var(--bamboo-wash); color:var(--bamboo-d)}
+.exp-var[aria-pressed="true"] svg{opacity:1}
+.value-chips{display:flex; gap:5px; flex-wrap:wrap; margin-top:3px}
+.value-chip{
+  min-width:44px; padding:7px 9px; border:1.5px solid var(--line); border-radius:9px;
+  background:rgba(255,253,244,.8); font-family:var(--serif); font-size:14px; color:var(--ink-2);
+  font-variant-numeric:tabular-nums; transition:border-color .2s,background .2s,color .2s,transform .15s;
+}
+.value-chip small{font-family:var(--sans); font-size:9px; color:var(--faint); margin-left:1px}
+.value-chip:hover{border-color:var(--bamboo-l); background:#fff; transform:translateY(-1px)}
+.value-chip[aria-pressed="true"]{border-color:var(--clay); background:rgba(199,106,67,.12); color:var(--clay-d)}
+.value-chip[aria-pressed="true"] small{color:var(--clay)}
+.predict{display:flex; gap:6px; margin-top:5px}
+.predict button{
+  flex:1; min-height:40px; padding:4px; border:1.5px solid var(--line); border-radius:9px;
+  background:rgba(255,253,244,.8); font-size:11.5px; color:var(--ink-2); line-height:1.25;
+  transition:border-color .2s,background .2s,color .2s;
+}
+.predict button b{display:block; font-size:15px; line-height:1.2}
+.predict button:hover{border-color:var(--bamboo-l); background:#fff}
+.predict button[aria-pressed="true"]{border-color:var(--bamboo); background:var(--bamboo-wash); color:var(--bamboo-d)}
+.run-row{display:flex; align-items:center; gap:8px; margin-top:11px}
+.run-row .btn{flex:1}
+.exp-result{
+  margin-top:10px; padding:9px 11px; border-radius:10px; font-size:12px; line-height:1.6;
+  background:rgba(109,142,79,.1); border:1px solid rgba(109,142,79,.26); color:var(--bamboo-d);
+  display:none;
+}
+.exp-result.on{display:block; animation:popIn .3s ease}
+.exp-result.bad{background:rgba(199,106,67,.09); border-color:rgba(199,106,67,.28); color:var(--clay-d)}
+.exp-result .hit{font-weight:700}
+.discovery{
+  margin-top:10px; padding:12px 13px; border-radius:11px;
+  background:linear-gradient(160deg,#fff8e2,#f7edcf);
+  border:1px solid rgba(217,180,95,.55); box-shadow:var(--shadow-s);
+  display:none;
+}
+.discovery.on{display:block; animation:popIn .4s cubic-bezier(.2,1.2,.4,1)}
+.discovery .k{font-size:9.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--sap-d)}
+.discovery p{font-family:var(--hand); font-size:14px; line-height:1.7; color:var(--ink-2); margin-top:3px}
+.discovery b{color:var(--ink); font-weight:700}
+.challenge{
+  display:flex; align-items:center; gap:10px; margin:12px 0 2px; padding:9px 11px;
+  border:1px dashed rgba(109,142,79,.5); border-radius:10px;
+  background:rgba(174,199,140,.13);
+}
+.challenge .medal{
+  width:30px;height:30px;flex:none;border-radius:50%;display:grid;place-items:center;
+  border:1.4px solid rgba(109,142,79,.55); color:var(--bamboo-d);
+  font-family:var(--serif); font-size:11px; background:rgba(255,253,244,.65);
+}
+.challenge p{font-size:11px; line-height:1.5; color:var(--ink-2)}
+.challenge p b{color:var(--ink); font-weight:700}
+.challenge .state{margin-left:auto; font-family:var(--serif); font-size:11px; color:var(--bamboo-d); white-space:nowrap; text-align:right}
+.challenge.done{border-style:solid; border-color:rgba(109,142,79,.65); background:rgba(174,199,140,.28)}
+.challenge.done .medal{background:var(--bamboo); color:#fffdf0; border-color:var(--bamboo-d)}
+.records{margin-top:8px; border:1px solid var(--line-s); border-radius:10px; overflow:hidden; background:rgba(255,253,244,.6)}
+.records table{width:100%; border-collapse:collapse; font-size:10.5px}
+.records th{font-weight:600; color:var(--faint); text-align:left; padding:6px 8px; border-bottom:1px solid var(--line-s); background:rgba(239,229,207,.5); letter-spacing:.04em}
+.records td{padding:5px 8px; border-bottom:1px solid rgba(44,58,42,.055); color:var(--ink-2); font-variant-numeric:tabular-nums}
+.records tr:last-child td{border-bottom:0}
+.records .best td{background:rgba(217,180,95,.14); color:var(--ink); font-weight:600}
+.records .yes{color:var(--bamboo); font-weight:700}
+.records .no{color:var(--clay); font-weight:700}
+.records-empty{padding:12px; text-align:center; font-family:var(--hand); font-size:12px; color:var(--faint)}
+.records-foot{display:flex; justify-content:space-between; align-items:center; margin-top:6px; font-size:10px; color:var(--faint)}
+
+/* ---------------- 制作 ---------------- */
+#view-build .stage{
+  background:
+    linear-gradient(165deg,rgba(255,253,246,.5),rgba(246,238,220,.7)),
+    repeating-linear-gradient(90deg,rgba(122,84,48,.09) 0 2px,transparent 2px 9px),
+    linear-gradient(160deg,#f2e3c8,#e8d3ae);
+}
+.build-svg{position:absolute; inset:0; width:100%; height:100%}
+.build-progress{
+  position:absolute; left:20px; bottom:54px; z-index:4;
+  display:flex; align-items:center; gap:5px;
+}
+.build-progress i{
+  width:9px; height:9px; border-radius:50%; background:rgba(255,253,244,.55);
+  border:1px solid rgba(44,58,42,.3); transition:background .2s,transform .2s;
+}
+.build-progress i.on{background:var(--clay); border-color:var(--clay-d); transform:scale(1.15)}
+.materials{display:grid; gap:4px; margin-top:2px}
+.material{
+  display:flex; align-items:center; gap:9px; padding:6px 8px; border-radius:8px;
+  border:1px solid transparent; font-size:12px; color:var(--ink-2); cursor:pointer; text-align:left;
+  transition:background .18s,border-color .18s;
+}
+.material:hover{background:rgba(109,142,79,.07)}
+.material .box{
+  width:17px;height:17px;flex:none;border-radius:5px;border:1.5px solid var(--line-m);
+  background:#fffdf4; display:grid; place-items:center; color:#fff; font-size:11px; line-height:1;
+  transition:background .18s,border-color .18s;
+}
+.material[aria-pressed="true"] .box{background:var(--bamboo); border-color:var(--bamboo-d)}
+.material[aria-pressed="true"] .box::after{content:"✓"}
+.material[aria-pressed="true"] .nm{color:var(--faint); text-decoration:line-through; text-decoration-color:rgba(44,58,42,.35)}
+.material .qty{margin-left:auto; color:var(--faint); font-size:10px; white-space:nowrap}
+.steps{display:grid; gap:5px; margin-top:2px}
+.steprow{
+  display:flex; align-items:center; gap:9px; padding:7px 9px; border-radius:9px;
+  border:1px solid var(--line-s); background:rgba(255,253,244,.5); text-align:left;
+  transition:border-color .2s,background .2s,transform .15s;
+}
+.steprow:hover{border-color:var(--bamboo-l); background:#fff; transform:translateX(2px)}
+.steprow[aria-current="true"]{border-color:var(--clay); background:rgba(199,106,67,.08)}
+.steprow .n{
+  width:22px;height:22px;flex:none;border-radius:50%;display:grid;place-items:center;
+  background:var(--paper-2); font-family:var(--serif); font-size:11px; color:var(--ink-2);
+}
+.steprow[aria-current="true"] .n{background:var(--clay); color:#fff9ee}
+.steprow .t{font-size:11.5px; font-weight:600; color:var(--ink-2); line-height:1.3}
+.steprow .t small{display:block; font-weight:400; color:var(--faint); font-size:9.5px; margin-top:1px}
+.steprow .go{margin-left:auto; color:var(--faint); font-size:12px}
+.safety{
+  margin-top:12px; padding:10px 12px; border-radius:10px;
+  background:rgba(199,106,67,.07); border:1px solid rgba(199,106,67,.25);
+  font-size:11px; line-height:1.65; color:var(--clay-d);
+}
+.safety b{display:block; font-size:10px; letter-spacing:.12em; text-transform:uppercase; margin-bottom:2px; color:var(--clay-d)}
+.print-row{display:flex; gap:7px; margin-top:12px; flex-wrap:wrap}
+.print-row .btn{flex:1}
+
+/* ---------------- 印章 / 弹窗 / 吐司 ---------------- */
+.dialog{
+  width:min(540px,calc(100vw - 32px)); max-height:min(84vh,720px); padding:0; margin:auto;
+  border:1px solid var(--line); border-radius:20px; background:var(--cream); color:var(--ink);
+  box-shadow:var(--shadow-l); overflow:hidden;
+}
+.dialog::backdrop{background:rgba(30,40,26,.42); backdrop-filter:blur(3px)}
+.dialog-head{
+  display:flex; align-items:flex-start; gap:12px; padding:18px 20px 12px;
+  border-bottom:1px dashed var(--line-m);
+}
+.dialog-head h2{font-family:var(--round); font-size:19px; letter-spacing:.06em; color:var(--ink); line-height:1.3}
+.dialog-head p{font-size:11px; color:var(--muted); margin-top:2px}
+.dialog-head .close{margin-left:auto; width:32px;height:32px;border-radius:50%;border:1px solid var(--line);flex:none;color:var(--muted);font-size:15px;display:grid;place-items:center}
+.dialog-head .close:hover{background:var(--paper-2); color:var(--ink)}
+.dialog-body{padding:16px 20px 20px; overflow:auto; max-height:calc(84vh - 92px)}
+.stamp-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:12px 8px}
+.stamp{
+  display:flex; flex-direction:column; align-items:center; gap:5px; text-align:center;
+  padding:10px 3px 8px; border-radius:10px;
+}
+.stamp .seal{
+  position:relative; width:58px;height:58px;border-radius:50%;
+  display:grid; place-items:center;
+  border:1.6px solid var(--bamboo); color:var(--bamboo-d);
+  background:radial-gradient(circle at 36% 30%,rgba(174,199,140,.35),rgba(231,237,216,.75));
+  box-shadow:inset 0 0 0 3px rgba(255,253,244,.7), 0 2px 5px rgba(44,58,42,.1);
+  transform:rotate(-5deg);
+}
+.stamp .seal::after{content:""; position:absolute; inset:4px; border-radius:50%; border:1px dashed rgba(64,90,52,.4)}
+.stamp .seal svg{width:27px;height:27px}
+.stamp .nm{font-size:10px; font-weight:600; color:var(--ink-2); line-height:1.3}
+.stamp.locked .seal{border-color:var(--line-m); color:#c3c8b9; background:rgba(239,229,207,.4); box-shadow:none; transform:none}
+.stamp.locked .seal::after{border-color:rgba(44,58,42,.12)}
+.stamp.locked .nm{color:var(--faint); font-weight:400}
+.stamp.new .seal{animation:stampIn .6s cubic-bezier(.2,1.4,.4,1)}
+@keyframes stampIn{0%{transform:scale(1.7) rotate(-5deg);opacity:0}60%{transform:scale(.94) rotate(-5deg);opacity:1}100%{transform:scale(1) rotate(-5deg)}}
+.stamp-foot{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-top:16px; padding-top:12px; border-top:1px dashed var(--line-m); font-size:10.5px; color:var(--faint)}
+.stamp-foot .btn{min-height:30px; font-size:10.5px; padding:0 10px}
+.why-grid{display:grid; gap:10px}
+.why-step{display:flex; gap:10px; align-items:flex-start}
+.why-step .n{width:24px;height:24px;flex:none;border-radius:50%;background:var(--bamboo-wash);border:1px solid var(--bamboo-l);color:var(--bamboo-d);display:grid;place-items:center;font-family:var(--serif);font-size:11px}
+.why-step p{font-size:12.5px; line-height:1.7; color:var(--ink-2)}
+.why-step b{color:var(--ink)}
+.why-svg{margin-top:14px; border-radius:12px; overflow:hidden; border:1px solid var(--line); background:#eef3e4}
+.toast{
+  position:fixed; left:50%; bottom:24px; z-index:90; transform:translate(-50%,30px);
+  display:flex; align-items:center; gap:10px; padding:9px 14px 9px 10px;
+  background:var(--cream); border:1px solid var(--line); border-radius:999px;
+  box-shadow:var(--shadow-l); opacity:0; pointer-events:none;
+  transition:opacity .3s,transform .35s cubic-bezier(.2,1.2,.4,1);
+  max-width:calc(100vw - 32px);
+}
+.toast.on{opacity:1; transform:translate(-50%,0)}
+.toast .seal{
+  width:30px;height:30px;flex:none;border-radius:50%;border:1.4px solid var(--clay);color:var(--clay-d);
+  display:grid;place-items:center;background:rgba(199,106,67,.08);font-size:13px;
+}
+.toast .txt{font-size:12px; color:var(--ink-2); line-height:1.35}
+.toast .txt b{display:block; font-size:12.5px; color:var(--ink); font-weight:700}
+.confetti{position:fixed; inset:0; z-index:80; pointer-events:none; overflow:hidden}
+.confetti i{position:absolute; width:7px; height:10px; border-radius:2px; opacity:.9; animation:fall 1.8s cubic-bezier(.2,.6,.4,1) forwards}
+@keyframes fall{from{transform:translateY(-10vh) rotate(0);opacity:1}to{transform:translateY(105vh) rotate(540deg);opacity:0}}
+.fly-note{position:absolute; z-index:5; font-family:var(--hand); font-size:13px; color:var(--ink-2); pointer-events:none}
+
+/* ---------------- 认识页的小动效 ---------------- */
+#bladesGroup,#hubGroup{transition:transform .85s cubic-bezier(.2,.9,.25,1.06)}
+#airflowGroup,#airflowText,#partLabels{transition:opacity .45s}
+.learn-svg .hotspot{fill:transparent;cursor:pointer}
+.learn-svg .hotspot:hover{fill:rgba(255,253,244,.16)}
+.learn-svg .hotspot:active{fill:rgba(217,180,95,.2)}
+.learn-svg.spinning #spinLines{opacity:1!important}
+.learn-svg.spinning #spinLines ellipse{animation:spinDash 1.1s linear infinite}
+@keyframes spinDash{to{stroke-dashoffset:-120}}
+.learn-svg.spinning #bladesGroup{animation:bladeBuzz .15s linear infinite alternate}
+@keyframes bladeBuzz{from{transform:translateY(0)}to{transform:translateY(-2.5px)}}
+#designSvg text{paint-order:stroke;stroke:rgba(40,56,32,.42);stroke-width:3px;stroke-linejoin:round}
+.chart-pt{transition:filter .18s}
+.chart-pt:hover{filter:drop-shadow(0 2px 4px rgba(44,58,42,.45))}
+
+/* ---------------- 打印图纸 ---------------- */
+.print-sheet{display:none}
+@media print{
+  @page{size:A4 landscape;margin:8mm}
+  body{background:#fff!important; overflow:visible!important}
+  body::before,body::after{display:none!important}
+  .rail,.app,.toast,.dialog,.confetti,.confetti i{display:none!important}
+  .print-sheet{
+    display:block!important; color:#1d2a1a; font-family:var(--sans);
+    width:100%;
+  }
+  .print-head{display:flex; align-items:flex-end; justify-content:space-between; gap:10mm; border-bottom:1.2pt solid #2c3a2a; padding-bottom:2.5mm; margin-bottom:3mm}
+  .print-head h2{font-family:var(--round); font-size:18pt; letter-spacing:.08em; margin:0}
+  .print-head p{margin:1mm 0 0; font-size:8pt; color:#555}
+  .print-meta{text-align:right; font-size:8pt; line-height:1.55; color:#444}
+  .print-figure{page-break-inside:avoid}
+  .print-figure svg{display:block; width:270mm; height:100mm; max-width:100%}
+  .print-notes{display:grid; grid-template-columns:1fr 1fr; gap:5mm 9mm; margin-top:2mm; align-items:start}
+  .print-notes h3{font-size:9.5pt; margin:0 0 1.2mm; letter-spacing:.06em; color:#2c3a2a}
+  .print-notes ul{margin:0 0 2.5mm; padding-left:3.5mm}
+  .print-notes li{font-size:8pt; line-height:1.5; color:#333; margin:0 0 .5mm}
+  .print-table{width:100%; border-collapse:collapse; margin:0 0 2mm; font-size:7.8pt}
+  .print-table th,.print-table td{border-bottom:.4pt solid #c8cfbc; padding:.8mm 1.2mm; text-align:left}
+  .print-table th{color:#5c6a52; font-weight:600; width:30%}
+  .print-warn{border:.8pt solid #c76a43; border-radius:2mm; padding:1.6mm 2.2mm; font-size:7.5pt; color:#8f4426; line-height:1.45}
+  .print-note{font-size:7pt; color:#777; margin-top:1.5mm; line-height:1.45}
+  .print-foot{margin-top:2mm; border-top:.5pt solid #c8cfbc; padding-top:1.5mm; display:flex; justify-content:space-between; font-size:6.8pt; color:#888}
+}
+
+/* ---------------- 响应式 ---------------- */
+@media (max-width:1120px){
+  .station{padding:0 10px; gap:5px}
+  .station span{font-size:11.5px}
+  .view{grid-template-columns:minmax(0,1fr) 340px; gap:14px; padding:14px 14px 16px}
+  .brand .en{display:none}
+}
+@media (max-width:960px){
+  .brand h1{font-size:17px; letter-spacing:.06em}
+  .brand-mark{width:36px;height:36px}
+  .brand-mark svg{width:21px;height:25px}
+  .view{grid-template-columns:minmax(0,1fr) 318px}
+  .station{padding:0 8px}
+  .station span{font-size:11px; letter-spacing:.02em}
+  .station i{display:none}
+  .tool.stamps{padding:0 9px}
+}
+@media (max-width:820px){
+  body{overflow:auto; overflow-x:hidden}
+  :root{--rail-h:auto}
+  .rail{
+    position:sticky; top:0; height:auto; padding:9px 12px 9px;
+    grid-template-columns:1fr auto; grid-template-areas:"brand tools" "stations stations";
+    gap:8px 10px;
+  }
+  .brand{grid-area:brand}
+  .back{
+    display:inline-flex; width:34px; height:34px; padding:0; justify-content:center;
+    font-size:0; border-radius:50%; flex:none;
+  }
+  .back::before{content:"←"; font-size:15px; line-height:1}
+  .rail-tools{grid-area:tools}
+  .stations{grid-area:stations; justify-self:stretch; justify-content:flex-start; overflow-x:auto; scrollbar-width:none; padding:3px}
+  .stations::-webkit-scrollbar{display:none}
+  .station{flex:none; min-height:34px}
+  .station i{display:inline}
+  .app{height:auto; min-height:calc(100dvh - 108px)}
+  .view{display:none; height:auto; padding:12px 12px 24px; grid-template-columns:1fr; gap:12px}
+  .view.on{display:grid}
+  .stage{height:min(56vh,520px); min-height:350px}
+  .panel{max-height:none; overflow:visible; padding:18px 16px 22px}
+  .stage-hint{max-width:62%; font-size:12.5px}
+  .parts-tray{top:58px; width:118px}
+  .flight-hud{top:76px}
+  .exp-lockbar{top:76px; flex-wrap:nowrap; overflow-x:auto; scrollbar-width:none; padding-bottom:2px}
+  .exp-lockbar::-webkit-scrollbar{display:none}
+  .chart-wrap{top:116px}
+  .design-card{display:none}
+}
+@media (max-width:560px){
+  .rail{padding:8px 10px}
+  .brand h1{font-size:16px}
+  .brand .en{display:none}
+  .station span{font-size:11px}
+  .station{padding:0 9px}
+  .tool.stamps .lbl{display:none}
+  .stage{height:min(52vh,430px); min-height:320px; border-radius:22px}
+  .panel{border-radius:20px}
+  .panel-head h2{font-size:19px}
+  .panel-lead{font-size:14.5px}
+  .stage-tag{left:12px; top:12px; padding:5px 11px 5px 9px; gap:7px}
+  .stage-tag .en{display:none}
+  .stage-tag .cn{font-size:14px}
+  .stage-tag .no{font-size:11px}
+  .parts-tray{position:static; width:auto; flex-direction:row; margin:0 0 6px; order:1}
+  #view-learn .stage{display:flex; flex-direction:column; height:auto; min-height:0}
+  .learn-svg{position:relative; flex:none; width:100%; height:auto; aspect-ratio:720/560; margin-top:34px; order:0}
+  .parts-tray{padding:0 12px}
+  .tray-btn{flex:1; justify-content:center; padding:6px}
+  .tray-btn .done{display:none}
+  #view-learn .stage-hint{position:static; order:2; max-width:none; padding:2px 16px 0; font-size:12.5px}
+  #view-learn .stage-actions{position:static; order:3; align-self:flex-end; justify-content:flex-end; padding:6px 12px 12px}
+  #view-build .stage-hint{bottom:58px; max-width:calc(100% - 28px)}
+  #view-build .stage-actions{bottom:12px}
+  #view-build .build-progress{display:none}
+  #designSvg #dimLabel{font-size:20px}
+  #view-design .stage-hint,#view-experiment .stage-hint{display:none}
+  #view-experiment .stage{height:min(64vh,480px); min-height:400px}
+  .chart-empty{font-size:13px; padding:0 18px}
+  .chart-empty b{font-size:15px; margin-bottom:2px}
+  .stage-hint{left:14px; bottom:12px; max-width:60%}
+  .stage-actions{right:10px; bottom:10px; gap:5px}
+  .stage-actions .btn{padding:0 9px; font-size:11px; min-height:34px}
+  .readouts{grid-template-columns:1fr 1fr}
+  .stamp-grid{grid-template-columns:repeat(4,1fr); gap:8px 2px}
+  .stamp .seal{width:48px;height:48px}
+  .stamp .seal svg{width:22px;height:22px}
+  .stamp .nm{font-size:9px}
+  .flight-result{transform:translate(-50%,-50%)}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
+  .confetti{display:none}
+}
+</style>
+</head>
+<body>
+<header class="rail">
+  <div class="brand">
+    <a class="back" href="奇趣阁：N件小玩具.html">← 奇趣阁</a>
+    <span class="brand-mark" aria-hidden="true">
+      <svg viewBox="0 0 32 38"><path d="M16 2C25 2 30 9 30 17c0 11-8 17-14 19C10 34 2 28 2 17 2 9 7 2 16 2Z" fill="#6d8e4f"/><path d="M16 6v29M16 16l8-6M16 24l-8-6" fill="none" stroke="#f6f0e1" stroke-width="2.2" stroke-linecap="round"/></svg>
+    </span>
+    <div>
+      <h1>竹蜻蜓工坊</h1>
+      <p class="en">Bamboo Whirligig Workshop</p>
+    </div>
+  </div>
+
+  <nav class="stations" aria-label="工坊站点">
+    <button class="station" data-go="learn" aria-current="page"><i>01</i><span>认识</span></button>
+    <button class="station" data-go="design"><i>02</i><span>设计</span></button>
+    <button class="station" data-go="flight"><i>03</i><span>试飞</span></button>
+    <button class="station" data-go="experiment"><i>04</i><span>实验</span></button>
+    <button class="station" data-go="build"><i>05</i><span>制作</span></button>
+  </nav>
+
+  <div class="rail-tools">
+    <button class="tool" id="soundBtn" aria-pressed="true" aria-label="声音开关" title="声音开关">
+      <svg id="soundOn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6.5 9H3v6h3.5L11 19z"/><path d="M15 8.5a5 5 0 0 1 0 7M17.8 5.8a9 9 0 0 1 0 12.4"/></svg>
+      <svg id="soundOff" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" hidden><path d="M11 5 6.5 9H3v6h3.5L11 19z"/><path d="M16 9.5 21 15M21 9.5 16 15"/></svg>
+    </button>
+    <button class="tool stamps" id="stampBtn" aria-haspopup="dialog">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3.2"/><path d="M12 3.5v3M12 17.5v3M3.5 12h3M17.5 12h3"/></svg>
+      <span class="lbl">印章</span><b id="stampCount">0</b>/8
+    </button>
+  </div>
+</header>
+
+<main class="app">
+
+  <!-- ============ 01 认识 ============ -->
+  <section class="view on" id="view-learn" aria-labelledby="h-learn">
+    <div class="stage">
+      <span class="tape" style="left:-26px;top:26px;transform:rotate(-32deg)" aria-hidden="true"></span>
+      <span class="tape" style="right:-24px;bottom:34px;transform:rotate(-28deg)" aria-hidden="true"></span>
+      <div class="stage-tag">
+        <span class="no">01</span>
+        <span><span class="cn">认识它</span><br><span class="en">Three parts</span></span>
+      </div>
+
+      <svg class="learn-svg" id="learnSvg" viewBox="0 0 720 560" aria-hidden="true">
+        <defs>
+          <linearGradient id="bladeGradR" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#e8cb85"/><stop offset=".55" stop-color="#d9b45f"/><stop offset="1" stop-color="#bd9246"/>
+          </linearGradient>
+          <linearGradient id="bladeGradL" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#cda955"/><stop offset="1" stop-color="#a9823a"/>
+          </linearGradient>
+          <linearGradient id="stickGrad" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#b98f4c"/><stop offset=".42" stop-color="#e0bd77"/><stop offset=".72" stop-color="#c9a259"/><stop offset="1" stop-color="#a37c3b"/>
+          </linearGradient>
+          <filter id="softShadow" x="-30%" y="-30%" width="160%" height="180%">
+            <feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#4a3a1c" flood-opacity=".22"/>
+          </filter>
+        </defs>
+
+        <g opacity=".26" stroke="#6d8e4f" stroke-width="1.4" fill="none">
+          <ellipse cx="360" cy="252" rx="250" ry="156" stroke-dasharray="3 8"/>
+          <path d="M120 300c60 26 150 38 240 38s180-12 240-38"/>
+        </g>
+
+        <g id="learnAssembly" filter="url(#softShadow)">
+          <g id="stickGroup">
+            <rect x="353" y="232" width="14" height="224" rx="7" fill="url(#stickGrad)" stroke="#8d6a30" stroke-width="1.2"/>
+            <path d="M355 300h10M355 362h10M355 420h10" stroke="#8d6a30" stroke-width="1.1" opacity=".55"/>
+            <ellipse cx="360" cy="455" rx="9" ry="4" fill="#a9823a" opacity=".35"/>
+          </g>
+          <g id="hubGroup">
+            <ellipse cx="360" cy="238" rx="22" ry="12" fill="#b38a3c" stroke="#8d6a30" stroke-width="1.2"/>
+            <ellipse cx="360" cy="234" rx="18" ry="9" fill="#d9b45f"/>
+            <circle cx="360" cy="236" r="5.4" fill="#6f5426"/>
+            <path d="M342 236c5-6 31-6 36 0" fill="none" stroke="#f3dfae" stroke-width="1.4" opacity=".75"/>
+          </g>
+          <g id="bladesGroup">
+            <path id="learnBladeL" d="M358 224C308 196 230 190 172 207c-16 5-16 22 2 26 58 13 130 20 184 17Z" fill="url(#bladeGradL)" stroke="#8d6a30" stroke-width="1.2"/>
+            <path id="learnBladeR" d="M362 224c50-28 128-34 186-17 16 5 16 22-2 26-58 13-130 20-184 17Z" fill="url(#bladeGradR)" stroke="#8d6a30" stroke-width="1.2"/>
+            <path d="M356 234c-46 12-120 18-176 14M364 234c46 12 120 18 176 14" fill="none" stroke="#a9823a" stroke-width="1.1" opacity=".55"/>
+            <path d="M180 214c46-6 120-2 174 12" fill="none" stroke="#f7e7bd" stroke-width="2" opacity=".55"/>
+            <path d="M540 214c-46-6-120-2-174 12" fill="none" stroke="#f7e7bd" stroke-width="2" opacity=".55"/>
+          </g>
+          <g id="spinLines" class="spin-lines" opacity="0">
+            <ellipse cx="360" cy="234" rx="198" ry="27" fill="none" stroke="#f7f2e0" stroke-width="2" stroke-dasharray="42 18" opacity=".75"/>
+            <ellipse cx="360" cy="234" rx="132" ry="19" fill="none" stroke="#f7f2e0" stroke-width="1.4" stroke-dasharray="26 14" opacity=".6"/>
+          </g>
+        </g>
+
+        <g class="airflow" id="airflowGroup" opacity="0" fill="none" stroke="#4a8f84" stroke-width="2.4" stroke-linecap="round">
+          <path d="M250 300c-8 42-2 78 18 106" stroke-dasharray="7 7"/>
+          <path d="M300 312c-4 38 2 70 18 92" stroke-dasharray="7 7"/>
+          <path d="M420 312c4 38-2 70-18 92" stroke-dasharray="7 7"/>
+          <path d="M470 300c8 42 2 78-18 106" stroke-dasharray="7 7"/>
+          <path d="M232 396l4 14 13-6M478 396l-4 14-13-6" stroke-dasharray="none"/>
+          <path d="M560 398c0-16 0-30 0-44" stroke="#c76a43" stroke-width="3.4"/>
+          <path d="M550 362l10-14 10 14" stroke="#c76a43" stroke-width="3.4"/>
+        </g>
+
+        <g id="learnHotspots">
+          <rect class="hotspot" data-hot="blade" x="138" y="176" width="444" height="96" rx="10"/>
+          <rect class="hotspot" data-hot="stick" x="334" y="250" width="52" height="216" rx="12"/>
+          <circle class="hotspot" data-hot="hub" cx="360" cy="238" r="31"/>
+        </g>
+
+        <g id="partLabels" font-family="Kaiti SC, STKaiti, KaiTi, serif" fill="#5a6a4d" font-size="17" pointer-events="none">
+          <path d="M492 150v40l-26 34" fill="none" stroke="#8a9a72" stroke-width="1.2" stroke-dasharray="4 5"/>
+          <text x="492" y="141" text-anchor="middle" font-size="21" fill="#405a34">叶片</text>
+          <text x="492" y="162" text-anchor="middle" font-size="12" fill="#8a9a72">扭出一点斜角</text>
+
+          <path d="M430 316h-38l-18-58" fill="none" stroke="#8a9a72" stroke-width="1.2" stroke-dasharray="4 5"/>
+          <text x="438" y="320" font-size="21" fill="#405a34">连接孔</text>
+          <text x="438" y="341" font-size="12" fill="#8a9a72">把两片叶子锁在轴上</text>
+
+          <path d="M470 408h-54l-42-22" fill="none" stroke="#8a9a72" stroke-width="1.2" stroke-dasharray="4 5"/>
+          <text x="478" y="412" font-size="21" fill="#405a34">竹签</text>
+          <text x="478" y="433" font-size="12" fill="#8a9a72">轴，也是手柄</text>
+        </g>
+        <g id="airflowText" opacity="0" font-family="Kaiti SC, STKaiti, KaiTi, serif" font-size="14" fill="#3d7a71">
+          <text x="212" y="444" text-anchor="end">空气被往下推</text>
+          <text x="596" y="360" fill="#a3502f">反过来推它向上</text>
+        </g>
+      </svg>
+
+      <div class="parts-tray" role="group" aria-label="三个零件">
+        <button class="tray-btn" data-part="blade" aria-pressed="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 14c6-6 14-7 18-4-4 6-11 9-18 8z"/><path d="M3 14c5 0 10 1 14 4"/></svg>
+          叶片<span class="done" aria-hidden="true">●</span>
+        </button>
+        <button class="tray-btn" data-part="hub" aria-pressed="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>
+          连接<span class="done" aria-hidden="true">●</span>
+        </button>
+        <button class="tray-btn" data-part="stick" aria-pressed="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M12 2v20M9.5 6h5M9.5 16h5"/><path d="M12 2c1.4 0 2 1.2 2 2.4"/></svg>
+          竹签<span class="done" aria-hidden="true">●</span>
+        </button>
+      </div>
+
+      <p class="stage-hint" id="learnHint">点一点图上或右边的零件，把它们都认一遍。</p>
+      <div class="stage-actions">
+        <button class="btn sm" id="assembleBtn">装起来</button>
+        <button class="btn sm" id="blowBtn">吹口气</button>
+      </div>
+    </div>
+
+    <aside class="panel">
+      <div class="panel-head">
+        <span class="panel-no">01</span>
+        <div><h2 id="h-learn">认识它</h2><p class="en">Three parts, one secret</p></div>
+      </div>
+      <p class="panel-lead">一根竹签、两片竹叶、一个孔。它没有马达，也没有电池，靠的是<em>叶片斜着切过空气</em>。</p>
+
+      <div class="part-card" aria-live="polite">
+        <h3><span id="partCardTitle">叶片</span><span id="partCardEn">The Blades</span></h3>
+        <p id="partCardDesc">两片竹叶，一左一右，扭出一点点斜角。它们兜住空气，是升力的来源。</p>
+        <p class="fact" id="partCardFact">小提示：叶片越斜，兜住的空气越多——但太斜就兜不住了。</p>
+      </div>
+
+      <div class="parts-progress">
+        <i id="partDot0" class="on"></i><i id="partDot1"></i><i id="partDot2"></i>
+        <span id="partProgressText">已认识 1 / 3</span>
+      </div>
+
+      <button class="btn wide" id="assembleBtn2" style="margin-top:12px">把零件装起来</button>
+
+      <div class="section-label"><b>它为什么会飞</b> · 一口气的功夫</div>
+      <div class="note-card">叶片斜着转过去，把空气<b>往下一推</b>；空气不服气，就把它<b>往上顶</b>。推下去的越多，顶回来的越大。</div>
+      <button class="btn ghost wide sm" id="whyBtn" style="margin-top:9px">看空气是怎么被推下去的 →</button>
+
+      <div class="foot-cta" style="margin-top:16px">
+        <button class="btn primary wide" data-go="design">去设计一只 →</button>
+      </div>
+    </aside>
+  </section>
+
+  <!-- ============ 02 设计 ============ -->
+  <section class="view" id="view-design" aria-labelledby="h-design">
+    <div class="stage">
+      <span class="tape" style="left:-28px;top:22px;transform:rotate(-34deg)" aria-hidden="true"></span>
+      <div class="stage-tag">
+        <span class="no">02</span>
+        <span><span class="cn">设计台</span><br><span class="en">Design bench</span></span>
+      </div>
+
+      <svg class="design-svg" id="designSvg" viewBox="0 0 720 560" aria-label="竹蜻蜓设计实时预览">
+        <defs>
+          <linearGradient id="bladeFill" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#e8cb85"/><stop offset=".55" stop-color="#d9b45f"/><stop offset="1" stop-color="#bd9246"/>
+          </linearGradient>
+          <pattern id="bambooGrain" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(8)">
+            <path d="M0 1h7M0 4h7" stroke="#5a421c" stroke-width=".7" opacity=".16"/>
+          </pattern>
+          <filter id="bladeShadow" x="-20%" y="-60%" width="140%" height="240%">
+            <feDropShadow dx="0" dy="7" stdDeviation="5" flood-color="#2f3f26" flood-opacity=".28"/>
+          </filter>
+        </defs>
+
+        <g opacity=".2" fill="none" stroke="#f7f4e4" stroke-width="1.2">
+          <circle cx="360" cy="252" r="186" stroke-dasharray="2 9"/>
+          <circle cx="360" cy="252" r="124" stroke-dasharray="2 9"/>
+          <path d="M360 30v44M360 430v44M120 252h44M556 252h44"/>
+        </g>
+
+        <g filter="url(#bladeShadow)">
+          <g class="spin-group" id="designRotor">
+            <path id="bladeR" d="" fill="url(#bladeFill)" stroke="#5f7a42" stroke-width="1.6"/>
+            <path id="bladeL" d="" fill="url(#bladeFill)" stroke="#5f7a42" stroke-width="1.6"/>
+            <path id="grainR" d="" fill="url(#bambooGrain)" stroke="none" opacity=".9"/>
+            <path id="grainL" d="" fill="url(#bambooGrain)" stroke="none" opacity=".9"/>
+            <path id="veinR" d="" fill="none" stroke="#7c5c28" stroke-width="1.2" opacity=".45"/>
+            <path id="veinL" d="" fill="none" stroke="#7c5c28" stroke-width="1.2" opacity=".45"/>
+            <circle cx="360" cy="252" r="17" fill="#405a34" stroke="#f6f0e1" stroke-width="2"/>
+            <circle cx="360" cy="252" r="6" fill="#f6f0e1"/>
+            <circle cx="360" cy="252" r="6" fill="none" stroke="#2c3a2a" stroke-width="1.2"/>
+          </g>
+          <rect x="354" y="252" width="12" height="188" rx="6" fill="#c9a259" stroke="#7c5c28" stroke-width="1.2"/>
+          <path d="M356 300h8M356 352h8M356 404h8" stroke="#7c5c28" stroke-width="1" opacity=".5"/>
+        </g>
+
+        <g id="dims" stroke="#f7f4e4" fill="none" opacity=".9" stroke-width="1.3">
+          <path id="dimLine" d="M0 0H0"/>
+          <path id="dimTickL" d="M0 0v0"/>
+          <path id="dimTickR" d="M0 0v0"/>
+        </g>
+        <g font-family="Iowan Old Style, Palatino, Georgia, serif" fill="#f7f4e4" font-size="13" letter-spacing=".04em">
+          <text id="dimLabel" x="360" y="0" text-anchor="middle">总展长 190 mm</text>
+        </g>
+
+        <g id="angleInset" transform="translate(512,432)">
+          <rect x="-58" y="-30" width="150" height="86" rx="10" fill="rgba(30,46,26,.28)" stroke="rgba(247,244,228,.35)" stroke-width="1"/>
+          <path d="M-38 26H78" stroke="#f7f4e4" stroke-width="1.4"/>
+          <path id="pitchLine" d="M-38 26H78" stroke="#f0c873" stroke-width="3.2" stroke-linecap="round"/>
+          <path id="pitchArc" d="" fill="none" stroke="#f7f4e4" stroke-width="1.2" stroke-dasharray="3 3"/>
+          <text id="pitchText" x="0" y="12" fill="#f7f4e4" font-family="Iowan Old Style, Georgia, serif" font-size="13">26°</text>
+          <text x="-38" y="-12" fill="#e9e4ca" font-family="Kaiti SC, KaiTi, serif" font-size="11">叶片侧面 · 倾角</text>
+        </g>
+
+      </svg>
+
+      <div class="design-card"><b>现在这架</b><br><span id="designCardText">叶片 95 mm · 宽 24 mm · 倾角 26°</span></div>
+      <p class="stage-hint">拖一拖滑杆，看图纸怎么变。转一下，看看它在空气里的样子。</p>
+      <div class="stage-actions">
+        <button class="btn sm primary" id="goFlight2">去试飞 →</button>
+        <button class="btn sm" id="spinPreview" aria-pressed="false">转一下</button>
+      </div>
+    </div>
+
+    <aside class="panel">
+      <div class="panel-head">
+        <span class="panel-no">02</span>
+        <div><h2 id="h-design">设计它</h2><p class="en">Draw, then twist</p></div>
+      </div>
+      <p class="panel-lead">做一只只属于你的。先决定<em>叶子多长、多宽、扭多斜</em>——每一样都会改变它飞起来的样子。</p>
+
+      <div class="presets" aria-label="现成款式">
+        <button class="preset" data-preset="standard">标准款</button>
+        <button class="preset" data-preset="big">大叶片</button>
+        <button class="preset" data-preset="light">轻巧款</button>
+      </div>
+
+      <div class="control">
+        <div class="control-head"><label for="rangeL">叶片长度</label><output id="outL">95<small>mm</small></output></div>
+        <input type="range" id="rangeL" min="60" max="130" step="1" value="95">
+        <p class="control-note">从中心孔到叶尖。两边各一片。</p>
+      </div>
+
+      <div class="control">
+        <div class="control-head"><label for="rangeW">叶片宽度</label><output id="outW">24<small>mm</small></output></div>
+        <input type="range" id="rangeW" min="10" max="36" step="1" value="24">
+        <p class="control-note">宽一点更兜风，也会更重。</p>
+      </div>
+
+      <div class="control">
+        <div class="control-head"><label for="rangeP">叶片倾角</label><output id="outP">26<small>°</small></output></div>
+        <input type="range" id="rangeP" min="4" max="46" step="1" value="26">
+        <p class="control-note">叶片扭多少度。太平等着空转，太陡会打滑。</p>
+      </div>
+
+      <div class="control">
+        <div class="control-head"><span class="lbl">叶片形状</span></div>
+        <div class="seg" role="group" aria-label="叶片形状">
+          <button data-shape="oval" aria-pressed="true">
+            <svg viewBox="0 0 34 24" fill="currentColor"><ellipse cx="17" cy="12" rx="14" ry="6"/><rect x="15.4" y="10" width="5" height="5" fill="#f6f0e1" rx="2"/></svg>
+            椭圆
+          </button>
+          <button data-shape="wing" aria-pressed="false">
+            <svg viewBox="0 0 34 24" fill="currentColor"><path d="M3 16c6-8 16-10 28-6-8 8-18 11-28 8z"/><rect x="15.4" y="10" width="5" height="5" fill="#f6f0e1" rx="2"/></svg>
+            尖翼
+          </button>
+          <button data-shape="fan" aria-pressed="false">
+            <svg viewBox="0 0 34 24" fill="currentColor"><path d="M3 18c8-9 20-11 28-6 0 6-8 9-16 9s-11-1-12-3z"/><rect x="15.4" y="10" width="5" height="5" fill="#f6f0e1" rx="2"/></svg>
+            扇形
+          </button>
+        </div>
+      </div>
+
+      <div class="control">
+        <div class="control-head"><span class="lbl">竹片颜色</span></div>
+        <div class="swatches" id="swatches" role="group" aria-label="竹片颜色"></div>
+      </div>
+
+      <div class="readouts">
+        <div class="readout"><div class="k">总展长</div><div class="v"><span id="outSpan">190</span><small>mm</small></div><div class="sub">两片叶尖之间</div></div>
+        <div class="readout"><div class="k">整只重量</div><div class="v"><span id="outMass">5.5</span><small>g</small></div><div class="sub">竹片 + 竹签</div></div>
+        <div class="readout"><div class="k">升力 / 重力</div><div class="v"><span id="outLift">1.7</span><small>倍</small></div><div class="sub" id="outLiftWord">够劲儿</div></div>
+        <div class="readout"><div class="k">搓满转速</div><div class="v"><span id="outRpm">1280</span><small>rpm</small></div><div class="sub">手搓大约的数</div></div>
+      </div>
+
+      <div class="meter">
+        <div class="top"><span>升力</span><b id="meterLiftWord">够劲儿</b></div>
+        <div class="meter-track"><i id="meterLift" style="width:60%"></i></div>
+      </div>
+      <div class="meter">
+        <div class="top"><span>抗风稳不稳</span><b id="meterStabWord">稳</b></div>
+        <div class="meter-track warm"><i id="meterStab" style="width:70%"></i></div>
+      </div>
+
+      <div class="design-warning" id="designWarn"></div>
+
+      <div class="foot-cta">
+        <button class="btn primary wide" id="goFlight">拿去试飞 →</button>
+      </div>
+      <button class="btn ghost wide sm" id="saveToCompare" style="margin-top:7px">先存进比飞台</button>
+    </aside>
+  </section>
+
+  <!-- ============ 03 试飞 ============ -->
+  <section class="view" id="view-flight" aria-labelledby="h-flight">
+    <div class="stage">
+      <span class="tape" style="left:-28px;top:20px;transform:rotate(-34deg)" aria-hidden="true"></span>
+      <div class="stage-tag">
+        <span class="no">03</span>
+        <span><span class="cn">试飞场</span><br><span class="en">Open air</span></span>
+      </div>
+
+      <canvas class="flight-canvas" id="flightCanvas" role="img" aria-label="竹蜻蜓试飞动画"></canvas>
+
+      <div class="flight-hud" aria-live="off">
+        <div class="hud-item"><span class="k">高度</span><span class="v"><span id="hudAlt">0.0</span><small>m</small></span></div>
+        <div class="hud-item"><span class="k">转速</span><span class="v"><span id="hudRpm">0</span><small>rpm</small></span></div>
+        <div class="hud-item"><span class="k">时间</span><span class="v"><span id="hudTime">0.0</span><small>s</small></span></div>
+      </div>
+
+      <div class="flight-result" id="flightResult" aria-live="polite" hidden>
+        <p class="rg">Flight report · 试飞报告</p>
+        <p class="big"><span id="resultAlt">0.00</span><small> 米</small></p>
+        <p class="sub">最高处 · 滞空 <b id="resultAir">0.0</b> 秒 · <span id="resultRpm">0</span> rpm</p>
+        <p class="sub" id="resultComment" style="margin-top:6px;color:var(--ink-2)"></p>
+        <div class="row">
+          <button class="btn sm" id="againBtn">再飞一次</button>
+          <button class="btn sm primary" id="saveFlightBtn">存进比飞台</button>
+        </div>
+      </div>
+
+      <p class="stage-hint" id="flightHint">按住下面的按钮别松手，听见呼的一声再放开。</p>
+    </div>
+
+    <aside class="panel">
+      <div class="panel-head">
+        <span class="panel-no">03</span>
+        <div><h2 id="h-flight">试飞它</h2><p class="en">Rub, release, watch</p></div>
+      </div>
+      <p class="panel-lead">把竹签夹在两只手掌中间，<em>用力搓</em>，然后松手。搓得越久，它转得越快、飞得越高。</p>
+
+      <div class="slot" style="margin-top:4px">
+        <span class="dot" id="flightDesignDot"></span>
+        <span class="nm">现在这架</span>
+        <span class="dim" id="flightDesignDim">95 · 24 · 26°</span>
+        <button class="x" id="toDesignBtn" title="回设计台" aria-label="回设计台">↺</button>
+      </div>
+
+      <div class="charge-wrap">
+        <button class="charge-btn" id="chargeBtn" aria-label="按住搓一搓，松开试飞">
+          <span class="fill" id="chargeFill"></span>
+          <span class="lbl">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8c3-3 5 3 8 0s5 3 8 0M4 16c3-3 5 3 8 0s5 3 8 0"/></svg>
+            <span id="chargeText">按住搓一搓</span>
+          </span>
+        </button>
+        <div class="charge-dial" id="chargeDial" style="--p:0"><b id="chargePct">0%</b></div>
+      </div>
+
+      <div class="flight-tools">
+        <label class="switch"><input type="checkbox" id="slowChk"><span class="track"></span>慢动作</label>
+        <button class="btn ghost sm" id="againBtn2">重飞</button>
+      </div>
+
+      <div class="section-label"><b>比飞台</b> · 最多三架</div>
+      <div class="compare-rack">
+        <div class="compare-slots" id="compareSlots"></div>
+        <div style="display:flex;gap:6px;margin-top:8px">
+          <button class="btn primary sm" id="raceBtn" style="flex:1" disabled>同场比飞</button>
+          <button class="btn ghost sm" id="clearCompareBtn">清空</button>
+        </div>
+        <button class="btn ghost wide sm" id="exitCompare" style="margin-top:6px" hidden>退出比飞，自己飞 →</button>
+        <p class="small muted" style="margin-top:6px">在「设计」里调好一架，飞一次或存起来，就能放在这里比。比飞统一按搓满来算。</p>
+      </div>
+
+      <div class="foot-cta" style="margin-top:16px">
+        <button class="btn wide" data-go="experiment">去做科学实验 →</button>
+      </div>
+    </aside>
+  </section>
+
+  <!-- ============ 04 实验 ============ -->
+  <section class="view" id="view-experiment" aria-labelledby="h-experiment">
+    <div class="stage">
+      <span class="tape" style="left:-26px;top:24px;transform:rotate(-33deg)" aria-hidden="true"></span>
+      <div class="stage-tag">
+        <span class="no">04</span>
+        <span><span class="cn">实验台</span><br><span class="en">One variable</span></span>
+      </div>
+
+      <div class="exp-lockbar" id="expLockbar" aria-label="锁定的参数"></div>
+
+      <div class="chart-wrap">
+        <svg id="expChart" viewBox="0 0 680 360" role="img" aria-label="实验记录曲线"></svg>
+        <div class="chart-empty" id="chartEmpty"><div><b>还没有数据</b>挑一个值，按下「试飞这个」。</div></div>
+        <div class="chart-tip" id="chartTip"></div>
+      </div>
+
+      <p class="stage-hint" id="expHint">这条曲线会记住每一架飞多高。</p>
+    </div>
+
+    <aside class="panel">
+      <div class="panel-head">
+        <span class="panel-no">04</span>
+        <div><h2 id="h-experiment">只改一个</h2><p class="en">One variable at a time</p></div>
+      </div>
+      <p class="panel-lead">科学家的规矩：<em>每次只改一个地方</em>，其他都别动。这样才知道，飞得高到底是谁的功劳。</p>
+
+      <div class="challenge" id="challenge">
+        <span class="medal" aria-hidden="true">4m</span>
+        <p><b>小挑战</b>：让一架竹蜻蜓飞过 4 米。</p>
+        <span class="state" id="challengeState">最高 0.00 m</span>
+      </div>
+
+      <div class="section-label"><b>这一轮改什么</b></div>
+      <div class="exp-vars" role="group" aria-label="实验变量">
+        <button class="exp-var" data-var="length" aria-pressed="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 12h18M6 8v8M18 8v8"/><path d="M9 12h6"/></svg>
+          叶片长度
+        </button>
+        <button class="exp-var" data-var="width" aria-pressed="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M6 4v16M18 4v16M6 12h12"/><path d="M9 7l3-3 3 3M9 17l3 3 3-3"/></svg>
+          叶片宽度
+        </button>
+        <button class="exp-var" data-var="pitch" aria-pressed="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 19h18M3 19 18 6"/><path d="M9 19a6 6 0 0 0 2-4"/></svg>
+          叶片倾角
+        </button>
+        <button class="exp-var" data-var="shape" aria-pressed="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 15c5-7 13-9 18-5-3 7-11 10-18 8z"/><path d="M9 5c3-2 7-2 10 0"/></svg>
+          叶片形状
+        </button>
+      </div>
+
+      <div class="control" style="margin-top:10px">
+        <div class="control-head"><span class="lbl" id="valueLabel">这一轮用多长？</span><output id="outValue">95<small>mm</small></output></div>
+        <div class="value-chips" id="valueChips" role="group" aria-label="变量取值"></div>
+      </div>
+
+      <div class="control">
+        <div class="control-head"><span class="lbl">先猜一猜：会比上一次高吗？</span></div>
+        <div class="predict" id="predictRow" role="group" aria-label="预测">
+          <button data-pred="up" aria-pressed="false"><b>↑</b>更高</button>
+          <button data-pred="same" aria-pressed="false"><b>≈</b>差不多</button>
+          <button data-pred="down" aria-pressed="false"><b>↓</b>更低</button>
+        </div>
+        <p class="control-note" id="predictNote">第一次没有参照，先随便飞一次。</p>
+      </div>
+
+      <div class="run-row">
+        <button class="btn primary" id="runExp">试飞这个</button>
+      </div>
+      <button class="btn ghost wide sm" id="resetBaseline" style="margin-top:7px">把设计台的这架设为基准</button>
+
+      <div class="exp-result" id="expResult" aria-live="polite"></div>
+      <div class="discovery" id="discovery">
+        <div class="k">Aha! · 小发现</div>
+        <p id="discoveryText"></p>
+      </div>
+
+      <div class="section-label"><b>实验记录</b> · 本机保存</div>
+      <div class="records">
+        <table>
+          <thead><tr><th>改什么</th><th>取值</th><th>最高</th><th>猜中</th></tr></thead>
+          <tbody id="recordsBody"></tbody>
+        </table>
+        <div class="records-empty" id="recordsEmpty">还没有记录，飞一次看看。</div>
+      </div>
+      <div class="records-foot"><span id="recordsCount">0 条记录</span><button class="btn ghost sm" id="clearRecords" style="min-height:26px;font-size:10px;padding:0 8px">清空记录</button></div>
+
+      <div class="foot-cta" style="margin-top:16px">
+        <button class="btn wide" data-go="build">照图纸做一只真的 →</button>
+      </div>
+    </aside>
+  </section>
+
+  <!-- ============ 05 制作 ============ -->
+  <section class="view" id="view-build" aria-labelledby="h-build">
+    <div class="stage">
+      <span class="tape" style="left:-30px;top:20px;transform:rotate(-35deg)" aria-hidden="true"></span>
+      <div class="stage-tag">
+        <span class="no">05</span>
+        <span><span class="cn">制作间</span><br><span class="en">Make it real</span></span>
+      </div>
+
+      <svg class="build-svg" id="buildSvg" viewBox="0 0 720 560" aria-label="制作步骤示意图">
+        <defs>
+          <linearGradient id="matGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#e8cb85"/><stop offset="1" stop-color="#c39c50"/>
+          </linearGradient>
+          <linearGradient id="woodGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#e6cfa9"/><stop offset="1" stop-color="#cdb086"/>
+          </linearGradient>
+        </defs>
+
+        <g class="step-art" data-step="0">
+          <rect x="188" y="196" width="344" height="96" rx="8" fill="url(#matGrad)" stroke="#8d6a30" stroke-width="2" transform="rotate(-2 360 244)"/>
+          <path d="M208 222h304M208 266h304" stroke="#8d6a30" stroke-width="1.2" stroke-dasharray="6 7" opacity=".55"/>
+          <path d="M360 200v88" stroke="#c76a43" stroke-width="1.6" stroke-dasharray="5 5"/>
+          <g stroke="#5b6b4c" stroke-width="2" fill="none">
+            <path d="M180 342h360M180 334v16M540 334v16M180 352v16M540 352v16"/>
+            <path d="M240 338v8M300 338v8M420 338v8M480 338v8"/>
+          </g>
+          <text x="360" y="386" text-anchor="middle" font-family="Kaiti SC, KaiTi, serif" font-size="15" fill="#6a7756">按图纸量出两片叶子，沿中线画一条虚线</text>
+          <g transform="translate(540 180) rotate(34)">
+            <rect x="0" y="0" width="13" height="82" rx="3" fill="#e0b45f" stroke="#8d6a30" stroke-width="1.4"/>
+            <path d="M13 82l-2 18h-9l-2-18z" fill="#efe0bd" stroke="#8d6a30" stroke-width="1.2"/>
+            <path d="M13 82l-2 18h-4V82z" fill="#4b4a3f"/>
+          </g>
+        </g>
+
+        <g class="step-art" data-step="1" hidden>
+          <rect x="210" y="250" width="300" height="80" rx="7" fill="url(#matGrad)" stroke="#8d6a30" stroke-width="2" transform="rotate(-2 360 290)"/>
+          <path d="M232 290h256" stroke="#c76a43" stroke-width="1.6" stroke-dasharray="5 5"/>
+          <path d="M470 250l34-34 18 18-34 34" fill="#efe6d1" stroke="#5b6b4c" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M470 250l14 14-34 34-18-18z" fill="#d8d2c0" stroke="#5b6b4c" stroke-width="1.6"/>
+          <path d="M440 310c-10 6-14 14-10 22 4 8 14 8 18 0" fill="none" stroke="#b38a3c" stroke-width="2.4" stroke-linecap="round"/>
+          <path d="M410 326c-12 2-20 8-22 16" fill="none" stroke="#b38a3c" stroke-width="2.4" stroke-linecap="round"/>
+          <text x="360" y="384" text-anchor="middle" font-family="Kaiti SC, KaiTi, serif" font-size="15" fill="#6a7756">沿着虚线慢慢削薄——这一步请大人来</text>
+          <text x="360" y="410" text-anchor="middle" font-family="Kaiti SC, KaiTi, serif" font-size="12" fill="#a3502f">刀刃朝外，手指缩在后面</text>
+        </g>
+
+        <g class="step-art" data-step="2" hidden>
+          <rect x="206" y="236" width="308" height="88" rx="10" fill="url(#matGrad)" stroke="#8d6a30" stroke-width="2" transform="rotate(-2 360 280)"/>
+          <path d="M206 280c50-26 100 22 150-4s108-24 158 2" fill="none" stroke="#f7e7bd" stroke-width="3" opacity=".7"/>
+          <rect x="270" y="342" width="180" height="34" rx="6" fill="#c9b98f" stroke="#8d7a57" stroke-width="1.6"/>
+          <path d="M276 354h168M276 364h168" stroke="#8d7a57" stroke-width="1" opacity=".5"/>
+          <path d="M430 368c14 4 22 10 24 18M430 380c12 2 18 6 20 12" fill="none" stroke="#b38a3c" stroke-width="2" stroke-linecap="round" opacity=".6"/>
+          <text x="360" y="430" text-anchor="middle" font-family="Kaiti SC, KaiTi, serif" font-size="15" fill="#6a7756">用砂纸把边和叶尖磨圆，摸起来不扎手</text>
+        </g>
+
+        <g class="step-art" data-step="3" hidden>
+          <rect x="196" y="238" width="328" height="92" rx="10" fill="url(#matGrad)" stroke="#8d6a30" stroke-width="2" transform="rotate(-2 360 284)"/>
+          <circle cx="360" cy="284" r="12" fill="#8d6a30"/>
+          <circle cx="360" cy="284" r="5" fill="#6f5426"/>
+          <g transform="translate(360 284)">
+            <path d="M0 0v-52" stroke="#5b6b4c" stroke-width="5" stroke-linecap="round"/>
+            <path d="M-15-66h30l-5 16h-20z" fill="#d8d2c0" stroke="#5b6b4c" stroke-width="1.6"/>
+            <path d="M0-52l-9 14h18z" fill="#efeee6" stroke="#5b6b4c" stroke-width="1.4"/>
+          </g>
+          <path d="M436 324c18 4 26 12 28 22" fill="none" stroke="#b38a3c" stroke-width="2.4" stroke-linecap="round"/>
+          <text x="360" y="386" text-anchor="middle" font-family="Kaiti SC, KaiTi, serif" font-size="15" fill="#6a7756">在正中间钻一个 3.5 mm 的小孔，别偏</text>
+          <text x="360" y="412" text-anchor="middle" font-family="Kaiti SC, KaiTi, serif" font-size="12" fill="#a3502f">没有锥子？请大人用细钉子和锤子</text>
+        </g>
+
+        <g class="step-art" data-step="4" hidden>
+          <rect x="196" y="238" width="328" height="84" rx="10" fill="url(#matGrad)" stroke="#8d6a30" stroke-width="2" transform="rotate(-2 360 280)"/>
+          <path d="M360 238v190" stroke="#c9a259" stroke-width="12" stroke-linecap="round"/>
+          <path d="M360 238v190" stroke="#8d6a30" stroke-width="2" opacity=".35"/>
+          <circle cx="360" cy="280" r="12" fill="#405a34"/>
+          <circle cx="360" cy="280" r="5" fill="#c9a259"/>
+          <g transform="translate(508 250)">
+            <path d="M0 0h22v54H0z" fill="#e8e2d2" stroke="#5b6b4c" stroke-width="1.6"/>
+            <path d="M11 54v18" stroke="#5b6b4c" stroke-width="5"/>
+            <path d="M5 54h12v6H5z" fill="#c76a43" stroke="#8d4326" stroke-width="1.2"/>
+          </g>
+          <text x="360" y="458" text-anchor="middle" font-family="Kaiti SC, KaiTi, serif" font-size="15" fill="#6a7756">竹签穿进孔里，点一点白胶，等它干</text>
+          <text x="360" y="484" text-anchor="middle" font-family="Kaiti SC, KaiTi, serif" font-size="12" fill="#a3502f">叶片要平，竹签要直，不然会抖</text>
+        </g>
+
+        <g class="step-art" data-step="5" hidden>
+          <g transform="translate(360 258)">
+            <ellipse cx="0" cy="0" rx="132" ry="15" fill="#d9b45f" stroke="#8d6a30" stroke-width="1.8"/>
+            <ellipse cx="0" cy="0" rx="108" ry="10" fill="none" stroke="#f7e7bd" stroke-width="2" opacity=".6"/>
+            <path d="M0-10v104" stroke="#c9a259" stroke-width="10" stroke-linecap="round"/>
+            <circle cx="0" cy="0" r="11" fill="#405a34"/>
+            <ellipse cx="0" cy="96" rx="34" ry="12" fill="none" stroke="#c76a43" stroke-width="2" stroke-dasharray="5 5"/>
+          </g>
+          <path d="M232 286c-16 26-18 52-6 76" fill="none" stroke="#4a8f84" stroke-width="2.2" stroke-dasharray="6 6"/>
+          <path d="M488 286c16 26 18 52 6 76" fill="none" stroke="#4a8f84" stroke-width="2.2" stroke-dasharray="6 6"/>
+          <path d="M226 362l-3 14 14-4M494 362l3 14-14-4" fill="none" stroke="#4a8f84" stroke-width="2.2" stroke-linecap="round"/>
+          <text x="360" y="430" text-anchor="middle" font-family="Kaiti SC, KaiTi, serif" font-size="15" fill="#6a7756">两只手掌夹住竹签，用力一搓，松手</text>
+          <text x="360" y="456" text-anchor="middle" font-family="Kaiti SC, KaiTi, serif" font-size="12" fill="#a3502f">去空地、朝着没人的方向飞</text>
+        </g>
+      </svg>
+
+      <div class="build-progress" id="buildDots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i><i></i></div>
+      <p class="stage-hint" id="buildHint">第一步：按图纸量出两片叶子。</p>
+      <div class="stage-actions">
+        <button class="btn sm" id="prevStep">← 上一步</button>
+        <button class="btn sm" id="nextStep">下一步 →</button>
+      </div>
+    </div>
+
+    <aside class="panel">
+      <div class="panel-head">
+        <span class="panel-no">05</span>
+        <div><h2 id="h-build">做一只真的</h2><p class="en">Paper to bamboo</p></div>
+      </div>
+      <p class="panel-lead">屏幕上的这只再漂亮，也不如手里能飞的那只。备齐材料，<em>20 分钟</em>就能做出来。</p>
+
+      <div class="print-row">
+        <button class="btn primary" id="printBtn">打印 1:1 图纸</button>
+        <button class="btn ghost" id="toDesignBtn2">改改尺寸</button>
+      </div>
+      <p class="small muted" style="margin-top:6px">打印时选「实际大小 / 100%」，别选「适合页面」，量出来才是真尺寸。</p>
+
+      <div class="section-label"><b>材料清单</b> · 点一下打勾</div>
+      <div class="materials" id="materials"></div>
+
+      <div class="section-label"><b>六步</b> · 点开看大图</div>
+      <div class="steps" id="stepsList"></div>
+
+      <div class="safety">
+        <b>大人陪在旁边</b>
+        美工刀、锥子、热熔胶都容易伤人：削竹片、钻孔这两步请大人来，小朋友负责量、画、磨和试飞。试飞时朝空地，别对着人和窗户。
+      </div>
+
+    </aside>
+  </section>
+
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite">
+  <span class="seal" aria-hidden="true">✦</span>
+  <span class="txt"><b id="toastTitle">印章 +1</b><span id="toastText"></span></span>
+</div>
+<div class="confetti" id="confetti" aria-hidden="true"></div>
+
+<dialog class="dialog" id="stampBook" aria-labelledby="stampTitle">
+  <div class="dialog-head">
+    <div>
+      <h2 id="stampTitle">我的印章册</h2>
+      <p>在工坊里做完一件事，就会盖一个章。</p>
+    </div>
+    <button class="close" id="closeStamps" aria-label="关闭">✕</button>
+  </div>
+  <div class="dialog-body">
+    <div class="stamp-grid" id="stampGrid"></div>
+    <div class="stamp-foot">
+      <span>进度 <b id="stampTotal">0 / 8</b> · 保存在这台设备里</span>
+      <button class="btn ghost sm" id="resetAll">全部重来</button>
+    </div>
+  </div>
+</dialog>
+
+<dialog class="dialog" id="whyDialog" aria-labelledby="whyTitle">
+  <div class="dialog-head">
+    <div>
+      <h2 id="whyTitle">空气是怎么被推下去的？</h2>
+      <p>竹蜻蜓没有翅膀在扇，它只是斜着转。</p>
+    </div>
+    <button class="close" id="whyClose" aria-label="关闭">✕</button>
+  </div>
+  <div class="dialog-body">
+    <div class="why-grid">
+      <div class="why-step"><span class="n">1</span><p>叶片不是平平的，它扭了一个<b>倾角</b>。转起来时，前缘先切进空气。</p></div>
+      <div class="why-step"><span class="n">2</span><p>斜着的叶片把空气<b>往下压</b>。空气被压下去，就会反过来把叶片<b>往上顶</b>。</p></div>
+      <div class="why-step"><span class="n">3</span><p>转得越快、叶片兜住的风越多，往上顶的力就越大。等它<b>大过重量</b>，竹蜻蜓就飞起来了。</p></div>
+    </div>
+    <svg class="why-svg" viewBox="0 0 460 210" aria-hidden="true">
+      <defs>
+        <linearGradient id="whySky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eaf3e2"/><stop offset="1" stop-color="#f8f2e1"/></linearGradient>
+        <marker id="arrowHead" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 8 4 0 8z" fill="#4a8f84"/></marker>
+        <marker id="arrowHead2" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 8 4 0 8z" fill="#c76a43"/></marker>
+      </defs>
+      <rect width="460" height="210" fill="url(#whySky)"/>
+      <g transform="translate(230 74)">
+        <ellipse cx="0" cy="0" rx="112" ry="11" fill="#d9b45f" stroke="#8d6a30" stroke-width="1.4"/>
+        <path d="M-104 0c14-16 40-20 58-8M104 0c-14-16-40-20-58-8" fill="#e8cb85" stroke="#8d6a30" stroke-width="1.2"/>
+        <circle cx="0" cy="0" r="8" fill="#405a34"/>
+        <path d="M0 6v62" stroke="#c9a259" stroke-width="7" stroke-linecap="round"/>
+      </g>
+      <g stroke="#4a8f84" stroke-width="2.2" fill="none" marker-end="url(#arrowHead)" stroke-linecap="round">
+        <path d="M130 96c-10 30-8 54 6 72"/><path d="M180 100c-6 28-2 50 10 64"/>
+        <path d="M280 100c6 28 2 50-10 64"/><path d="M330 96c10 30 8 54-6 72"/>
+      </g>
+      <g stroke="#c76a43" stroke-width="3" fill="none" marker-end="url(#arrowHead2)" stroke-linecap="round">
+        <path d="M376 146V46"/>
+      </g>
+      <text x="230" y="34" text-anchor="middle" font-family="Kaiti SC, KaiTi, serif" font-size="15" fill="#405a34">空气被往下推 → 竹蜻蜓被往上顶</text>
+      <text x="230" y="196" text-anchor="middle" font-family="Kaiti SC, KaiTi, serif" font-size="12" fill="#6a7756">推力大过自己的重量，就离开地面了</text>
+    </svg>
+  </div>
+</dialog>
+
+<section class="print-sheet" id="printSheet" aria-hidden="true">
+  <div class="print-head">
+    <div>
+      <h2>竹蜻蜓工坊 · 制作图纸</h2>
+      <p>Bamboo Whirligig Workshop · 1:1 pattern sheet</p>
+    </div>
+    <div class="print-meta">
+      设计：<span id="printDesignName">标准款</span><br>
+      日期：<span id="printDate">—</span><br>
+      比例 1:1 · A4 横向 · 请按「实际大小」打印
+    </div>
+  </div>
+  <div class="print-figure">
+    <svg id="templateSvg" viewBox="0 0 270 100" width="270mm" height="100mm" aria-label="1比1叶片模板"></svg>
+  </div>
+  <div class="print-notes">
+    <div>
+      <h3>材料与工具</h3>
+      <ul>
+        <li>竹片 / 冰棒棍 1 片（约 15 cm 长，2–3 mm 厚）</li>
+        <li>竹签 1 根（约 15 cm，Ø3–4 mm）</li>
+        <li>砂纸、尺、铅笔、白胶（或热熔胶）</li>
+        <li>美工刀、锥子 —— 由大人操作</li>
+      </ul>
+      <h3>四步做一只</h3>
+      <ul>
+        <li>1. 把模板剪下来，贴在竹片上，沿线画出两片叶子。</li>
+        <li>2. 大人沿虚线削薄叶片，小朋友用砂纸磨圆边角。</li>
+        <li>3. 在中心钻 Ø3.5 mm 孔，穿入竹签，点胶固定。</li>
+        <li>4. 按中心线轻轻扭出倾角，晾干后试飞。</li>
+      </ul>
+    </div>
+    <div>
+      <h3>这一架的参数</h3>
+      <table class="print-table">
+        <tr><th>叶片长度</th><td><span id="printL">95</span> mm（单片）</td></tr>
+        <tr><th>总展长</th><td><span id="printSpan">190</span> mm</td></tr>
+        <tr><th>叶片宽度</th><td><span id="printW">24</span> mm</td></tr>
+        <tr><th>叶片倾角</th><td><span id="printP">26</span>°</td></tr>
+        <tr><th>叶片形状</th><td><span id="printShape">椭圆</span></td></tr>
+        <tr><th>整只重量</th><td>约 <span id="printMass">5.5</span> g</td></tr>
+      </table>
+      <div class="print-warn"><b>注意：</b>美工刀与钻孔请大人操作；试飞朝空旷处，不要对着人和窗户。竹片有毛刺时先磨再玩。</div>
+      <p class="print-note">模板上的虚线是中心线与扭转参考线；小圆是竹签孔。打印后先用尺量一下 100 mm 刻度，确认没有缩放。</p>
+    </div>
+  </div>
+  <div class="print-foot">
+    <span>Peanut's Cabinet · 竹蜻蜓工坊</span>
+    <span>剪下 → 画线 → 削薄 → 钻孔 → 穿上签子 → 扭一扭 → 试飞</span>
+  </div>
+</section>
+<noscript><p style="padding:20px;font-family:sans-serif">这个工坊需要 JavaScript 才能转起来，请在浏览器里打开。</p></noscript>
+<script>
+(() => {
+'use strict';
+
+/* ============================================================
+   0. 小工具
+   ============================================================ */
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const round = (v, n = 1) => Math.round(v * 10 ** n) / 10 ** n;
+const fixed = (v, n = 1) => Number(v).toFixed(n);
+const REDUCED = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const NS = 'http://www.w3.org/2000/svg';
+
+function el(tag, attrs = {}, parent) {
+  const node = document.createElementNS(NS, tag);
+  for (const k in attrs) {
+    if (k === 'text') node.textContent = attrs[k];
+    else node.setAttribute(k, attrs[k]);
+  }
+  if (parent) parent.appendChild(node);
+  return node;
+}
+function shade(hex, p) {
+  const n = parseInt(hex.slice(1), 16);
+  let r = (n >> 16) & 255, g = (n >> 8) & 255, b = n & 255;
+  const mix = (c) => Math.round(p >= 0 ? c + (255 - c) * p : c * (1 + p));
+  r = clamp(mix(r), 0, 255); g = clamp(mix(g), 0, 255); b = clamp(mix(b), 0, 255);
+  return '#' + ((1 << 24) | (r << 16) | (g << 8) | b).toString(16).slice(1);
+}
+
+/* ============================================================
+   1. 设计 & 物理
+   ============================================================ */
+const G = 9.81;
+const SHAPES = {
+  oval: { name: '椭圆', en: 'Oval', f: 0.80, eff: 1.00 },
+  wing: { name: '尖翼', en: 'Pointed', f: 0.74, eff: 0.92 },
+  fan:  { name: '扇形', en: 'Fan', f: 0.90, eff: 1.02 }
+};
+const COLORS = [
+  { id: 'bamboo',    name: '原竹', hex: '#d9b45f' },
+  { id: 'green',     name: '青竹', hex: '#9eb874' },
+  { id: 'honey',     name: '蜜蜡', hex: '#c99252' },
+  { id: 'persimmon', name: '柿染', hex: '#c76a43' },
+  { id: 'sakura',    name: '樱粉', hex: '#d9a3a3' },
+  { id: 'ink',       name: '乌竹', hex: '#55544a' }
+];
+const DEFAULT_DESIGN = { L: 95, W: 24, pitch: 26, shape: 'oval', color: 'bamboo' };
+const AREF = 2 * 0.095 * 0.024 * 0.8;
+const PRESETS = {
+  standard: { L: 95, W: 24, pitch: 26, shape: 'oval' },
+  big:      { L: 112, W: 28, pitch: 28, shape: 'fan' },
+  light:    { L: 78, W: 18, pitch: 22, shape: 'wing' }
+};
+
+const colorOf = (d) => COLORS.find((c) => c.id === d.color) || COLORS[0];
+const shapeOf = (d) => SHAPES[d.shape] || SHAPES.oval;
+
+function designMass(d) {
+  return (1.6 + 0.6 + 2 * (d.L * d.W * 1.2 * 0.0006)) / 1000; // kg
+}
+function aerodynamics(d) {
+  const A = 2 * (d.L / 1000) * (d.W / 1000) * shapeOf(d).f;
+  const pitchF = Math.exp(-Math.pow((d.pitch - 30) / 14, 2)) / Math.exp(-Math.pow((26 - 30) / 14, 2));
+  const spanF = d.L <= 95 ? 1 : 1 / (1 + ((d.L - 95) / 32) ** 3);
+  const widthF = d.W <= 26 ? 1 : 1 / (1 + ((d.W - 26) / 10) ** 2);
+  const R = 1.7 * Math.pow(A / AREF, 0.28) * pitchF * shapeOf(d).eff * spanF * widthF;
+  return { A, R };
+}
+function stabilityOf(d) {
+  const s = 62 + (d.W - 24) * 1.6 - Math.abs(d.pitch - 26) * 1.1
+    - Math.max(0, d.L - 110) * 0.9 + (d.shape === 'wing' ? 6 : 0);
+  return Math.round(clamp(s, 18, 96));
+}
+function peakRpm(d, charge = 1) {
+  const { A } = aerodynamics(d);
+  return Math.round((1100 + 320 * charge) / (1 + 0.3 * A * 100));
+}
+function simulate(d, charge = 1) {
+  const { A, R } = aerodynamics(d);
+  const m = designMass(d);
+  const rpm0 = peakRpm(d, charge);
+  const w0 = rpm0 * Math.PI / 30;
+  const chargeK = ((1100 + 320 * charge) / 1420) ** 2;
+  const R0 = R * chargeK;
+  const T0 = R0 * m * G;
+  let y = 0, v = 0, t = 0, w = w0, maxAlt = 0, landed = 0;
+  const curve = [{ t: 0, alt: 0 }];
+  const dt = 1 / 240, sample = 1 / 60;
+  let next = sample;
+  while (t < 9) {
+    const T = T0 * (w / w0) ** 2;
+    const Fd = -0.5 * 1.2 * 0.55 * A * Math.abs(v) * v;
+    const a = (T - m * G + Fd) / m;
+    v += a * dt; y += v * dt;
+    if (y > maxAlt) maxAlt = y;
+    w *= Math.exp(-dt / 4.2);
+    t += dt;
+    if (t >= next) {
+      curve.push({ t: round(t, 3), alt: Math.max(0, round(y, 4)) });
+      next += sample;
+    }
+    if (y <= 0 && v < 0 && t > 0.22) { y = 0; landed = t; break; }
+  }
+  if (!landed) landed = t;
+  curve.push({ t: round(landed, 3), alt: 0 });
+  return {
+    alt: Math.max(0, round(maxAlt, 2)),
+    air: round(landed, 2),
+    rpm: rpm0,
+    mass: round(m * 1000, 1),
+    R: round(R0, 2),
+    A: round(A * 1e4, 1),
+    curve
+  };
+}
+function altAt(curve, t) {
+  if (!curve || !curve.length) return 0;
+  let lo = 0, hi = curve.length - 1;
+  if (t <= curve[0].t) return curve[0].alt;
+  if (t >= curve[hi].t) return curve[hi].alt;
+  while (hi - lo > 1) {
+    const mid = (lo + hi) >> 1;
+    if (curve[mid].t <= t) lo = mid; else hi = mid;
+  }
+  const a = curve[lo], b = curve[hi];
+  const k = (t - a.t) / Math.max(0.0001, b.t - a.t);
+  return a.alt + (b.alt - a.alt) * k;
+}
+function designLine(d) {
+  return `${shapeOf(d).name} · ${d.L}mm × ${d.W}mm · ${d.pitch}°`;
+}
+function designShort(d) {
+  return `${d.L} · ${d.W} · ${d.pitch}°`;
+}
+
+/* ============================================================
+   2. 状态 / 存档
+   ============================================================ */
+const SAVE_KEY = 'zhutingting-workshop-v1';
+const BADGES = [
+  { id: 'parts', name: '拆开看看', desc: '把三个零件都认一遍', icon: '<path d="M12 3v18M3 8l9-5 9 5M3 16l9 5 9-5"/>' },
+  { id: 'firstFlight', name: '第一架', desc: '成功试飞一次', icon: '<path d="M3 15c5-7 13-9 18-5-3 7-11 10-18 8z"/><path d="M8 19l-2 3M13 19l-1 3"/>' },
+  { id: 'threeFlights', name: '三飞三落', desc: '一共试飞 3 次', icon: '<path d="M4 17c3-2 5 2 8 0s5 2 8 0"/><path d="M4 11c3-2 5 2 8 0s5 2 8 0"/><path d="M4 5c3-2 5 2 8 0s5 2 8 0"/>' },
+  { id: 'firstExp', name: '一次只改一个', desc: '做完第一个实验', icon: '<path d="M9 3h6M10 3v6l-6 10a2 2 0 0 0 2 3h12a2 2 0 0 0 2-3L14 9V3"/><path d="M7 16h10"/>' },
+  { id: 'discovery', name: '找到最好的', desc: '在实验里发现一个规律', icon: '<circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/><path d="M10.5 7v7M7 10.5h7"/>' },
+  { id: 'allVars', name: '四条路', desc: '四个变量都试过', icon: '<circle cx="12" cy="12" r="9"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><path d="M12 8l3 4-3 4-3-4z"/>' },
+  { id: 'race', name: '同场比飞', desc: '让两架以上一起飞', icon: '<path d="M4 20V10M12 20V4M20 20v-7"/><path d="M2 20h20"/>' },
+  { id: 'print', name: '图纸在手', desc: '打开 1:1 打印图纸', icon: '<path d="M6 3h12v6H6z"/><path d="M4 9h16v8h-3v5H7v-5H4z"/><path d="M8 14h8"/>' }
+];
+const BADGE_ICON = (id) => BADGES.find((b) => b.id === id)?.icon || '';
+
+const freshState = () => ({
+  design: { ...DEFAULT_DESIGN },
+  baseline: { ...DEFAULT_DESIGN },
+  station: 'learn',
+  achievements: {},
+  stats: { flights: 0, prints: 0, experiments: 0 },
+  learned: [],
+  compare: [],
+  materials: [false, false, false, false, false, false, false],
+  experiments: [],
+  expVar: 'length',
+  expValue: 95,
+  expPred: null,
+  discoveries: {},
+  challengeDone: false,
+  sound: true,
+  seenWhy: false
+});
+let state = freshState();
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(SAVE_KEY);
+    if (!raw) return;
+    const saved = JSON.parse(raw);
+    const base = freshState();
+    state = {
+      ...base, ...saved,
+      design: { ...base.design, ...(saved.design || {}) },
+      baseline: { ...base.baseline, ...(saved.baseline || {}) },
+      stats: { ...base.stats, ...(saved.stats || {}) },
+      achievements: { ...(saved.achievements || {}) },
+      discoveries: { ...(saved.discoveries || {}) },
+      experiments: Array.isArray(saved.experiments) ? saved.experiments.slice(-80) : [],
+      compare: Array.isArray(saved.compare) ? saved.compare.slice(0, 3) : [],
+      materials: Array.isArray(saved.materials) ? saved.materials : base.materials,
+      learned: Array.isArray(saved.learned) ? saved.learned : []
+    };
+    if (!SHAPES[state.design.shape]) state.design.shape = 'oval';
+    if (!COLORS.some((c) => c.id === state.design.color)) state.design.color = 'bamboo';
+    if (!SHAPES[state.baseline.shape]) state.baseline.shape = 'oval';
+    if (!COLORS.some((c) => c.id === state.baseline.color)) state.baseline.color = 'bamboo';
+    if (!EXP_VARS[state.expVar]) state.expVar = 'length';
+  } catch (e) { /* 存档坏了就从零开始 */ }
+}
+let saveTimer = 0;
+function saveNow() {
+  clearTimeout(saveTimer);
+  try {
+    const copy = { ...state, experiments: state.experiments.slice(-80), compare: state.compare.slice(0, 3) };
+    localStorage.setItem(SAVE_KEY, JSON.stringify(copy));
+  } catch (e) { /* 本地存储不可用也没关系 */ }
+}
+function save() {
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(saveNow, 160);
+}
+
+/* ============================================================
+   3. 声音 / 吐司 / 印章
+   ============================================================ */
+const Sound = {
+  ctx: null, on: true, userGesture: false,
+  ensure() {
+    if (!this.on || !this.userGesture) return null;
+    if (!this.ctx) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return null;
+      this.ctx = new AC();
+    }
+    if (this.ctx.state === 'suspended') this.ctx.resume();
+    return this.ctx;
+  },
+  tone(freq, dur, type = 'sine', vol = 0.04, slide = 0) {
+    const ctx = this.ensure(); if (!ctx) return;
+    const o = ctx.createOscillator(), g = ctx.createGain();
+    o.type = type; o.frequency.setValueAtTime(freq, ctx.currentTime);
+    if (slide) o.frequency.exponentialRampToValueAtTime(Math.max(30, freq + slide), ctx.currentTime + dur);
+    g.gain.setValueAtTime(0.0001, ctx.currentTime);
+    g.gain.exponentialRampToValueAtTime(vol, ctx.currentTime + 0.012);
+    g.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + dur);
+    o.connect(g); g.connect(ctx.destination);
+    o.start(); o.stop(ctx.currentTime + dur + 0.02);
+  },
+  noise(dur = 0.45, vol = 0.09) {
+    const ctx = this.ensure(); if (!ctx) return;
+    const len = Math.floor(ctx.sampleRate * dur);
+    const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+    const data = buf.getChannelData(0);
+    for (let i = 0; i < len; i++) data[i] = (Math.random() * 2 - 1) * (1 - i / len);
+    const src = ctx.createBufferSource(); src.buffer = buf;
+    const f = ctx.createBiquadFilter(); f.type = 'bandpass'; f.Q.value = 1.1;
+    f.frequency.setValueAtTime(500, ctx.currentTime);
+    f.frequency.exponentialRampToValueAtTime(1900, ctx.currentTime + dur * 0.35);
+    f.frequency.exponentialRampToValueAtTime(320, ctx.currentTime + dur);
+    const g = ctx.createGain();
+    g.gain.setValueAtTime(0.0001, ctx.currentTime);
+    g.gain.exponentialRampToValueAtTime(vol, ctx.currentTime + 0.02);
+    g.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + dur);
+    src.connect(f); f.connect(g); g.connect(ctx.destination);
+    src.start();
+  },
+  click() { this.tone(620, 0.05, 'triangle', 0.025, -80); },
+  whoosh() { this.noise(0.5, 0.1); },
+  land() { this.tone(150, 0.16, 'sine', 0.035, -70); },
+  stamp() { this.tone(880, 0.16, 'sine', 0.03); setTimeout(() => this.tone(1320, 0.22, 'sine', 0.025), 70); },
+  fail() { this.tone(240, 0.18, 'triangle', 0.025, -60); }
+};
+function unlockSound() {
+  Sound.userGesture = true;
+  if (Sound.on) Sound.ensure();
+}
+window.addEventListener('pointerdown', unlockSound, { once: true, capture: true });
+window.addEventListener('keydown', unlockSound, { once: true, capture: true });
+
+let toastTimer = 0;
+function toast(title, text, icon = '✦', withSound = true) {
+  const box = $('#toast');
+  $('#toastTitle').textContent = title;
+  $('#toastText').textContent = text || '';
+  box.querySelector('.seal').textContent = icon;
+  box.classList.add('on');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => box.classList.remove('on'), 3000);
+  if (withSound) Sound.stamp();
+}
+function openDialog(d) {
+  if (!d || d.open) return;
+  if (typeof d.showModal === 'function') d.showModal();
+  else d.setAttribute('open', '');
+  document.body.classList.add('modal-open');
+}
+function confetti() {
+  if (REDUCED) return;
+  const wrap = $('#confetti');
+  const colors = ['#d9b45f', '#6d8e4f', '#c76a43', '#aec78c', '#e8cb85'];
+  for (let i = 0; i < 22; i++) {
+    const p = document.createElement('i');
+    p.style.left = Math.random() * 100 + '%';
+    p.style.top = '-12vh';
+    p.style.background = colors[i % colors.length];
+    p.style.animationDelay = (Math.random() * 0.35) + 's';
+    p.style.animationDuration = (1.4 + Math.random() * 0.9) + 's';
+    p.style.transform = `rotate(${Math.random() * 180}deg)`;
+    wrap.appendChild(p);
+    setTimeout(() => p.remove(), 2800);
+  }
+}
+function award(id) {
+  if (state.achievements[id]) return false;
+  state.achievements[id] = Date.now();
+  save();
+  renderStamps();
+  const badge = BADGES.find((b) => b.id === id);
+  toast('印章 +1 · ' + (badge ? badge.name : ''), badge ? badge.desc : '', '✦');
+  confetti();
+  return true;
+}
+function renderStamps() {
+  const grid = $('#stampGrid');
+  grid.innerHTML = '';
+  BADGES.forEach((b) => {
+    const got = !!state.achievements[b.id];
+    const box = document.createElement('div');
+    box.className = 'stamp' + (got ? '' : ' locked');
+    box.innerHTML = `
+      <span class="seal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${b.icon}</svg></span>
+      <span class="nm">${b.name}</span>`;
+    box.title = got ? b.desc : '还没得到：' + b.desc;
+    grid.appendChild(box);
+  });
+  const n = Object.keys(state.achievements).length;
+  $('#stampCount').textContent = n;
+  $('#stampTotal').textContent = n + ' / ' + BADGES.length;
+}
+
+/* ============================================================
+   4. 视图切换
+   ============================================================ */
+let currentStation = 'learn';
+function go(station, opts = {}) {
+  if (!['learn', 'design', 'flight', 'experiment', 'build'].includes(station)) return;
+  if (station === currentStation && !opts.force) {
+    scrollPanelTop(station);
+    return;
+  }
+  currentStation = station;
+  state.station = station;
+  save();
+  try { history.replaceState(null, '', '#' + station); } catch (e) { /* file:// 下有些浏览器不让改 */ }
+  $$('.view').forEach((v) => v.classList.toggle('on', v.id === 'view-' + station));
+  $$('.station').forEach((b) => b.setAttribute('aria-current', b.dataset.go === station ? 'page' : 'false'));
+  if (station === 'design') {
+    if (compare.active) { compare.active = false; $('#chargeBtn').disabled = false; $('#exitCompare').hidden = true; }
+    renderDesign();
+  }
+  if (station === 'flight') {
+    resizeCanvas();
+    updateFlightDesignInfo();
+    drawSceneFrame();
+    $('#exitCompare').hidden = !compare.active;
+  }
+  if (station === 'experiment') renderExperiment();
+  if (station === 'build') { renderBuild(); renderMaterials(); }
+  if (!REDUCED) window.scrollTo({ top: 0, behavior: 'smooth' });
+  if (opts.sound !== false) Sound.click();
+}
+function scrollPanelTop(station) {
+  const panel = $('#view-' + station)?.querySelector('.panel');
+  if (panel) panel.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+/* ============================================================
+   5. 认识
+   ============================================================ */
+const PARTS = {
+  blade: {
+    title: '叶片', en: 'The Blades',
+    desc: '两片竹叶，一左一右，扭出一点点斜角。它们兜住空气，是升力的来源。',
+    fact: '小提示：叶片越斜，兜住的空气越多——但太斜就兜不住了。',
+    g: 'bladesGroup'
+  },
+  hub: {
+    title: '连接孔', en: 'The Hub',
+    desc: '中间一个小孔，把叶片和竹签锁在一起，转起来才不会打滑。',
+    fact: '小提示：孔要打在正中间，竹签插进去不能歪，不然转起来会抖。',
+    g: 'hubGroup'
+  },
+  stick: {
+    title: '竹签', en: 'The Shaft',
+    desc: '细竹签是轴，也是你的手柄。两只手掌夹住它一搓，整只竹蜻蜓就转起来。',
+    fact: '小提示：签子越直，转得越顺；毛刺先用砂纸磨掉。',
+    g: 'stickGroup'
+  }
+};
+let learned = new Set();
+let assembled = false;
+let spinTimer = 0;
+
+function selectPart(key, fromUser = true) {
+  const p = PARTS[key]; if (!p) return;
+  $$('.tray-btn').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.part === key)));
+  $('#partCardTitle').textContent = p.title;
+  $('#partCardEn').textContent = p.en;
+  $('#partCardDesc').textContent = p.desc;
+  $('#partCardFact').textContent = p.fact;
+  Object.entries(PARTS).forEach(([k, part]) => {
+    const g = document.getElementById(part.g);
+    if (!g) return;
+    g.style.opacity = k === key ? '1' : '.72';
+  });
+  if (fromUser) {
+    learned.add(key);
+    state.learned = [...learned];
+    save();
+    renderLearned();
+    Sound.click();
+    if (learned.size >= 3) award('parts');
+    $('#learnHint').textContent = learned.size >= 3
+      ? '三个零件都认完了，把它们装起来试试。'
+      : '认一个，亮一个。还剩 ' + (3 - learned.size) + ' 个。';
+  }
+}
+function renderLearned() {
+  const order = ['blade', 'hub', 'stick'];
+  order.forEach((k, i) => {
+    $('#partDot' + i)?.classList.toggle('on', learned.has(k));
+    const b = document.querySelector(`.tray-btn[data-part="${k}"] .done`);
+    if (b) b.style.opacity = learned.has(k) ? '1' : '.18';
+  });
+  $('#partProgressText').textContent = `已认识 ${learned.size} / 3`;
+}
+function setAssembled(on) {
+  assembled = on;
+  const blades = $('#bladesGroup'), hub = $('#hubGroup');
+  blades.style.transform = on ? 'translateY(0)' : 'translateY(-34px)';
+  hub.style.transform = on ? 'translateY(0)' : 'translateY(-12px)';
+  $('#assembleBtn').textContent = on ? '拆开' : '装起来';
+  $('#assembleBtn2').textContent = on ? '拆开看看' : '把零件装起来';
+  $('#learnHint').textContent = on
+    ? '装好了。按「吹口气」，看它转起来。'
+    : '点一点图上或右边的零件，把它们都认一遍。';
+  if (!on) stopSpin();
+}
+function startSpin() {
+  if (!assembled) setAssembled(true);
+  const svg = $('#learnSvg');
+  svg.classList.add('spinning');
+  $('#spinLines').style.opacity = '1';
+  $('#airflowGroup').style.opacity = '1';
+  $('#airflowText').style.opacity = '1';
+  $('#partLabels').style.opacity = '0';
+  $('#blowBtn').textContent = '还在转…';
+  $('#learnHint').textContent = '空气被叶片往下推，竹蜻蜓就被往上顶。';
+  clearTimeout(spinTimer);
+  spinTimer = setTimeout(stopSpin, 2600);
+  Sound.noise(0.5, 0.05);
+}
+function stopSpin() {
+  clearTimeout(spinTimer);
+  const svg = $('#learnSvg');
+  if (!svg) return;
+  svg.classList.remove('spinning');
+  $('#spinLines').style.opacity = '0';
+  $('#airflowGroup').style.opacity = '0';
+  $('#airflowText').style.opacity = '0';
+  $('#partLabels').style.opacity = '1';
+  $('#blowBtn').textContent = '吹口气';
+}
+
+/* ============================================================
+   6. 设计台
+   ============================================================ */
+const DS = { cx: 360, cy: 252, scale: 1.9 };
+
+function bladeProfile(t, shape) {
+  const tip = Math.pow(Math.max(0, 1 - Math.pow(t, 7)), 0.6);
+  let base;
+  if (shape === 'wing') base = 0.74 - 0.18 * t;
+  else if (shape === 'fan') base = 0.58 + 0.46 * Math.sin(Math.PI * Math.min(1, t * 0.92));
+  else base = 0.62 + 0.38 * Math.sin(Math.PI * Math.min(1, t * 1.05));
+  return Math.max(0.07, base * tip);
+}
+function bladeD(L, W, shape, scale, cx, cy, dir) {
+  const N = 56, pts = [];
+  for (let i = 0; i <= N; i++) {
+    const t = i / N;
+    const w = i === N ? 0 : (W / 2) * bladeProfile(t, shape);
+    pts.push(`${round(cx + dir * t * L * scale, 2)} ${round(cy - w * scale, 2)}`);
+  }
+  for (let i = N; i >= 0; i--) {
+    const t = i / N;
+    const w = i === N ? 0 : (W / 2) * bladeProfile(t, shape);
+    pts.push(`${round(cx + dir * t * L * scale, 2)} ${round(cy + w * scale, 2)}`);
+  }
+  return `M${pts.join('L')}Z`;
+}
+function bladeVeinD(L, scale, cx, cy, dir) {
+  return `M${cx} ${cy} L${round(cx + dir * L * scale * 0.96, 2)} ${cy}`;
+}
+
+function syncDesignInputs() {
+  const d = state.design;
+  $('#rangeL').value = d.L;
+  $('#rangeW').value = d.W;
+  $('#rangeP').value = d.pitch;
+  setRangeFill($('#rangeL'));
+  setRangeFill($('#rangeW'));
+  setRangeFill($('#rangeP'));
+  $$('[data-shape]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.shape === d.shape)));
+  $$('#swatches .swatch').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.color === d.color)));
+  $('#outL').innerHTML = d.L + '<small>mm</small>';
+  $('#outW').innerHTML = d.W + '<small>mm</small>';
+  $('#outP').innerHTML = d.pitch + '<small>°</small>';
+}
+function setRangeFill(input) {
+  const min = +input.min, max = +input.max, v = +input.value;
+  input.style.setProperty('--fill', ((v - min) / (max - min)) * 100 + '%');
+}
+
+function renderDesign() {
+  const d = state.design;
+  const c = colorOf(d);
+  const { cx, cy, scale } = DS;
+  const half = d.W / 2;
+
+  // 叶片外形
+  $('#bladeR').setAttribute('d', bladeD(d.L, d.W, d.shape, scale, cx, cy, 1));
+  $('#bladeL').setAttribute('d', bladeD(d.L, d.W, d.shape, scale, cx, cy, -1));
+  $('#grainR').setAttribute('d', bladeD(d.L, d.W, d.shape, scale, cx, cy, 1));
+  $('#grainL').setAttribute('d', bladeD(d.L, d.W, d.shape, scale, cx, cy, -1));
+  $('#veinR').setAttribute('d', bladeVeinD(d.L, scale, cx, cy, 1));
+  $('#veinL').setAttribute('d', bladeVeinD(d.L, scale, cx, cy, -1));
+
+  // 颜色
+  const stops = $$('#bladeFill stop');
+  stops[0].setAttribute('stop-color', shade(c.hex, 0.30));
+  stops[1].setAttribute('stop-color', c.hex);
+  stops[2].setAttribute('stop-color', shade(c.hex, -0.26));
+  const edge = shade(c.hex, -0.5);
+  ['#bladeR', '#bladeL'].forEach((sel) => $(sel).setAttribute('stroke', edge));
+  ['#veinR', '#veinL'].forEach((sel) => $(sel).setAttribute('stroke', shade(c.hex, -0.55)));
+
+  // 尺寸线
+  const xL = cx - d.L * scale, xR = cx + d.L * scale;
+  $('#dimLine').setAttribute('d', `M${xL} 150H${xR}`);
+  $('#dimTickL').setAttribute('d', `M${xL} 142v16M${xL - 5} 142h10`);
+  $('#dimTickR').setAttribute('d', `M${xR} 142v16M${xR - 5} 158h10`);
+  $('#dimLabel').setAttribute('y', 134);
+  $('#dimLabel').textContent = `总展长 ${d.L * 2} mm`;
+
+  // 倾角小图
+  const th = d.pitch * Math.PI / 180;
+  const bx = -38, by = 26, len = 72;
+  $('#pitchLine').setAttribute('d', `M${bx} ${by}L${round(bx + Math.cos(th) * len, 2)} ${round(by - Math.sin(th) * len, 2)}`);
+  const ar = 42;
+  const ax = round(bx + Math.cos(th) * ar, 2), ay = round(by - Math.sin(th) * ar, 2);
+  $('#pitchArc').setAttribute('d', `M${bx + ar} ${by}A${ar} ${ar} 0 0 0 ${ax} ${ay}`);
+  $('#pitchText').setAttribute('x', round(bx + Math.cos(th / 2) * 54, 2));
+  $('#pitchText').setAttribute('y', round(by - Math.sin(th / 2) * 54 + 4, 2));
+  $('#pitchText').textContent = d.pitch + '°';
+
+  // 读数
+  const { A, R } = aerodynamics(d);
+  const mass = designMass(d) * 1000;
+  const rpm = peakRpm(d, 1);
+  const stab = stabilityOf(d);
+  const liftPct = clamp(((R - 0.9) / 1.1) * 100, 2, 100);
+  const liftWord = R < 1.005 ? '飞不起来' : R < 1.3 ? '有点弱' : R < 1.6 ? '够劲儿' : R < 1.85 ? '很能飞' : '猛';
+  const stabWord = stab >= 80 ? '稳' : stab >= 62 ? '还算稳' : '有点晃';
+  $('#outSpan').textContent = d.L * 2;
+  $('#outMass').textContent = fixed(mass, 1);
+  $('#outLift').textContent = fixed(R, 2);
+  $('#outLiftWord').textContent = liftWord;
+  $('#outRpm').textContent = rpm;
+  $('#meterLift').style.width = liftPct + '%';
+  $('#meterLiftWord').textContent = liftWord;
+  $('#meterStab').style.width = stab + '%';
+  $('#meterStabWord').textContent = stabWord;
+  $('#designCardText').textContent = `${c.name}色 · ${designLine(d)}`;
+
+  // 提示
+  let warn = '';
+  if (R < 1.005) warn = '这样飞不起来：升力还不到自己的重量。把倾角调到 20°–35°，或者把叶片收窄一点。';
+  else if (d.pitch > 37) warn = '倾角有点太陡，空气会从叶片上滑走。试试 30° 左右。';
+  else if (d.L > 112) warn = '竹片太长会变重，转起来也费劲。115 mm 以内更容易飞起来。';
+  else if (d.W > 30) warn = '叶片太宽，体重涨得比升力快。窄一点反而飞得更高。';
+  else if (d.pitch < 18) warn = '叶片太平，兜不住多少空气。倾角再大一点试试。';
+  const w = $('#designWarn');
+  w.textContent = warn;
+  w.classList.toggle('on', !!warn);
+
+  syncDesignInputs();
+  $('#flightDesignDim').textContent = designShort(d);
+  $('#flightDesignDot').style.background = c.hex;
+
+  // 改了图纸，旧的试飞报告就作废
+  if (flight.status !== 'flying') {
+    flight.status = 'idle';
+    flight.result = null;
+    flight.live = null;
+    flight.lastDesign = null;
+    compare.active = false;
+    $('#flightResult').hidden = true;
+    $('#chargeBtn').disabled = false;
+    $('#chargeText').textContent = '按住搓一搓';
+    $('#exitCompare').hidden = true;
+    setCharge(0, false);
+  }
+  drawSceneFrame();
+  save();
+}
+
+function initSwatches() {
+  const box = $('#swatches');
+  box.innerHTML = '';
+  COLORS.forEach((c) => {
+    const b = document.createElement('button');
+    b.className = 'swatch';
+    b.type = 'button';
+    b.dataset.color = c.id;
+    b.style.background = `radial-gradient(circle at 36% 30%,${shade(c.hex, 0.35)},${c.hex} 58%,${shade(c.hex, -0.2)})`;
+    b.setAttribute('aria-label', c.name + '色');
+    b.setAttribute('aria-pressed', String(state.design.color === c.id));
+    b.title = c.name;
+    b.addEventListener('click', () => {
+      state.design.color = c.id;
+      $$('#swatches .swatch').forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.color === c.id)));
+      renderDesign();
+      Sound.click();
+    });
+    box.appendChild(b);
+  });
+}
+
+function setDesign(patch, opts = {}) {
+  state.design = { ...state.design, ...patch };
+  renderDesign();
+  if (opts.sound) Sound.click();
+  if (opts.toast) toast('换好了', opts.toast, '✎', false);
+}
+
+/* ============================================================
+   7. 试飞场
+   ============================================================ */
+const canvas = $('#flightCanvas');
+const ctx = canvas.getContext('2d');
+let CW = 0, CH = 0, DPR = 1;
+const flight = {
+  status: 'idle',       // idle | charging | flying | landed
+  t: 0, charge: 0, charging: false,
+  result: null, live: null, lastDesign: null,
+  slow: false, landTimer: 0, flash: 0
+};
+const compare = { active: false, t: 0, items: [], done: false, winner: null };
+
+function resizeCanvas() {
+  if (!canvas) return;
+  const rect = canvas.getBoundingClientRect();
+  if (!rect.width || !rect.height) return;
+  DPR = Math.min(window.devicePixelRatio || 1, 2);
+  CW = rect.width; CH = rect.height;
+  canvas.width = Math.round(CW * DPR);
+  canvas.height = Math.round(CH * DPR);
+  ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+}
+const groundY = () => CH - Math.max(54, CH * 0.12);
+const topPad = () => Math.max(58, CH * 0.1);
+const pxPerMeter = () => (groundY() - topPad()) / 6;
+
+function skyColors() {
+  return { top: '#bfe2da', mid: '#e3efe4', low: '#f8efd9' };
+}
+function drawSky(now) {
+  const g = ctx.createLinearGradient(0, 0, 0, CH);
+  const c = skyColors();
+  g.addColorStop(0, c.top); g.addColorStop(0.55, c.mid); g.addColorStop(1, c.low);
+  ctx.fillStyle = g; ctx.fillRect(0, 0, CW, CH);
+
+  // 太阳
+  const sx = CW * 0.8, sy = CH * 0.17;
+  const sg = ctx.createRadialGradient(sx, sy, 4, sx, sy, Math.max(60, CH * 0.17));
+  sg.addColorStop(0, 'rgba(255,247,214,.95)');
+  sg.addColorStop(0.35, 'rgba(249,227,168,.55)');
+  sg.addColorStop(1, 'rgba(249,227,168,0)');
+  ctx.fillStyle = sg; ctx.beginPath(); ctx.arc(sx, sy, Math.max(60, CH * 0.17), 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = 'rgba(255,249,222,.9)'; ctx.beginPath(); ctx.arc(sx, sy, Math.max(14, CH * 0.035), 0, Math.PI * 2); ctx.fill();
+
+  // 云
+  const drift = REDUCED ? 0 : (now / 26000) % 1;
+  const clouds = [
+    { x: 0.16, y: 0.16, s: 1.0, a: 0.55 },
+    { x: 0.46, y: 0.1, s: 0.72, a: 0.45 },
+    { x: 0.66, y: 0.3, s: 0.85, a: 0.4 }
+  ];
+  clouds.forEach((cl, i) => {
+    const x = ((cl.x + drift * (0.4 + i * 0.12)) % 1.25 - 0.12) * CW;
+    const y = cl.y * CH;
+    const s = cl.s * Math.min(CW, CH) * 0.11;
+    ctx.fillStyle = `rgba(255,253,244,${cl.a})`;
+    ctx.beginPath();
+    ctx.ellipse(x, y, s * 1.3, s * 0.42, 0, 0, Math.PI * 2);
+    ctx.ellipse(x - s * 0.55, y + s * 0.06, s * 0.66, s * 0.32, 0, 0, Math.PI * 2);
+    ctx.ellipse(x + s * 0.5, y + s * 0.1, s * 0.75, s * 0.3, 0, 0, Math.PI * 2);
+    ctx.fill();
+  });
+
+  // 远山
+  const gy = groundY();
+  ctx.fillStyle = 'rgba(120,158,120,.25)';
+  ctx.beginPath();
+  ctx.moveTo(0, gy);
+  for (let x = 0; x <= CW; x += 18) {
+    const y = gy - 26 - Math.sin(x / 95) * 15 - Math.sin(x / 37 + 1) * 5;
+    ctx.lineTo(x, y);
+  }
+  ctx.lineTo(CW, gy); ctx.closePath(); ctx.fill();
+}
+function drawGround() {
+  const gy = groundY();
+  const g = ctx.createLinearGradient(0, gy, 0, CH);
+  g.addColorStop(0, '#9fbc7c'); g.addColorStop(0.35, '#88a96a'); g.addColorStop(1, '#6d8e4f');
+  ctx.fillStyle = g; ctx.fillRect(0, gy, CW, CH - gy);
+  ctx.strokeStyle = 'rgba(64,90,52,.4)'; ctx.lineWidth = 1.2;
+  ctx.beginPath();
+  const step = Math.max(12, CW / 55);
+  for (let x = 0; x < CW; x += step) {
+    const h = 8 + ((x * 7) % 9);
+    ctx.moveTo(x, gy + 2); ctx.quadraticCurveTo(x + 3, gy - h * 0.6, x + 1, gy - h);
+  }
+  ctx.stroke();
+  // 小花
+  ctx.fillStyle = 'rgba(255,253,244,.85)';
+  for (let i = 0; i < 7; i++) {
+    const x = (i * 137 + 60) % CW, y = gy + 12 + (i * 23) % Math.max(16, CH - gy - 20);
+    ctx.beginPath(); ctx.arc(x, y, 2.1, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = 'rgba(217,180,95,.8)'; ctx.beginPath(); ctx.arc(x, y, 0.9, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = 'rgba(255,253,244,.85)';
+  }
+  // 小木牌
+  ctx.save();
+  ctx.translate(CW - 54, gy - 2);
+  ctx.fillStyle = '#c9a259'; ctx.fillRect(-3, -34, 6, 34);
+  ctx.fillStyle = '#e8d6ae'; ctx.strokeStyle = '#8d6a30'; ctx.lineWidth = 1.2;
+  ctx.beginPath(); ctx.roundRect(-26, -52, 52, 22, 4); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = '#5c6a52'; ctx.font = '600 9px "PingFang SC",sans-serif'; ctx.textAlign = 'center';
+  ctx.fillText('工坊空地', 0, -37);
+  ctx.restore();
+}
+function drawRuler() {
+  const gy = groundY(), ppm = pxPerMeter();
+  const x = Math.max(38, CW * 0.065);
+  ctx.save();
+  ctx.strokeStyle = 'rgba(44,58,42,.34)'; ctx.lineWidth = 1.4;
+  ctx.beginPath(); ctx.moveTo(x, gy); ctx.lineTo(x, gy - ppm * 6 - 8); ctx.stroke();
+  ctx.font = '10px "Iowan Old Style",Georgia,serif'; ctx.fillStyle = 'rgba(44,58,42,.55)';
+  ctx.textAlign = 'right';
+  for (let m = 0; m <= 6; m++) {
+    const y = gy - ppm * m;
+    const big = m % 1 === 0;
+    ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + (big ? 11 : 6), y); ctx.stroke();
+    ctx.fillText(m + ' m', x - 6, y + 3.5);
+  }
+  ctx.fillStyle = 'rgba(44,58,42,.4)'; ctx.font = '9px "PingFang SC",sans-serif'; ctx.textAlign = 'left';
+  ctx.fillText('高度', x + 14, gy - ppm * 6 - 12);
+  ctx.restore();
+}
+function drawToy(x, baseY, design, opts = {}) {
+  const c = colorOf(design);
+  const span = clamp(56 + design.L * 0.78, 72, 190) * (opts.scale || 1);
+  const unit = span / (2 * design.L);
+  const stick = clamp(150 * unit, 64, 128);
+  const hubY = baseY - stick;
+  const spin = opts.spin || 0;
+  const alpha = opts.alpha ?? 1;
+
+  ctx.save();
+  ctx.globalAlpha = alpha;
+
+  // 地面影子
+  const gy = groundY();
+  const altFrac = clamp((gy - baseY) / Math.max(1, gy - topPad()), 0, 1);
+  ctx.fillStyle = `rgba(44,58,42,${0.16 * (1 - altFrac * 0.75)})`;
+  ctx.beginPath();
+  ctx.ellipse(x, gy + 3, span * 0.32 * (1 - altFrac * 0.35), 4.2, 0, 0, Math.PI * 2);
+  ctx.fill();
+
+  // 竹签
+  const g = ctx.createLinearGradient(x - 4, 0, x + 4, 0);
+  g.addColorStop(0, '#b98f4c'); g.addColorStop(0.45, '#e3c17c'); g.addColorStop(1, '#a9823a');
+  ctx.strokeStyle = g; ctx.lineWidth = Math.max(4, 7 * unit);
+  ctx.lineCap = 'round';
+  ctx.beginPath(); ctx.moveTo(x, hubY); ctx.lineTo(x, hubY + stick); ctx.stroke();
+  ctx.strokeStyle = 'rgba(124,92,40,.4)'; ctx.lineWidth = 1;
+  for (let i = 1; i <= 2; i++) {
+    const y = hubY + stick * (0.35 + i * 0.24);
+    ctx.beginPath(); ctx.moveTo(x - 3, y); ctx.lineTo(x + 3, y); ctx.stroke();
+  }
+
+  // 旋转的叶片：投影成横向的扁椭圆
+  const bladeCol = c.hex;
+  const ry = 4 + span * 0.026;
+  const blur = ctx.createLinearGradient(x - span / 2, 0, x + span / 2, 0);
+  blur.addColorStop(0, 'rgba(255,255,255,0)');
+  blur.addColorStop(0.2, shade(bladeCol, 0.15));
+  blur.addColorStop(0.5, shade(bladeCol, 0.3));
+  blur.addColorStop(0.8, shade(bladeCol, 0.15));
+  blur.addColorStop(1, 'rgba(255,255,255,0)');
+  ctx.globalAlpha = alpha * 0.28;
+  ctx.fillStyle = blur;
+  ctx.beginPath(); ctx.ellipse(x, hubY, span / 2, ry, 0, 0, Math.PI * 2); ctx.fill();
+
+  // 叶片剪影，快速旋转时形成扇面
+  const blades = 7;
+  ctx.globalAlpha = alpha * 0.5;
+  for (let i = 0; i < blades; i++) {
+    const ph = spin * 2.1 + (i / blades) * Math.PI * 2;
+    const cos = Math.cos(ph);
+    const w = Math.abs(cos) * span / 2;
+    if (w < 3) continue;
+    ctx.fillStyle = cos >= 0 ? bladeCol : shade(bladeCol, -0.16);
+    ctx.beginPath();
+    ctx.ellipse(x + (cos > 0 ? w / 2 : -w / 2), hubY, w / 2, ry, 0, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  ctx.globalAlpha = alpha * 0.85;
+  ctx.strokeStyle = shade(bladeCol, 0.25); ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.moveTo(x - span * 0.46, hubY - 1); ctx.lineTo(x + span * 0.46, hubY - 1); ctx.stroke();
+
+  // 中心
+  ctx.globalAlpha = alpha;
+  ctx.fillStyle = '#405a34'; ctx.beginPath(); ctx.arc(x, hubY, Math.max(4, 6 * unit), 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = '#f6f0e1'; ctx.beginPath(); ctx.arc(x, hubY, Math.max(1.4, 2.4 * unit), 0, Math.PI * 2); ctx.fill();
+
+  // 风线
+  if (opts.wind) {
+    ctx.strokeStyle = 'rgba(255,253,244,.62)'; ctx.lineWidth = 1.6;
+    for (let i = 0; i < 3; i++) {
+      const yy = hubY - 12 - i * 9;
+      ctx.beginPath();
+      ctx.moveTo(x - span * 0.42 - spin * 6 - i * 8, yy);
+      ctx.quadraticCurveTo(x, yy - 5, x + span * 0.4 + spin * 5 + i * 6, yy);
+      ctx.stroke();
+    }
+  }
+  ctx.restore();
+  return { hubY, stick, span };
+}
+
+function drawSceneFrame(now = performance.now()) {
+  if (!ctx || !CW) return;
+  ctx.clearRect(0, 0, CW, CH);
+  drawSky(now);
+  drawGround();
+  drawRuler();
+
+  if (compare.active) {
+    drawCompare(now);
+    return;
+  }
+
+  const design = flight.lastDesign || state.design;
+  const ppm = pxPerMeter();
+  let alt = 0, spin = 0.45, wind = false;
+  if (flight.status === 'flying' && flight.live) {
+    alt = altAt(flight.live.curve, flight.t);
+    spin = flight.t * 10;
+    wind = true;
+  } else if (flight.status === 'charging') {
+    spin = now / 800;
+  }
+
+  const x = CW / 2 + (flight.status === 'flying' ? Math.sin(flight.t * 7.5) * 3 : 0);
+  const base = groundY() - alt * ppm;
+  drawToy(x, base, design, { spin, wind, scale: CW < 480 ? 0.9 : 1 });
+
+  // 飞行轨迹
+  if (flight.status === 'flying' && flight.live) {
+    ctx.save();
+    ctx.strokeStyle = 'rgba(199,106,67,.45)';
+    ctx.setLineDash([3, 7]); ctx.lineWidth = 1.6;
+    ctx.beginPath();
+    const trailStart = Math.max(0, flight.t - 1.4);
+    for (let tt = trailStart; tt <= flight.t; tt += 0.04) {
+      const yy = groundY() - altAt(flight.live.curve, tt) * ppm;
+      const xx = CW / 2 + Math.sin(tt * 7.5) * 3;
+      if (tt === trailStart) ctx.moveTo(xx, yy); else ctx.lineTo(xx, yy);
+    }
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  // 落地的小草屑
+  if (flight.flash > 0) {
+    ctx.save();
+    ctx.globalAlpha = flight.flash;
+    ctx.fillStyle = 'rgba(109,142,79,.5)';
+    for (let i = 0; i < 7; i++) {
+      const ang = (i / 7) * Math.PI * 2;
+      const r = (1 - flight.flash) * 38;
+      ctx.beginPath();
+      ctx.arc(CW / 2 + Math.cos(ang) * r, groundY() - Math.sin(ang) * r * 0.5, 2, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.restore();
+  }
+}
+
+function drawCompare(now) {
+  const items = compare.items;
+  const n = items.length;
+  if (!n) return;
+  const ppm = pxPerMeter();
+  const gy = groundY();
+  const lane = CW / n;
+  const tMax = Math.max(...items.map((i) => i.sim.air)) + 0.2;
+
+  ctx.save();
+  ctx.strokeStyle = 'rgba(255,253,244,.38)'; ctx.setLineDash([4, 8]); ctx.lineWidth = 1;
+  for (let m = 1; m <= 6; m++) {
+    const y = gy - ppm * m;
+    ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(CW, y); ctx.stroke();
+  }
+  ctx.restore();
+
+  items.forEach((it, i) => {
+    const cx = lane * (i + 0.5);
+    const t = Math.min(compare.t, it.sim.air);
+    const alt = altAt(it.sim.curve, t);
+    const x = cx + Math.sin(t * 6 + i) * 2;
+    const base = gy - alt * ppm;
+    drawToy(x, base, it.design, { spin: t * 9, wind: t < it.sim.air, scale: Math.min(0.78, 0.95 - n * 0.04) });
+
+    // 车道底标
+    const color = colorOf(it.design).hex;
+    ctx.save();
+    ctx.fillStyle = 'rgba(255,253,244,.86)';
+    const bx = cx - 44, by = gy + 8, bw = 88, bh = 30;
+    ctx.beginPath(); ctx.roundRect(bx, by, bw, bh, 7); ctx.fill();
+    ctx.fillStyle = color; ctx.beginPath(); ctx.arc(bx + 10, by + 10, 4, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#405a34'; ctx.font = '600 9.5px "PingFang SC",sans-serif'; ctx.textAlign = 'left';
+    ctx.fillText(it.name, bx + 18, by + 13);
+    ctx.fillStyle = '#7b856d'; ctx.font = '9px "Iowan Old Style",serif';
+    ctx.fillText(`${it.sim.alt.toFixed(2)} m`, bx + 8, by + 25);
+    ctx.restore();
+
+    // 领先标记
+    if (compare.done && compare.winner === i) {
+      const cyBadge = Math.max(24, base - 30);
+      ctx.save();
+      ctx.fillStyle = '#d9b45f'; ctx.strokeStyle = '#8d6a30'; ctx.lineWidth = 1.2;
+      ctx.beginPath(); ctx.arc(cx, cyBadge, 10, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#405a34'; ctx.font = '700 11px "PingFang SC",sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText('1', cx, cyBadge + 4);
+      ctx.restore();
+    }
+  });
+
+  if (compare.done) {
+    ctx.save();
+    ctx.fillStyle = 'rgba(255,253,244,.9)'; ctx.strokeStyle = 'rgba(44,58,42,.2)';
+    const w = Math.min(240, CW - 40), h = 40;
+    ctx.beginPath(); ctx.roundRect(CW / 2 - w / 2, 66, w, h, 10); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#405a34'; ctx.font = '600 12px "PingFang SC",sans-serif'; ctx.textAlign = 'center';
+    ctx.fillText(`第 1 名：${items[compare.winner].name} · ${items[compare.winner].sim.alt.toFixed(2)} m`, CW / 2, 91);
+    ctx.restore();
+  }
+}
+
+function launchFlight() {
+  const charge = clamp(flight.charge, 0.03, 1);
+  const result = simulate(state.design, charge);
+  flight.result = result;
+  flight.live = { curve: result.curve, rpm0: result.rpm };
+  flight.lastDesign = { ...state.design };
+  flight.status = 'flying';
+  flight.t = 0;
+  flight.flash = 0;
+  compare.active = false;
+  $('#flightResult').hidden = true;
+  $('#saveFlightBtn').disabled = false;
+  $('#flightHint').textContent = charge < 0.35 ? '好像搓得有点轻……看它飞。' : '飞起来了！盯着最高点。';
+  $('#chargeBtn').disabled = true;
+  state.stats.flights = (state.stats.flights || 0) + 1;
+  save();
+  if (result.alt > 0.15) award('firstFlight');
+  if (state.stats.flights >= 3) award('threeFlights');
+  Sound.whoosh();
+  setCharge(0, false);
+}
+function setCharge(p, on = true) {
+  flight.charge = p;
+  $('#chargeFill').style.transform = `scaleX(${p})`;
+  $('#chargeDial').style.setProperty('--p', Math.round(p * 100));
+  $('#chargePct').textContent = Math.round(p * 100) + '%';
+  if (on) $('#chargeText').textContent = p >= 0.99 ? '松手！' : '搓呀搓…';
+}
+function startCharge(e) {
+  if (flight.status === 'flying' || compare.active) return;
+  e.preventDefault();
+  flight.charging = true;
+  flight.status = 'charging';
+  flight.charge = 0.02;
+  $('#chargeBtn').classList.add('charging');
+  $('#chargeBtn').setPointerCapture?.(e.pointerId);
+  $('#chargeText').textContent = '搓呀搓…';
+  $('#flightResult').hidden = true;
+}
+function releaseCharge() {
+  if (!flight.charging) return;
+  flight.charging = false;
+  $('#chargeBtn').classList.remove('charging');
+  if (flight.charge < 0.08) {
+    flight.status = 'idle';
+    setCharge(0, false);
+    $('#chargeText').textContent = '按住搓一搓';
+    $('#flightHint').textContent = '刚才太轻啦。按住久一点，等圆圈填满再松手。';
+    Sound.fail();
+    return;
+  }
+  launchFlight();
+}
+function finishFlight() {
+  const r = flight.result;
+  flight.status = 'landed';
+  flight.charging = false;
+  $('#chargeBtn').disabled = false;
+  $('#chargeText').textContent = '再搓一次';
+  $('#hudAlt').textContent = fixed(r.alt, 2);
+  $('#hudRpm').textContent = 0;
+  $('#hudTime').textContent = fixed(r.air, 1);
+  $('#flightResult').hidden = false;
+  $('#resultAlt').textContent = fixed(r.alt, 2);
+  $('#resultAir').textContent = fixed(r.air, 1);
+  $('#resultRpm').textContent = r.rpm;
+  let comment;
+  if (r.alt < 0.12) comment = '这次没离开地面。检查一下倾角，或把叶片收窄一点再试。';
+  else if (r.alt < 1) comment = '只是跳了一下。再搓久一点，把转速拉上去。';
+  else if (r.alt < 2.4) comment = '飞起来了！调调倾角，看看能不能更高。';
+  else if (r.alt < 3.5) comment = '稳稳的一飞。这个设计已经很像样了。';
+  else comment = '飞得真高！记住这组尺寸，去实验台试试为什么。';
+  $('#resultComment').textContent = comment;
+  $('#flightHint').textContent = '看看报告，再改一改，或者存进比飞台。';
+  $('#saveFlightBtn').disabled = state.compare.length >= 3;
+  flight.flash = 1;
+  Sound.land();
+  renderCompare();
+  updateChallenge();
+  save();
+}
+function addCurrentToCompare(e) {
+  if (state.compare.length >= 3) { toast('比飞台满了', '先移走一架，再存新的。', '…', false); return; }
+  const result = simulate(state.design, 1);
+  const entry = {
+    id: 'c' + Date.now() + Math.random().toString(36).slice(2, 5),
+    design: { ...state.design },
+    alt: result.alt, air: result.air, rpm: result.rpm,
+    name: `${colorOf(state.design).name} ${state.design.L}`
+  };
+  state.compare.push(entry);
+  save();
+  renderCompare();
+  toast('放进比飞台', `${entry.name} · ${result.alt.toFixed(2)} m`, '↗');
+  Sound.click();
+  if (e && e.currentTarget) e.currentTarget.blur();
+}
+function renderCompare() {
+  const box = $('#compareSlots');
+  if (!box) return;
+  box.innerHTML = '';
+  for (let i = 0; i < 3; i++) {
+    const it = state.compare[i];
+    if (!it) {
+      const d = document.createElement('div');
+      d.className = 'slot empty';
+      d.textContent = i === 0 ? '调好一架，飞一次或存进来' : '还空着';
+      box.appendChild(d);
+      continue;
+    }
+    const row = document.createElement('div');
+    row.className = 'slot';
+    const c = colorOf(it.design);
+    row.innerHTML = `
+      <span class="dot" style="background:${c.hex}"></span>
+      <span class="nm">${it.name}</span>
+      <span class="dim">${designShort(it.design)}</span>
+      <span class="alt">${Number(it.alt).toFixed(2)} m</span>
+      <button class="x" aria-label="移走 ${it.name}" data-remove="${it.id}">✕</button>`;
+    box.appendChild(row);
+  }
+  $('#raceBtn').disabled = state.compare.length < 2;
+  updateChallenge();
+  $$('#compareSlots [data-remove]').forEach((b) => {
+    b.addEventListener('click', () => {
+      state.compare = state.compare.filter((x) => x.id !== b.dataset.remove);
+      save(); renderCompare();
+      if (state.compare.length < 2) {
+        compare.active = false;
+        $('#exitCompare').hidden = true;
+        $('#chargeBtn').disabled = false;
+        drawSceneFrame();
+      }
+    });
+  });
+}
+function startRace() {
+  if (state.compare.length < 2) return;
+  compare.items = state.compare.map((c, i) => ({ ...c, sim: simulate(c.design, 1) }));
+  compare.active = true;
+  compare.t = 0;
+  compare.done = false;
+  compare.winner = null;
+  compare.total = Math.max(...compare.items.map((i) => i.sim.air)) + 0.4;
+  flight.status = 'idle';
+  flight.charging = false;
+  $('#chargeBtn').disabled = true;
+  $('#flightResult').hidden = true;
+  $('#hudAlt').textContent = '0.00';
+  $('#hudRpm').textContent = '0';
+  $('#hudTime').textContent = '0.0';
+  $('#flightHint').textContent = '三、二、一——一起松手！';
+  $('#exitCompare').hidden = false;
+  Sound.whoosh();
+  award('race');
+}
+function exitCompareRace() {
+  compare.active = false;
+  flight.status = 'idle';
+  flight.result = null;
+  flight.live = null;
+  flight.lastDesign = null;
+  $('#chargeBtn').disabled = false;
+  $('#exitCompare').hidden = true;
+  $('#flightResult').hidden = true;
+  $('#flightHint').textContent = '按住下面的按钮别松手，听见呼的一声再放开。';
+  drawSceneFrame();
+  Sound.click();
+}
+
+function updateFlightDesignInfo() {
+  const c = colorOf(state.design);
+  $('#flightDesignDot').style.background = c.hex;
+  $('#flightDesignDim').textContent = designShort(state.design);
+  $('#flightDesignDim').title = designLine(state.design);
+}
+
+let lastFrame = performance.now();
+function tick(now) {
+  const dt = Math.min(0.05, (now - lastFrame) / 1000);
+  lastFrame = now;
+
+  if (flight.charging) {
+    setCharge(Math.min(1, flight.charge + dt / 1.05));
+  }
+  if (flight.status === 'flying') {
+    flight.t += dt * (flight.slow ? 0.38 : 1);
+    const r = flight.result;
+    const alt = altAt(flight.live.curve, flight.t);
+    const rpm = Math.max(0, Math.round(flight.live.rpm0 * Math.exp(-flight.t / 4.2)));
+    $('#hudAlt').textContent = fixed(alt, 2);
+    $('#hudRpm').textContent = rpm;
+    $('#hudTime').textContent = fixed(Math.min(flight.t, r.air), 1);
+    if (flight.t >= r.air) finishFlight();
+  }
+  if (compare.active) {
+    compare.t += dt * (flight.slow ? 0.38 : 1);
+    const tt = Math.min(compare.t, compare.total);
+    let lead = 0, leadRpm = 0;
+    compare.items.forEach((it) => {
+      const t = Math.min(tt, it.sim.air);
+      const a = altAt(it.sim.curve, t);
+      if (a > lead) lead = a;
+      leadRpm = Math.max(leadRpm, Math.round(it.sim.rpm * Math.exp(-t / 4.2)));
+    });
+    $('#hudAlt').textContent = fixed(lead, 2);
+    $('#hudRpm').textContent = leadRpm;
+    $('#hudTime').textContent = fixed(tt, 1);
+    if (!compare.done && compare.t >= compare.total) {
+      compare.done = true;
+      let best = 0;
+      compare.items.forEach((it, i) => { if (it.sim.alt > compare.items[best].sim.alt) best = i; });
+      compare.winner = best;
+      flight.status = 'landed';
+      $('#chargeBtn').disabled = false;
+      $('#flightHint').textContent = '想再比一次？回设计台改一个参数，再存一架。';
+      toast('比飞结束', `${compare.items[best].name} 赢了这一轮`, '★');
+      Sound.stamp();
+    }
+  }
+  if (flight.flash > 0) flight.flash = Math.max(0, flight.flash - dt * 1.6);
+
+  // 只在试飞页渲染，省电
+  if (currentStation === 'flight') drawSceneFrame(now);
+  requestAnimationFrame(tick);
+}
+
+/* ============================================================
+   8. 实验台
+   ============================================================ */
+const EXP_VARS = {
+  length: {
+    label: '叶片长度', short: '长度', unit: 'mm', values: [60, 75, 95, 110, 125],
+    lockKey: 'L', apply: (b, v) => ({ ...b, L: v }), valLabel: (v) => v + ' mm'
+  },
+  width: {
+    label: '叶片宽度', short: '宽度', unit: 'mm', values: [12, 16, 20, 24, 28],
+    lockKey: 'W', apply: (b, v) => ({ ...b, W: v }), valLabel: (v) => v + ' mm'
+  },
+  pitch: {
+    label: '叶片倾角', short: '倾角', unit: '°', values: [12, 19, 26, 33, 40],
+    lockKey: 'pitch', apply: (b, v) => ({ ...b, pitch: v }), valLabel: (v) => v + '°'
+  },
+  shape: {
+    label: '叶片形状', short: '形状', unit: '', values: ['oval', 'wing', 'fan'],
+    lockKey: 'shape', apply: (b, v) => ({ ...b, shape: v }), valLabel: (v) => SHAPES[v].name
+  }
+};
+let expLast = null;
+
+function expVarKey() { return EXP_VARS[state.expVar] ? state.expVar : 'length'; }
+function expRuns(key = expVarKey()) {
+  return state.experiments.filter((e) => e.var === key);
+}
+function latestByValue(key) {
+  const map = new Map();
+  expRuns(key).forEach((e) => map.set(String(e.value), e));
+  return map;
+}
+function allVarsTried() {
+  return Object.keys(EXP_VARS).every((k) => expRuns(k).length > 0);
+}
+function discoverable(key) {
+  const info = EXP_VARS[key];
+  const latest = latestByValue(key);
+  const pts = info.values.filter((v) => latest.has(String(v))).map((v) => latest.get(String(v)));
+  if (pts.length < (key === 'shape' ? 3 : 4)) return false;
+  if (key === 'shape') return true;
+  const best = pts.reduce((a, b) => (b.alt > a.alt ? b : a), pts[0]);
+  // 只有「最好的一档夹在中间」才算真的找到了甜点；如果最好的是最边上一档，再试一个
+  return best !== pts[0] && best !== pts[pts.length - 1];
+}
+function insightFor(key) {
+  const info = EXP_VARS[key];
+  const latest = latestByValue(key);
+  const pts = info.values.filter((v) => latest.has(String(v))).map((v) => latest.get(String(v)));
+  if (pts.length < 3) return null;
+  const best = pts.reduce((a, b) => (b.alt > a.alt ? b : a), pts[0]);
+  const lo = pts[0], hi = pts[pts.length - 1];
+  if (key === 'shape') {
+    const parts = pts.map((p) => `${p.label} ${p.alt.toFixed(2)} m`).join('、');
+    return `形状是在「兜多少风」和「有多重」之间换：这次 ${parts}。<b>${best.label}</b> 最会飞，换一种形状再比比看。`;
+  }
+  const adjective = key === 'length' ? '长' : key === 'width' ? '宽' : '斜';
+  const why = key === 'length'
+    ? '叶片越长越重，手也搓不快——升力不一定追得上体重。'
+    : key === 'width'
+      ? '叶片越宽越兜风，可重量也涨得更快。'
+      : '太平推不到空气，太陡空气会从叶面滑走。';
+  if (best === hi && hi !== lo) {
+    return `在试过的这几档里，<b>${best.label}</b> 飞得最高（${best.alt.toFixed(2)} m）。再${adjective}一点会不会更厉害？${why}`;
+  }
+  if (best === lo && hi !== lo) {
+    return `这次反而是 <b>${best.label}</b> 最高（${best.alt.toFixed(2)} m）；${hi.label} 是 ${hi.alt.toFixed(2)} m。试试更${adjective}的取值，看看能不能超过它。${why}`;
+  }
+  return `中间有个「甜点」：<b>${best.label}</b> 飞得最高（${best.alt.toFixed(2)} m）；${lo.label} 是 ${lo.alt.toFixed(2)} m，${hi.label} 是 ${hi.alt.toFixed(2)} m。${why}`;
+}
+
+function renderLockbar() {
+  const bar = $('#expLockbar');
+  if (!bar) return;
+  const b = state.baseline;
+  const items = [
+    { k: 'L', txt: `长 ${b.L}mm`, active: state.expVar === 'length' },
+    { k: 'W', txt: `宽 ${b.W}mm`, active: state.expVar === 'width' },
+    { k: 'pitch', txt: `倾角 ${b.pitch}°`, active: state.expVar === 'pitch' },
+    { k: 'shape', txt: SHAPES[b.shape].name, active: state.expVar === 'shape' }
+  ];
+  bar.innerHTML = items.map((i) => {
+    if (i.active) return `<span class="exp-lock new">✎ 只改 ${EXP_VARS[state.expVar].label}</span>`;
+    return `<span class="exp-lock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>${i.txt}</span>`;
+  }).join('');
+}
+function renderValueChips() {
+  const box = $('#valueChips');
+  const info = EXP_VARS[expVarKey()];
+  if (!info.values.some((v) => String(v) === String(state.expValue))) {
+    state.expValue = info.values[Math.floor(info.values.length / 2)];
+  }
+  box.innerHTML = '';
+  info.values.forEach((v) => {
+    const btn = document.createElement('button');
+    btn.className = 'value-chip';
+    btn.type = 'button';
+    btn.dataset.value = String(v);
+    btn.setAttribute('aria-pressed', String(String(state.expValue) === String(v)));
+    btn.innerHTML = info.valLabel(v).replace(/(mm|°)$/, '<small>$1</small>');
+    btn.addEventListener('click', () => {
+      state.expValue = v;
+      state.expPred = null;
+      expLast = null;
+      save();
+      renderExperiment();
+      Sound.click();
+    });
+    box.appendChild(btn);
+  });
+  const o = $('#outValue');
+  o.innerHTML = info.valLabel(state.expValue).replace(/(mm|°)$/, '<small>$1</small>');
+  $('#valueLabel').textContent = state.expVar === 'shape' ? '这一轮用哪种形状？' : `这一轮用多${info.unit === '°' ? '斜' : '大'}？`;
+  $('#expHint').textContent = `现在只改「${info.label}」，其他三个都锁住了。`;
+}
+function renderPredict() {
+  const prev = [...state.experiments].reverse().find((e) => e.var === expVarKey());
+  const note = $('#predictNote');
+  if (prev) {
+    note.textContent = `上一次：${prev.label} 飞到 ${Number(prev.alt).toFixed(2)} m。`;
+  } else {
+    note.textContent = '第一次没有参照，先随便飞一次。';
+  }
+  $$('#predictRow [data-pred]').forEach((b) => {
+    b.disabled = !prev;
+    b.setAttribute('aria-pressed', String(state.expPred === b.dataset.pred));
+  });
+}
+function renderRecords() {
+  const body = $('#recordsBody');
+  const rows = state.experiments.slice(-8).reverse();
+  body.innerHTML = '';
+  const latest = latestByValue(expVarKey());
+  const bestAlt = Math.max(0, ...[...latest.values()].map((e) => e.alt));
+  rows.forEach((e) => {
+    const tr = document.createElement('tr');
+    if (e.alt === bestAlt && e.alt > 0) tr.className = 'best';
+    const info = EXP_VARS[e.var] || EXP_VARS.length;
+    const predCell = e.pred ? (e.hit ? '<span class="yes">✓</span>' : '<span class="no">✗</span>') : '—';
+    tr.innerHTML = `<td>${info.short}</td><td>${e.label}</td><td>${Number(e.alt).toFixed(2)} m</td><td>${predCell}</td>`;
+    tr.title = `滞空 ${Number(e.air).toFixed(1)} 秒 · ${e.rpm} rpm`;
+    body.appendChild(tr);
+  });
+  $('#recordsEmpty').hidden = state.experiments.length > 0;
+  $('#recordsCount').textContent = `${state.experiments.length} 条记录`;
+}
+function renderDiscovery() {
+  const key = expVarKey();
+  const txt = insightFor(key);
+  const box = $('#discovery');
+  if (state.discoveries[key] && txt) {
+    $('#discoveryText').innerHTML = txt;
+    box.classList.add('on');
+  } else {
+    box.classList.remove('on');
+  }
+}
+function bestFlightEver() {
+  const list = [
+    ...state.experiments.map((e) => Number(e.alt) || 0),
+    ...state.compare.map((c) => Number(c.alt) || 0)
+  ];
+  if (flight.result) list.push(Number(flight.result.alt) || 0);
+  return Math.max(0, ...list);
+}
+function updateChallenge() {
+  const best = bestFlightEver();
+  const done = !!state.challengeDone || best >= 4;
+  const box = $('#challenge');
+  if (!box) return;
+  box.classList.toggle('done', done);
+  $('#challengeState').textContent = done ? '完成 · ' + best.toFixed(2) + ' m' : '最高 ' + best.toFixed(2) + ' m';
+  if (best >= 4 && !state.challengeDone) {
+    state.challengeDone = true;
+    save();
+    confetti();
+    toast('挑战完成', '有一架真的飞过了 4 米！', '★');
+  }
+}
+function renderExperiment() {
+  renderLockbar();
+  renderValueChips();
+  renderPredict();
+  renderRecords();
+  renderChart();
+  renderDiscovery();
+  updateChallenge();
+  $$('[data-var]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.var === expVarKey())));
+  if (expLast) renderExpResult(expLast); else $('#expResult').classList.remove('on');
+}
+function renderExpResult(r) {
+  const box = $('#expResult');
+  box.classList.add('on');
+  box.classList.toggle('bad', r.alt < 0.12);
+  let msg = `飞到 <b>${Number(r.alt).toFixed(2)} 米</b>，滞空 ${Number(r.air).toFixed(1)} 秒。`;
+  if (r.hit === true) msg += ' <span class="hit">你猜对了！</span>';
+  else if (r.hit === false) msg += ' <span class="hit">没猜中——这也是个发现。</span>';
+  if (r.alt < 0.12) msg = '这次没飞起来（0.00 米）。检查倾角，或换个取值再试。';
+  box.innerHTML = msg;
+}
+function setExpVar(key) {
+  if (!EXP_VARS[key]) return;
+  state.expVar = key;
+  const info = EXP_VARS[key];
+  const baseVal = key === 'length' ? state.baseline.L
+    : key === 'width' ? state.baseline.W
+    : key === 'pitch' ? state.baseline.pitch : state.baseline.shape;
+  const baseIdx = info.values.findIndex((v) => String(v) === String(baseVal));
+  state.expValue = baseIdx >= 0 ? info.values[baseIdx] : info.values[Math.floor(info.values.length / 2)];
+  state.expPred = null;
+  expLast = null;
+  save();
+  renderExperiment();
+  Sound.click();
+}
+function runExperiment() {
+  const key = expVarKey();
+  const info = EXP_VARS[key];
+  const value = state.expValue;
+  const design = info.apply(state.baseline, value);
+  const sim = simulate(design, 1);
+  const prev = [...state.experiments].reverse().find((e) => e.var === key);
+  let hit = null;
+  if (prev && state.expPred) {
+    const diff = sim.alt - prev.alt;
+    const actual = Math.abs(diff) < 0.18 ? 'same' : diff > 0 ? 'up' : 'down';
+    hit = actual === state.expPred;
+  }
+  const record = {
+    id: 'e' + Date.now() + Math.random().toString(36).slice(2, 5),
+    var: key, value, label: info.valLabel(value),
+    alt: sim.alt, air: sim.air, rpm: sim.rpm, mass: sim.mass, R: sim.R,
+    pred: state.expPred, hit, ts: Date.now(),
+    design: { ...design }
+  };
+  state.experiments.push(record);
+  state.stats.experiments = (state.stats.experiments || 0) + 1;
+  state.expPred = null;
+  expLast = record;
+  save();
+  renderExperiment();
+  award('firstExp');
+  if (allVarsTried()) award('allVars');
+
+  let newDiscovery = false;
+  if (discoverable(key)) {
+    if (!state.discoveries[key]) {
+      state.discoveries[key] = true;
+      newDiscovery = true;
+      award('discovery');
+    }
+    renderDiscovery();
+  }
+  renderRecords();
+  const box = $('#expResult');
+  box.scrollIntoView({ block: 'nearest', behavior: REDUCED ? 'auto' : 'smooth' });
+  if (newDiscovery && window.innerWidth > 820) {
+    setTimeout(() => $('#discovery').scrollIntoView({ block: 'center', behavior: REDUCED ? 'auto' : 'smooth' }), 320);
+  }
+  if (sim.alt < 0.12) Sound.fail(); else Sound.stamp();
+}
+
+function renderChart() {
+  const svg = $('#expChart');
+  const info = EXP_VARS[expVarKey()];
+  const latest = latestByValue(expVarKey());
+  const W = 680, H = 360, ML = 68, MR = 24, MT = 28, MB = 54;
+  const pw = W - ML - MR, ph = H - MT - MB;
+  svg.innerHTML = '';
+  $('#chartEmpty').hidden = latest.size > 0;
+
+  // 手机上的画布窄，字和点按比例放大，不然会缩成蚂蚁
+  const rect = svg.getBoundingClientRect();
+  const k = clamp((rect.width || 680) / 680, 0.46, 1.1);
+  const F = (n) => round(n / k, 1);
+  const R = (n) => round(n / k, 1);
+
+  const y = (v) => MT + ph * (1 - clamp(v, 0, 6) / 6);
+  const xs = info.values.map((v, i) => ML + pw * (info.values.length === 1 ? 0.5 : i / (info.values.length - 1)));
+
+  const gGrid = el('g', {}, svg);
+  for (let m = 0; m <= 6; m++) {
+    el('line', { x1: ML, x2: W - MR, y1: y(m), y2: y(m), stroke: m === 0 ? 'rgba(44,58,42,.4)' : 'rgba(44,58,42,.12)', 'stroke-width': m === 0 ? 1.4 : 1, 'stroke-dasharray': m === 0 ? 'none' : '3 6' }, gGrid);
+    el('text', { x: ML - 10, y: y(m) + 3.5, 'text-anchor': 'end', fill: '#8b957c', 'font-size': F(10), 'font-family': 'PingFang SC, Microsoft YaHei, sans-serif', text: m + ' m' }, gGrid);
+  }
+  el('text', { x: ML, y: 14, fill: '#7b856d', 'font-size': F(9.5), 'letter-spacing': '.08em', 'font-family': 'PingFang SC, sans-serif', text: '最高高度' }, svg);
+  el('text', { x: W - MR, y: H - 6, 'text-anchor': 'end', fill: '#8b957c', 'font-size': F(10), 'font-family': 'PingFang SC, sans-serif', text: info.label + (info.unit ? `（${info.unit}）` : '') }, svg);
+
+  info.values.forEach((v, i) => {
+    const label = info.unit ? String(v) : SHAPES[v].name;
+    el('text', { x: xs[i], y: H - MB + 20, 'text-anchor': 'middle', fill: latest.has(String(v)) ? '#4d5b45' : '#b1b8a5', 'font-size': F(11), 'font-family': '"PingFang SC","Microsoft YaHei",sans-serif', text: label }, svg);
+  });
+
+  const pts = [];
+  info.values.forEach((v, i) => {
+    const e = latest.get(String(v));
+    if (e) pts.push({ x: xs[i], y: y(e.alt), e, i });
+  });
+  if (pts.length > 1) {
+    el('path', {
+      d: 'M' + pts.map((p) => `${round(p.x, 1)} ${round(p.y, 1)}`).join('L'),
+      fill: 'none', stroke: 'rgba(109,142,79,.6)', 'stroke-width': R(2),
+      'stroke-linejoin': 'round', 'stroke-dasharray': '1 0'
+    }, svg);
+  }
+  const best = pts.reduce((a, b) => (b.e.alt > a.e.alt ? b : a), pts[0]);
+  pts.forEach((p) => {
+    const isBest = best && p === best;
+    if (isBest) {
+      el('circle', { cx: p.x, cy: p.y, r: R(11), fill: 'rgba(217,180,95,.22)', stroke: 'rgba(199,106,67,.5)', 'stroke-width': R(1.4), 'stroke-dasharray': `${R(3)} ${R(3)}` }, svg);
+      el('text', { x: p.x - R(15), y: p.y + R(4), 'text-anchor': 'end', fill: '#a3502f', 'font-size': F(10), 'font-family': 'Kaiti SC, KaiTi, serif', text: '最高' }, svg);
+    }
+    const c = el('circle', {
+      cx: p.x, cy: p.y, r: isBest ? R(6.5) : R(5),
+      fill: isBest ? '#c76a43' : '#6d8e4f', stroke: '#fffdf4', 'stroke-width': R(2),
+      class: 'chart-pt'
+    }, svg);
+    c.style.cursor = 'pointer';
+    c.addEventListener('pointerenter', () => {
+      const wrap = $('.chart-wrap').getBoundingClientRect();
+      const cr = c.getBoundingClientRect();
+      const tip = $('#chartTip');
+      tip.textContent = `${info.label} ${p.e.label} · ${Number(p.e.alt).toFixed(2)} m`;
+      tip.style.left = (cr.left + cr.width / 2 - wrap.left) + 'px';
+      tip.style.top = (cr.top - wrap.top) + 'px';
+      tip.classList.add('on');
+    });
+    c.addEventListener('pointerleave', () => $('#chartTip').classList.remove('on'));
+    el('text', {
+      x: p.x, y: p.y - R(13), 'text-anchor': 'middle',
+      fill: isBest ? '#a3502f' : '#4d5b45', 'font-size': F(10.5),
+      'font-family': 'Iowan Old Style, Georgia, serif',
+      text: Number(p.e.alt).toFixed(2)
+    }, svg);
+  });
+
+  svg.setAttribute('aria-label', pts.length
+    ? `${info.label}与最高高度的关系：` + pts.map((p) => `${p.e.label} 飞到 ${p.e.alt} 米`).join('，')
+    : '还没有实验数据');
+}
+
+/* ============================================================
+   9. 制作间
+   ============================================================ */
+const MATERIALS = [
+  '竹片 / 冰棒棍 1 片（约 15 cm）',
+  '竹签 1 根（Ø3–4 mm，15 cm）',
+  '砂纸 1 张（120 目左右）',
+  '尺子和铅笔',
+  '白胶或热熔胶',
+  '美工刀（大人用）',
+  '锥子或细钉子（大人用）'
+];
+const STEPS = [
+  { t: '量一量', sub: '画线', hint: '第一步：按图纸量出两片叶子，沿中线画虚线。' },
+  { t: '削薄', sub: '请大人帮忙', hint: '第二步：大人沿虚线把叶片削薄，叶尖削圆。' },
+  { t: '磨光', sub: '砂纸', hint: '第三步：用砂纸把边和角磨顺，摸起来不扎手。' },
+  { t: '钻孔', sub: '正中间', hint: '第四步：在正中间钻 3.5 mm 的孔，别钻偏。' },
+  { t: '穿竹签', sub: '点胶固定', hint: '第五步：竹签穿进孔，点一点胶，等它干。' },
+  { t: '扭一扭，试飞', sub: '去空地', hint: '第六步：按中心线轻轻扭出倾角，去空地试飞。' }
+];
+let buildStep = 0;
+
+function renderMaterials() {
+  const box = $('#materials');
+  if (!box) return;
+  box.innerHTML = '';
+  MATERIALS.forEach((m, i) => {
+    const b = document.createElement('button');
+    b.className = 'material';
+    b.type = 'button';
+    b.setAttribute('aria-pressed', String(!!state.materials[i]));
+    b.innerHTML = `<span class="box" aria-hidden="true"></span><span class="nm">${m}</span><span class="qty">1</span>`;
+    b.addEventListener('click', () => {
+      state.materials[i] = !state.materials[i];
+      b.setAttribute('aria-pressed', String(state.materials[i]));
+      save();
+      Sound.click();
+    });
+    box.appendChild(b);
+  });
+}
+function renderBuild() {
+  const list = $('#stepsList');
+  if (!list) return;
+  list.innerHTML = '';
+  STEPS.forEach((s, i) => {
+    const b = document.createElement('button');
+    b.className = 'steprow';
+    b.type = 'button';
+    b.setAttribute('aria-current', String(i === buildStep));
+    b.innerHTML = `<span class="n">${i + 1}</span><span class="t">${s.t}<small>${s.sub}</small></span><span class="go">→</span>`;
+    b.addEventListener('click', () => setBuildStep(i));
+    list.appendChild(b);
+  });
+  $$('#buildSvg .step-art').forEach((g) => { g.toggleAttribute('hidden', +g.dataset.step !== buildStep); });
+  $$('#buildDots i').forEach((d, i) => d.classList.toggle('on', i === buildStep));
+  $('#buildHint').textContent = STEPS[buildStep].hint;
+  $('#prevStep').disabled = buildStep === 0;
+  $('#nextStep').disabled = buildStep === STEPS.length - 1;
+  save();
+}
+function setBuildStep(i) {
+  buildStep = clamp(i, 0, STEPS.length - 1);
+  renderBuild();
+  Sound.click();
+}
+
+/* ============================================================
+   10. 打印图纸
+   ============================================================ */
+function buildTemplate(d) {
+  const svg = $('#templateSvg');
+  if (!svg) return;
+  svg.innerHTML = '';
+  const cx = 135, cy = 48;
+  const W = 270, H = 100;
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  const right = bladeD(d.L, d.W, d.shape, 1, cx, cy, 1);
+  const left = bladeD(d.L, d.W, d.shape, 1, cx, cy, -1);
+
+  el('text', { x: 8, y: 11, fill: '#2c3a2a', 'font-size': 4.2, 'font-family': 'PingFang SC, Microsoft YaHei, sans-serif', 'font-weight': 600, text: `竹蜻蜓 1:1 模板 · ${colorOf(d).name} · ${SHAPES[d.shape].name}` }, svg);
+  el('text', { x: 8, y: 16.5, fill: '#6a7756', 'font-size': 3, 'font-family': 'PingFang SC, sans-serif', text: `总展长 ${d.L * 2} mm · 单片 ${d.L} mm × 宽 ${d.W} mm · 倾角 ${d.pitch}°` }, svg);
+
+  el('path', { d: left, fill: 'rgba(217,180,95,.13)', stroke: '#2c3a2a', 'stroke-width': 0.45, 'stroke-linejoin': 'round' }, svg);
+  el('path', { d: right, fill: 'rgba(217,180,95,.13)', stroke: '#2c3a2a', 'stroke-width': 0.45, 'stroke-linejoin': 'round' }, svg);
+  el('path', { d: `M${cx - d.L - 4} ${cy}H${cx + d.L + 4}`, stroke: '#8a9a72', 'stroke-width': 0.3, 'stroke-dasharray': '1.5 1.5' }, svg);
+  el('path', { d: `M${cx} 8V${cy + d.W / 2 + 3}`, stroke: '#8a9a72', 'stroke-width': 0.3, 'stroke-dasharray': '1.5 1.5' }, svg);
+
+  el('circle', { cx, cy, r: 1.75, fill: 'none', stroke: '#2c3a2a', 'stroke-width': 0.5 }, svg);
+  el('path', { d: `M${cx - 3.2} ${cy}h6.4M${cx} ${cy - 3.2}v6.4`, stroke: '#2c3a2a', 'stroke-width': 0.35 }, svg);
+
+  const yDim = cy + d.W / 2 + 8;
+  const xL = cx - d.L, xR = cx + d.L;
+  el('path', { d: `M${xL} ${yDim}H${xR}M${xL} ${yDim - 2}v4M${xR} ${yDim - 2}v4`, stroke: '#8a9a72', 'stroke-width': 0.35 }, svg);
+  el('text', { x: cx, y: yDim + 4.6, 'text-anchor': 'middle', fill: '#4d5b45', 'font-size': 3.2, 'font-family': 'PingFang SC, sans-serif', text: `总展长 ${d.L * 2} mm` }, svg);
+
+  const xw = cx + d.L * 0.6;
+  const hw = (d.W / 2) * bladeProfile(0.6, d.shape);
+  el('path', { d: `M${xw - 2.4} ${cy - hw}H${xw + 2.4}M${xw} ${cy - hw}V${cy + hw}M${xw - 2.4} ${cy + hw}H${xw + 2.4}`, stroke: '#c76a43', 'stroke-width': 0.35 }, svg);
+  el('text', { x: xw + 2, y: cy + 1.2, fill: '#a3502f', 'font-size': 2.8, 'font-family': 'PingFang SC, sans-serif', text: `宽 ${d.W}` }, svg);
+
+  el('path', { d: `M20 93H120M20 91v4M70 91.5v3M120 91v4`, stroke: '#4d5b45', 'stroke-width': 0.35 }, svg);
+  el('text', { x: 20, y: 90.3, fill: '#4d5b45', 'font-size': 2.8, 'font-family': 'PingFang SC, sans-serif', text: '100 mm 校验线（打印后先量这里）' }, svg);
+  el('text', { x: 250, y: d.W / 2 + cy + 14, 'text-anchor': 'end', fill: '#6a7756', 'font-size': 2.7, 'font-family': 'PingFang SC, sans-serif', text: '沿实线剪下 · 虚线折/扭 · 小圆钻孔 Ø3.5 mm' }, svg);
+  el('text', { x: cx - d.L, y: cy - 3, 'text-anchor': 'middle', fill: '#8a9a72', 'font-size': 2.8, 'font-family': 'PingFang SC, sans-serif', text: '左叶' }, svg);
+  el('text', { x: cx + d.L, y: cy - 3, 'text-anchor': 'middle', fill: '#8a9a72', 'font-size': 2.8, 'font-family': 'PingFang SC, sans-serif', text: '右叶' }, svg);
+}
+function updatePrintSheet() {
+  const d = state.design;
+  $('#printL').textContent = d.L;
+  $('#printSpan').textContent = d.L * 2;
+  $('#printW').textContent = d.W;
+  $('#printP').textContent = d.pitch;
+  $('#printShape').textContent = SHAPES[d.shape].name;
+  $('#printMass').textContent = fixed(designMass(d) * 1000, 1);
+  $('#printDesignName').textContent = `${colorOf(d).name} · ${SHAPES[d.shape].name}`;
+  $('#printDate').textContent = new Date().toLocaleDateString('zh-CN');
+  buildTemplate(d);
+}
+function doPrint() {
+  updatePrintSheet();
+  state.stats.prints = (state.stats.prints || 0) + 1;
+  award('print');
+  save();
+  toast('图纸准备好了', '打印时选「实际大小 100%」，量一量校验线。', '▤');
+  window.print();
+}
+
+/* ============================================================
+   11. 绑定 & 启动
+   ============================================================ */
+function bindEvents() {
+  // 站点切换
+  $$('.station').forEach((b) => b.addEventListener('click', () => go(b.dataset.go)));
+  document.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-go]');
+    if (btn && !btn.classList.contains('station')) go(btn.dataset.go);
+  });
+
+  // 声音 / 印章
+  $('#soundBtn').addEventListener('click', () => {
+    state.sound = !state.sound;
+    Sound.on = state.sound;
+    updateSoundUI();
+    save();
+    if (state.sound) Sound.click();
+  });
+  $('#stampBtn').addEventListener('click', () => {
+    renderStamps();
+    openDialog($('#stampBook'));
+  });
+  $('#closeStamps').addEventListener('click', () => $('#stampBook').close());
+  $('#resetAll').addEventListener('click', () => {
+    if (confirm('把所有设计、实验记录和印章都清掉，从头开始？')) {
+      try { localStorage.removeItem(SAVE_KEY); } catch (e) {}
+      location.reload();
+    }
+  });
+
+  // 认识
+  $$('.learn-svg .hotspot').forEach((h) => h.addEventListener('click', () => selectPart(h.dataset.hot)));
+  $$('.tray-btn').forEach((b) => b.addEventListener('click', () => selectPart(b.dataset.part)));
+  $('#assembleBtn').addEventListener('click', () => { setAssembled(!assembled); Sound.click(); });
+  $('#assembleBtn2').addEventListener('click', () => { setAssembled(!assembled); Sound.click(); });
+  $('#blowBtn').addEventListener('click', () => {
+    if ($('#learnSvg').classList.contains('spinning')) { stopSpin(); return; }
+    startSpin();
+  });
+  $('#whyBtn').addEventListener('click', () => {
+    state.seenWhy = true; save();
+    openDialog($('#whyDialog'));
+    Sound.click();
+  });
+  $('#whyClose').addEventListener('click', () => $('#whyDialog').close());
+
+  // 设计
+  ['rangeL', 'rangeW', 'rangeP'].forEach((id) => {
+    const input = $('#' + id);
+    input.addEventListener('input', () => {
+      const key = id === 'rangeL' ? 'L' : id === 'rangeW' ? 'W' : 'pitch';
+      state.design[key] = +input.value;
+      setRangeFill(input);
+      renderDesign();
+    });
+  });
+  $$('[data-shape]').forEach((b) => b.addEventListener('click', () => {
+    setDesign({ shape: b.dataset.shape }, { sound: true });
+  }));
+  $$('[data-preset]').forEach((b) => b.addEventListener('click', () => {
+    const p = PRESETS[b.dataset.preset];
+    setDesign({ ...p }, { sound: true, toast: '尺寸换成了现成的款式，颜色没动。' });
+  }));
+  $('#spinPreview').addEventListener('click', () => {
+    const svg = $('#designSvg');
+    const on = !svg.classList.contains('spinning');
+    svg.classList.toggle('spinning', on);
+    $('#spinPreview').setAttribute('aria-pressed', String(on));
+    $('#spinPreview').textContent = on ? '停一下' : '转一下';
+    Sound.click();
+  });
+  $('#goFlight').addEventListener('click', () => go('flight'));
+  $('#goFlight2').addEventListener('click', () => go('flight'));
+  $('#saveToCompare').addEventListener('click', addCurrentToCompare);
+  $('#toDesignBtn').addEventListener('click', () => go('design'));
+
+  // 试飞
+  const charge = $('#chargeBtn');
+  charge.addEventListener('pointerdown', startCharge);
+  charge.addEventListener('pointerup', releaseCharge);
+  charge.addEventListener('pointercancel', releaseCharge);
+  charge.addEventListener('lostpointercapture', releaseCharge);
+  charge.addEventListener('contextmenu', (e) => e.preventDefault());
+  $('#slowChk').addEventListener('change', (e) => { flight.slow = e.target.checked; });
+  const quickLaunch = () => {
+    if (flight.status === 'flying') return;
+    compare.active = false;
+    $('#exitCompare').hidden = true;
+    flight.charge = 0.92;
+    launchFlight();
+  };
+  $('#againBtn').addEventListener('click', quickLaunch);
+  $('#againBtn2').addEventListener('click', quickLaunch);
+  $('#saveFlightBtn').addEventListener('click', () => addCurrentToCompare());
+  $('#raceBtn').addEventListener('click', startRace);
+  $('#exitCompare').addEventListener('click', exitCompareRace);
+  $('#clearCompareBtn').addEventListener('click', () => {
+    state.compare = [];
+    compare.active = false;
+    $('#exitCompare').hidden = true;
+    $('#chargeBtn').disabled = false;
+    save(); renderCompare(); drawSceneFrame();
+    toast('比飞台清空了', '调好一架再放进来。', '↺', false);
+  });
+
+  // 实验
+  $$('[data-var]').forEach((b) => b.addEventListener('click', () => setExpVar(b.dataset.var)));
+  $$('#predictRow [data-pred]').forEach((b) => b.addEventListener('click', () => {
+    state.expPred = state.expPred === b.dataset.pred ? null : b.dataset.pred;
+    save();
+    renderPredict();
+    Sound.click();
+  }));
+  $('#runExp').addEventListener('click', runExperiment);
+  $('#resetBaseline').addEventListener('click', () => {
+    if (state.experiments.length && !confirm('换基准会把旧的实验记录清空，继续吗？')) return;
+    state.baseline = { ...state.design };
+    state.experiments = [];
+    state.discoveries = {};
+    expLast = null;
+    state.expPred = null;
+    const info = EXP_VARS[expVarKey()];
+    const baseVal = expVarKey() === 'length' ? state.baseline.L
+      : expVarKey() === 'width' ? state.baseline.W
+      : expVarKey() === 'pitch' ? state.baseline.pitch : state.baseline.shape;
+    state.expValue = info.values.includes(baseVal) ? baseVal : info.values[Math.floor(info.values.length / 2)];
+    save();
+    renderExperiment();
+    toast('换好基准了', '现在这一组实验都用你设计台的那架。', '✎');
+  });
+  $('#clearRecords').addEventListener('click', () => {
+    if (!state.experiments.length) return;
+    if (!confirm('清空所有实验记录？')) return;
+    state.experiments = [];
+    state.discoveries = {};
+    expLast = null;
+    save();
+    renderExperiment();
+    toast('记录清空了', '重新开始实验吧。', '↺', false);
+  });
+
+  // 制作
+  $('#prevStep').addEventListener('click', () => setBuildStep(buildStep - 1));
+  $('#nextStep').addEventListener('click', () => setBuildStep(buildStep + 1));
+  $('#printBtn').addEventListener('click', doPrint);
+  $('#toDesignBtn2').addEventListener('click', () => go('design'));
+
+  // 弹窗点击背景关闭
+  $$('dialog').forEach((d) => {
+    d.addEventListener('click', (e) => { if (e.target === d) d.close(); });
+    d.addEventListener('close', () => document.body.classList.remove('modal-open'));
+  });
+
+  window.addEventListener('beforeprint', updatePrintSheet);
+  window.addEventListener('hashchange', () => {
+    const h = decodeURIComponent((location.hash || '').replace(/^#/, ''));
+    if (['learn', 'design', 'flight', 'experiment', 'build'].includes(h) && h !== currentStation) go(h, { sound: false });
+  });
+  window.addEventListener('resize', () => {
+    resizeCanvas();
+    if (currentStation === 'flight') drawSceneFrame();
+    if (currentStation === 'experiment') renderChart();
+  });
+  if ('ResizeObserver' in window) {
+    const ro = new ResizeObserver(() => {
+      resizeCanvas();
+      if (currentStation === 'flight') drawSceneFrame();
+    });
+    ro.observe(canvas.parentElement);
+  }
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) lastFrame = performance.now();
+  });
+  window.addEventListener('pagehide', saveNow);
+}
+function updateSoundUI() {
+  $('#soundOn').toggleAttribute('hidden', !state.sound);
+  $('#soundOff').toggleAttribute('hidden', state.sound);
+  $('#soundBtn').setAttribute('aria-pressed', String(state.sound));
+}
+
+function init() {
+  loadState();
+  Sound.on = state.sound !== false;
+  updateSoundUI();
+  learned = new Set(state.learned.filter((k) => PARTS[k]));
+  if (!state.learned.length) {
+    selectPart('blade', false);
+    learned.clear();
+    state.learned = [];
+  } else {
+    selectPart(state.learned[state.learned.length - 1], false);
+  }
+  renderLearned();
+  setAssembled(true);
+  initSwatches();
+  syncDesignInputs();
+  renderDesign();
+  renderStamps();
+  renderCompare();
+  updateFlightDesignInfo();
+  renderMaterials();
+  renderBuild();
+  renderExperiment();
+  updatePrintSheet();
+  resizeCanvas();
+  bindEvents();
+  const stations = ['learn', 'design', 'flight', 'experiment', 'build'];
+  const hash = decodeURIComponent((location.hash || '').replace(/^#/, ''));
+  const st = stations.includes(hash) ? hash : 'learn';
+  go(st, { force: true, sound: false });
+  drawSceneFrame();
+  requestAnimationFrame(tick);
+}
+
+init();
+
+})();
+</script>
+
+</body>
+</html>

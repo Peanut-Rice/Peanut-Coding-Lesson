@@ -5,15 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#f5f0e7">
 <title>奇趣阁 · 一柜子小玩具</title>
-<meta name="description" content="Peanut 的奇趣阁：一柜子不用学、只管玩的小玩具——会动的转筒、会结霜的窗、会记住手印的针幕、会塌的陶轮、水上的水拓画、一池锦鲤、一片会躲手的椋鸟，还有一间会吹玻璃的小工坊。单文件、完全离线。">
+<meta name="description" content="Peanut 的奇趣阁：一柜子不用学、只管玩的小玩具——会动的转筒、会结霜的窗、会记住手印的针幕、会塌的陶轮、水上的水拓画、一池锦鲤、一片会躲手的椋鸟、会飞的竹蜻蜓，还有一间会吹玻璃的小工坊。单文件、完全离线。">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Peanut's Cabinet">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:title" content="奇趣阁 · 一柜子小玩具">
-<meta property="og:description" content="会动的、会塌的、会结霜的、会记住你手的、会躲你的，还有一间会吹玻璃的小工坊。一柜子单文件小玩具，各有各的玩法。">
+<meta property="og:description" content="会动的、会塌的、会结霜的、会记住你手的、会躲你的、会飞的，还有一间会吹玻璃的小工坊。一柜子单文件小玩具，各有各的玩法。">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="奇趣阁 · 一柜子小玩具">
-<meta name="twitter:description" content="会动的、会塌的、会结霜的、会记住你手的、会躲你的，还有一间会吹玻璃的小工坊。一柜子单文件小玩具，各有各的玩法。">
+<meta name="twitter:description" content="会动的、会塌的、会结霜的、会记住你手的、会躲你的、会飞的，还有一间会吹玻璃的小工坊。一柜子单文件小玩具，各有各的玩法。">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🗝️</text></svg>">
 <style>
   *{margin:0;padding:0;box-sizing:border-box}
@@ -210,12 +210,30 @@
   .t-koi{--accent:#a8582c}
   .t-glass{--accent:#2f747a}
   .t-birds{--accent:#6b4a62}
+  .t-bamboo{--accent:#5d7c46}
 
   /* 玻璃工坊与椋鸟的插画本身是 320:170 的横幅长卷，
      套进 12:7 的画框两边会空出两条，所以这两张的画片换成和画片一样的比例；
      卡片本身和其它六件完全一致（两件一行） */
   @media (min-width:821px){
     .spec.wide .plate{aspect-ratio:320/170}
+  }
+
+  /* 第 9 件正好收尾：横过来占满一行，像工作台尽头新开的一间工坊 */
+  @media (min-width:821px){
+    .spec.finale{
+      grid-column:1/-1; display:grid;
+      grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);
+      align-items:stretch;
+    }
+    .spec.finale .plate{
+      aspect-ratio:auto; height:100%; min-height:320px;
+      border-bottom:0; border-right:1px solid rgba(34,28,24,.09);
+    }
+    .spec.finale .body{justify-content:center; padding:clamp(22px,3vw,36px); gap:8px}
+    .spec.finale .name{font-size:clamp(23px,2.4vw,28px)}
+    .spec.finale .line{font-size:14.5px; max-width:34em}
+    .spec.finale .how{padding-top:11px}
   }
 
   .spec svg .f{fill:var(--accent);stroke:none}
@@ -277,7 +295,7 @@
     <span class="eyebrow">A cabinet of small curiosities</span>
     <h1>奇趣阁</h1>
     <p class="lead">
-      一柜子不用学、只管玩的小东西：会动的、会塌的、会结霜的、会记住你手的、会躲你的，还有一间会吹玻璃的小工坊。<br class="lead-br">
+      一柜子不用学、只管玩的小东西：会动的、会塌的、会结霜的、会记住你手的、会躲你的、会飞的，还有一间会吹玻璃的小工坊。<br class="lead-br">
       挑一件，推门进去。
     </p>
     <ul class="meta">
@@ -496,7 +514,7 @@
     <!-- 08 椋鸟 -->
     <a class="spec wide t-birds" href="椋鸟：一片会呼吸的布.html">
       <span class="plate">
-        <span class="n">N° 08 · NEW</span>
+        <span class="n">N° 08</span>
         <svg viewBox="0 0 320 170" aria-hidden="true">
           <g class="s" opacity=".45">
             <circle cx="88" cy="121" r="14"/>
@@ -538,10 +556,44 @@
       </span>
     </a>
 
+    <!-- 09 竹蜻蜓 -->
+    <a class="spec finale t-bamboo" href="竹蜻蜓：一片会飞的竹叶.html">
+      <span class="plate">
+        <span class="n">N° 09 · NEW</span>
+        <svg viewBox="0 0 240 170" aria-hidden="true">
+          <g class="s" opacity=".38">
+            <circle cx="120" cy="82" r="56" stroke-dasharray="3 7"/>
+            <path d="M46 106c-8 14-10 28-4 40M194 106c8 14 10 28 4 40" stroke-dasharray="4 6"/>
+          </g>
+          <g class="s">
+            <ellipse cx="120" cy="72" rx="74" ry="9"/>
+            <path d="M48 72c20-12 48-14 66-4M192 72c-20-12-48-14-66-4" opacity=".5"/>
+            <path d="M120 72v66"/>
+            <circle cx="120" cy="72" r="6"/>
+            <path d="M120 80v30" opacity=".45"/>
+            <path d="M108 152c8 5 16 5 24 0" opacity=".55"/>
+          </g>
+          <g class="s" opacity=".45">
+            <path d="M184 54c8-9 18-12 28-9M190 62c8-8 16-10 24-8"/>
+            <path d="M28 92c-2 8-1 16 3 23"/>
+          </g>
+          <g class="f" opacity=".55">
+            <circle cx="66" cy="46" r="2"/><circle cx="186" cy="40" r="1.5"/><circle cx="168" cy="126" r="1.4"/><circle cx="54" cy="118" r="1.2"/>
+          </g>
+        </svg>
+      </span>
+      <span class="body">
+        <span class="name">竹蜻蜓工坊<em>The Bamboo Whirligig</em></span>
+        <span class="line">一片竹叶、一根竹签，两只手掌一搓，它就飞起来。先拆开看结构，再自己调叶片、试飞、一次只改一个参数做实验，最后打印 1:1 图纸做一只真的。</span>
+        <span class="how">怎么玩：按住<b>搓一搓</b>试飞；去<b>实验台</b>找最高的那片叶子</span>
+        <span class="foot"><span class="go">推门 →</span></span>
+      </span>
+    </a>
+
   </main>
 
   <div class="after">
-    <p>每件玩具都配了一段讲给孩子听的<b>「为什么」</b>——霜怎么长、针怎么弹、泥怎么塌、墨怎么浮、鱼为什么跟着手、鸟怎么会一起变成一片布，还有玻璃为什么会变软、吹气为什么能把它鼓起来。没有分数，没有输赢，玩到哪儿算哪儿。</p>
+    <p>每件玩具都配了一段讲给孩子听的<b>「为什么」</b>——霜怎么长、针怎么弹、泥怎么塌、墨怎么浮、鱼为什么跟着手、鸟怎么会一起变成一片布、竹蜻蜓为什么斜着叶片就能飞，还有玻璃为什么会变软、吹气为什么能把它鼓起来。没有分数，没有输赢，玩到哪儿算哪儿。</p>
   </div>
 
   <footer>
