@@ -86,6 +86,8 @@ It is not a syntax lesson; it is a playful entry point to 3D graphics, best used
 
 - A single-file, offline parent–child / classroom digital-art session: about 60 minutes (flexible), for ages around 10
 - **No pre-made artwork**: the canvas starts empty. Children pick shapes and parts from the parts box and build 《鹈鹕骑自行车》 (Pelican on a Bicycle) and 《蝴蝶忍》 (Butterfly Shinobu) themselves; step hints and reference examples live on the page
+- **Two Shinobu versions**: a chibi Q version and a closer-to-original version, each with its own canvas and parts box — pick one or build both. The original-style set adds black hair fading to purple tips, a night-meeting-roll bun, a mint butterfly hairpin with deep-purple edges, a white butterfly-wing-pattern haori, a dark Demon Slayer uniform, a white belt and an optional Nichirin sword
+- **Side-by-side comparison**: once both versions are built, view them side by side and save the pair as one comparison PNG
 - No coding required: click a part to add it and drag to place it; once selected, enlarge, shrink, rotate, flip, reorder, duplicate, delete or recolour it
 - **Understanding SVG**: the top-right "SVG 小课堂" opens two interactive examples — one line (one tag) draws a circle / square / star, and a few lines stack into a little house — explaining that SVG describes pictures with text and stays crisp at any size, and showing how tags, attributes, colours and numbers map to the picture. With a part selected, "看看它背后的写法" shows its read-only SVG; clicking a code line or a shape highlights the other, including how `transform` controls position, rotation and scale
 - Wheels spin, butterflies flutter and stars twinkle; pause or resume everything, or control one part's animation on its own
@@ -273,6 +275,7 @@ The original repositories do not include licence files; this note is a credit an
 
 ### SVG Creative Lab
 - Open `SVG创意实验室：让想象变成现实.html` — the canvas starts empty
+- After opening the Butterfly Shinobi theme, switch between Q version and closer-to-original below the tabs; each version keeps its own canvas
 - Click parts in the parts box to drop them onto the canvas; drag to arrange, then select a part to recolour, resize, rotate or reorder it
 - Use "看看示例" for a reference layout, "全部动起来" to animate, then save an animated SVG or a static PNG
 - Open "SVG 小课堂" in the top bar for interactive shape ↔ code examples; with a part selected, click "看看它背后的写法" and click a code line or a shape to highlight the other

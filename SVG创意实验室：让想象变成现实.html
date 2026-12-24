@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f6f0e1">
 <title>SVG 创意实验室：让想象变成现实 · Peanut 的编程乐园</title>
-<meta name="description" content="给孩子的 SVG 创意实验室：用图形和零件自己拼出《鹈鹕骑自行车》和《蝴蝶忍》，换颜色、加装饰、让画面动起来；还能在 SVG 小课堂里看懂图形和代码的对应。不用写代码，单文件离线，作品可以存成会动的 SVG 和静态 PNG。">
+<meta name="description" content="给孩子的 SVG 创意实验室：用图形和零件自己拼出《鹈鹕骑自行车》和《蝴蝶忍》（Q 版 / 贴近原型），换颜色、加装饰、让画面动起来；还能在 SVG 小课堂里看懂图形和代码的对应。不用写代码，单文件离线，作品可以存成会动的 SVG 和静态 PNG。">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='15' fill='%23f6f0e1'/><circle cx='25' cy='27' r='9' fill='%23b594da'/><circle cx='40' cy='24' r='7' fill='%23ef9aa8'/><circle cx='38' cy='39' r='8' fill='%233d8f8b'/><circle cx='24' cy='42' r='6' fill='%23f5c84c'/></svg>">
 <style>
 :root{
@@ -163,6 +163,16 @@ h1 .accent{color:var(--purple)}
   background:var(--cream);font-size:13px;color:var(--ink);outline:none;transition:.2s;
 }
 .name-field input:focus{border-color:var(--theme);box-shadow:0 0 0 3px var(--theme-soft)}
+
+.version-row{
+  display:flex;align-items:center;gap:9px 10px;flex-wrap:wrap;
+  margin:0 0 10px;padding:7px 10px;
+  border:1px solid var(--line);border-radius:12px;
+  background:rgba(255,253,246,.55);font-size:12px;color:var(--muted);
+}
+.version-row[hidden]{display:none}
+.version-row .version-label{font-size:11px;letter-spacing:.1em;color:var(--muted);white-space:nowrap}
+.version-row small{font-size:11px;color:var(--faint)}
 
 .hint-bar{
   display:flex;align-items:center;gap:10px;
@@ -375,6 +385,7 @@ h1 .accent{color:var(--purple)}
 .step b{display:block;font-size:14px;color:var(--ink)}
 .step span{font-size:12.5px;line-height:1.65;color:var(--ink-2)}
 .examples{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:14px 0}
+.examples.three{grid-template-columns:repeat(3,minmax(0,1fr))}
 .examples figure{min-width:0}
 .example-art svg{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--line-2);background:#fff}
 .examples figcaption{margin-top:8px;display:flex;flex-direction:column;gap:2px;font-size:12px;color:var(--ink-2)}
@@ -454,6 +465,15 @@ h1 .accent{color:var(--purple)}
 }
 .code-legend code{font-family:var(--mono);font-size:11px;color:var(--ink-2)}
 .lesson-footer{display:flex;justify-content:flex-end;margin-top:16px}
+.compare-pair{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px 0}
+.compare-pair figure{min-width:0}
+.compare-art svg{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--line-2);background:#fff}
+.compare-empty{
+  display:flex;align-items:center;justify-content:center;min-height:210px;padding:16px;
+  text-align:center;font-size:12.5px;line-height:1.7;color:var(--muted);
+  border:1px dashed var(--line-2);border-radius:14px;background:rgba(246,240,225,.45);
+}
+.compare-pair figcaption{margin-top:7px;text-align:center;font-size:12px;font-weight:600;color:var(--ink-2)}
 
 /* ---------- 提示条 ---------- */
 .toast{
@@ -498,6 +518,8 @@ h1 .accent{color:var(--purple)}
   .hint-bar p{flex-basis:calc(100% - 58px)}
   .link-btn{margin-left:auto}
   .examples{grid-template-columns:1fr}
+  .examples.three{grid-template-columns:1fr}
+  .compare-pair{grid-template-columns:1fr}
   .modal-card{padding:20px 16px}
   .top-actions{gap:6px}
   .mini-btn{padding:6px 10px;font-size:12px}
@@ -557,7 +579,7 @@ h1 .accent{color:var(--purple)}
   <section class="hero">
     <p class="eyebrow">SVG Creative Lab</p>
     <h1>SVG 创意<span class="accent">实验室</span></h1>
-    <p class="lead">让想象变成现实。这里没有现成的画——从零件盒里挑出图形，自己拼出《鹈鹕骑自行车》和《蝴蝶忍》，换颜色、加装饰，再让它们动起来。还能点「看看它背后的写法」，看看每个零件背后写着什么。</p>
+    <p class="lead">让想象变成现实。这里没有现成的画——从零件盒里挑出图形，自己拼出《鹈鹕骑自行车》和《蝴蝶忍》（Q 版 / 贴近原型，两版可以任选），换颜色、加装饰，再让它们动起来。还能点「看看它背后的写法」，看看每个零件背后写着什么。</p>
     <div class="hero-facts" aria-label="课程信息">
       <span>约 60 分钟</span>
       <span>约 10 岁</span>
@@ -577,10 +599,20 @@ h1 .accent{color:var(--purple)}
         </button>
         <button class="theme-tab" type="button" role="tab" data-theme="butterfly" aria-selected="false">
           <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 16C12 7 4 5 3 10c-1 5 6 8 13 7-7 2-10 7-6 10 4 2 7-4 6-11Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M16 16c4-9 12-11 13-6 1 5-6 8-13 7 7 2 10 7 6 10-4 2-7-4-6-11Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M16 12v14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-          <span><b>蝴蝶忍</b><small>主题二</small></span>
+          <span><b>蝴蝶忍</b><small>主题二 · 两个版本</small></span>
         </button>
       </div>
       <label class="name-field"><span>小作者</span><input id="author" type="text" maxlength="12" placeholder="写上你的名字" autocomplete="off" spellcheck="false"></label>
+    </div>
+
+    <div class="version-row" id="bfVersionRow" hidden>
+      <span class="version-label">蝴蝶忍版本</span>
+      <div class="seg" id="bfVersionTabs" role="tablist" aria-label="选择蝴蝶忍版本">
+        <button type="button" role="tab" data-variant="q" aria-selected="true">Q 版</button>
+        <button type="button" role="tab" data-variant="orig" aria-selected="false">贴近原型</button>
+      </div>
+      <button class="link-btn" type="button" id="compareBtn">两版并排看 →</button>
+      <small>两版画布各自保存，可任选或都做。</small>
     </div>
 
     <div class="hint-bar">
@@ -678,7 +710,7 @@ h1 .accent{color:var(--purple)}
       <div class="step"><span class="step-num">2</span><div><b>摆一摆</b><span>用手指或鼠标拖动它；点中以后，可以在右边给它换颜色、放大缩小、转一转、翻个面、放到前面或后面，也可以复制和删除。</span></div></div>
       <div class="step"><span class="step-num">3</span><div><b>让它动，再带回家</b><span>车轮会转、蝴蝶会飞、星星会闪。想让画面安静一下，就点「全部停一停」；再点「全部动起来」继续。满意了，点「存成动图 SVG」或「存成静态 PNG」。</span></div></div>
     </div>
-    <p class="guide-note">画布一开始是空的，拼成什么样都由你决定。想不出先放什么，就点「看看示例」——那只是参考，你的作品可以和它完全不一样。</p>
+    <p class="guide-note">画布一开始是空的，拼成什么样都由你决定。想不出先放什么，就点「看看示例」——那只是参考，你的作品可以和它完全不一样。蝴蝶忍有两个版本可以切换：Q 版和贴近原型，各自有一块画布，可以任选，也可以都做；都拼好后还能点「两版并排看」。</p>
     <p class="guide-note">想看看图形和文字怎么对应？点右上角「SVG 小课堂」；选中一个零件后，也可以点「看看它背后的写法」。</p>
     <div class="chip-list">
       <span>小零件是矢量图形（SVG）：放得再大，边也是清楚的</span>
@@ -692,19 +724,47 @@ h1 .accent{color:var(--purple)}
   <div class="modal-card wide" role="dialog" aria-modal="true" aria-labelledby="exampleTitle">
     <button class="modal-close" type="button" data-close aria-label="关闭">×</button>
     <p class="kicker">Just for reference</p>
-    <h2 id="exampleTitle">两个主题，可以这样摆</h2>
-    <p class="guide-lead">下面的图只是参考。画布一开始是空的，你可以照着摆，也可以完全按自己的想法来。</p>
-    <div class="examples">
+    <h2 id="exampleTitle">两个主题，三个样子</h2>
+    <p class="guide-lead">下面的图只是参考：鹈鹕骑车、蝴蝶忍 Q 版、蝴蝶忍贴近原型。画布一开始是空的，你可以照着摆，也可以完全按自己的想法来。</p>
+    <div class="examples three">
       <figure>
         <div class="example-art" id="ex-pelican"></div>
         <figcaption><b>鹈鹕骑自行车</b><span>先放两个车轮，再拼车架和鹈鹕；最后加车篮和天空。</span></figcaption>
       </figure>
       <figure>
         <div class="example-art" id="ex-butterfly"></div>
-        <figcaption><b>蝴蝶忍</b><span>先后发、羽织和身体，再放脸、刘海和发饰；最后添蝴蝶和花。</span></figcaption>
+        <figcaption><b>蝴蝶忍 · Q 版</b><span>圆圆的 Q 版：先后发、羽织和身体，再放脸和刘海；最后添蝴蝶和花。</span></figcaption>
+      </figure>
+      <figure>
+        <div class="example-art" id="ex-butterflyOrig"></div>
+        <figcaption><b>蝴蝶忍 · 贴近原型</b><span>黑发到紫发梢、白底蝶纹羽织、深色队服；还可以加一把日轮刀。</span></figcaption>
       </figure>
     </div>
-    <p class="guide-note">示例里的每一个零件，在零件盒里都能找到。试试换一组颜色，或者加一个页面里没有的装饰。</p>
+    <p class="guide-note">示例里的每一个零件，在零件盒里都能找到。蝴蝶忍的两个版本各有自己的画布，都拼好以后可以点「两版并排看」。</p>
+  </div>
+</div>
+
+<!-- 两版对比 -->
+<div class="modal" id="compareModal" hidden>
+  <div class="modal-card wide" role="dialog" aria-modal="true" aria-labelledby="compareTitle">
+    <button class="modal-close" type="button" data-close aria-label="关闭">×</button>
+    <p class="kicker">Side by side</p>
+    <h2 id="compareTitle">两版蝴蝶忍，并排看</h2>
+    <p class="guide-lead">同一只蝴蝶忍，两种画法。看看哪些地方一样，哪些地方不一样——头发、羽织、队服、发饰，还有那把日轮刀。</p>
+    <div class="compare-pair">
+      <figure>
+        <div class="compare-art" id="compareQ"></div>
+        <figcaption>Q 版</figcaption>
+      </figure>
+      <figure>
+        <div class="compare-art" id="compareOrig"></div>
+        <figcaption>贴近原型</figcaption>
+      </figure>
+    </div>
+    <p class="guide-note" id="compareHint"></p>
+    <div class="lesson-footer">
+      <button class="btn primary" type="button" id="comparePng">存成对比 PNG</button>
+    </div>
   </div>
 </div>
 
@@ -720,6 +780,7 @@ h1 .accent{color:var(--purple)}
     <ul>
       <li>约 10 岁；单次亲子或课堂体验；建议约 60 分钟，可按孩子的节奏延长或压缩，不卡点。</li>
       <li>两个主题在页面里自由切换；每个主题的画布各自保存，可以来回继续改。</li>
+      <li>《蝴蝶忍》提供 Q 版和贴近原型两个版本，各有自己的画布；可以任选一个，也可以两版都做，用来比较和讨论。</li>
       <li>不需要提前准备素材、底稿或账号；课前打开页面一次即可。</li>
     </ul>
 
@@ -728,8 +789,8 @@ h1 .accent{color:var(--purple)}
       <tr><th>时间</th><th>环节</th><th>孩子做什么</th></tr>
       <tr><td>0–5 分钟</td><td>趣味导入</td><td>看一看两个主题的示例，选一个先开工</td></tr>
       <tr><td>5–30 分钟</td><td>鹈鹕骑自行车</td><td>拼车轮、车架、鹈鹕和车篮；换色、加装饰</td></tr>
-      <tr><td>30–50 分钟</td><td>蝴蝶忍</td><td>拼后发、羽织、身体、脸和刘海；添发饰、蝴蝶与花</td></tr>
-      <tr><td>50–60 分钟</td><td>动起来与展示</td><td>让车轮转、蝴蝶飞；存下两件作品，说说自己的作品</td></tr>
+      <tr><td>30–50 分钟</td><td>蝴蝶忍（Q 版或贴近原型）</td><td>选一个版本，拼后发、羽织、身体、脸和刘海；添发饰、蝴蝶与花</td></tr>
+      <tr><td>50–60 分钟</td><td>动起来与展示</td><td>让车轮转、蝴蝶飞；存下作品，说说自己的作品</td></tr>
     </table>
 
     <h3>现场提示</h3>
@@ -739,6 +800,8 @@ h1 .accent{color:var(--purple)}
       <li>画布是空白的。孩子拼出的样子和示例不同，正是这节课最有意思的部分。</li>
       <li>卡住时，可以点「看看示例」，或只问一句：「要不要给鹈鹕加一顶帽子？」</li>
       <li>「全部停一停 / 全部动起来」控制预览动画；选中零件后，也可以用「动一动 / 停一下」单独控制它。</li>
+      <li>想比较两版蝴蝶忍，可以切换「Q 版 / 贴近原型」；两版的画布互不影响。</li>
+      <li>两版都拼好以后，点「两版并排看」可以并排对照，还能存成一张对比 PNG。</li>
     </ul>
 
     <h3>想多懂一点 SVG</h3>
@@ -762,6 +825,7 @@ h1 .accent{color:var(--purple)}
       <li>哪个零件要放在前面，哪个要放在后面？为什么？</li>
       <li>你加了哪个会动的东西？它动着的时候，画面发生了什么变化？</li>
       <li>在「它背后的写法」里，你找到了哪个数字或哪句标签？它管的是位置、大小还是颜色？</li>
+      <li>蝴蝶忍的 Q 版和贴近原型版，你更喜欢哪一个？它们哪里不一样？</li>
     </ol>
 
     <h3>版权说明</h3>
@@ -912,6 +976,7 @@ function highlightXml(raw) {
 }
 function resolveVars(markup, c1) {
   return markup
+    .replace(/var\(--c1-k\)/g, shade(c1, -.62))
     .replace(/var\(--c1-l\)/g, shade(c1, .26))
     .replace(/var\(--c1-d\)/g, shade(c1, -.26))
     .replace(/var\(--c1\)/g, normHex(c1));
@@ -930,6 +995,11 @@ function starPointString(cx, cy, R, r, n) {
 const THEMES = {
   pelican: { title: '鹈鹕骑自行车', file: '鹈鹕骑自行车', defaultBg: 'sky' },
   butterfly: { title: '蝴蝶忍', file: '蝴蝶忍', defaultBg: 'wisteria' }
+};
+const WORKSPACES = {
+  pelican: { theme: 'pelican', title: '鹈鹕骑自行车', file: '鹈鹕骑自行车', variant: null },
+  butterflyQ: { theme: 'butterfly', title: '蝴蝶忍（Q 版）', file: '蝴蝶忍-Q版', variant: 'q' },
+  butterflyOrig: { theme: 'butterfly', title: '蝴蝶忍（贴近原型）', file: '蝴蝶忍-贴近原型', variant: 'orig' }
 };
 const BGS = {
   pelican: [
@@ -950,9 +1020,15 @@ const CATS = {
     { id: 'deco', name: '装饰' },
     { id: 'scenery', name: '风景' }
   ],
-  butterfly: [
+  butterflyQ: [
     { id: 'person', name: '人物' },
     { id: 'cloth', name: '服装' },
+    { id: 'flutter', name: '蝴蝶与花' }
+  ],
+  butterflyOrig: [
+    { id: 'person', name: '人物' },
+    { id: 'cloth', name: '服装' },
+    { id: 'props', name: '配件' },
     { id: 'flutter', name: '蝴蝶与花' }
   ]
 };
@@ -963,15 +1039,22 @@ const TRAY = {
     deco: ['hat', 'glasses', 'flower', 'fruit', 'star'],
     scenery: ['sun', 'cloud', 'rainbow']
   },
-  butterfly: {
+  butterflyQ: {
     person: ['shin-face', 'shin-hair-back', 'shin-hair-front', 'hairpin'],
     cloth: ['shin-body', 'shin-obi', 'shin-haori'],
+    flutter: ['butterfly', 'flower', 'petal', 'wisteria', 'star']
+  },
+  butterflyOrig: {
+    person: ['shinO-face', 'shinO-hair-back', 'shinO-hair-front', 'hairpinO'],
+    cloth: ['shinO-body', 'shinO-obi', 'shinO-haori'],
+    props: ['shinO-sword'],
     flutter: ['butterfly', 'flower', 'petal', 'wisteria', 'star']
   }
 };
 const HINTS = {
   pelican: '先放两个车轮，再拼车架、车座和车把；然后放鹈鹕的身体、翅膀、脑袋和大嘴，最后加车篮和装饰。',
-  butterfly: '先放后发、羽织和身体，再放脸和刘海；然后加蝴蝶发饰、蝴蝶和花。每一步都可以按自己的想法改。'
+  butterflyQ: 'Q 版：先放后发、羽织和身体，再放脸和刘海；然后加蝴蝶发饰、蝴蝶和花。每一步都可以按自己的想法改。',
+  butterflyOrig: '贴近原型：先放后发、羽织和身体，再放脸和刘海；然后加发饰、蝴蝶和花。想要日轮刀，就去「配件」里拿。'
 };
 const PALETTE = [
   ['#fffdf6', '奶油白'], ['#3a3442', '墨黑'], ['#7b58a8', '葡萄紫'], ['#4c3366', '深紫'],
@@ -1256,6 +1339,103 @@ part({
   )
 });
 
+/* ---- 贴近原型的蝴蝶忍 ---- */
+part({
+  id: 'shinO-face', name: '脸', cat: 'person', layer: 50, color: '#f5d7c4', s: 1.4,
+  art: () => ink(
+    '<path d="M28 48 C28 26 38 15 50 15 C62 15 72 26 72 48 C72 69 62 88 50 88 C38 88 28 69 28 48Z" fill="var(--c1)"/>' +
+    '<ellipse cx="28" cy="52" rx="4" ry="7" fill="var(--c1)"/><ellipse cx="72" cy="52" rx="4" ry="7" fill="var(--c1)"/>' +
+    '<path d="M34 52 C36 46 43 45 46 50 C44 57 42 61 39 61 C36 61 34 57 34 52Z" fill="#3a3442"/>' +
+    '<path d="M66 52 C64 46 57 45 54 50 C56 57 58 61 61 61 C64 61 66 57 66 52Z" fill="#3a3442"/>' +
+    '<ellipse cx="39.5" cy="54.5" rx="3" ry="4.6" fill="#8a67b8" stroke="none"/><ellipse cx="60.5" cy="54.5" rx="3" ry="4.6" fill="#8a67b8" stroke="none"/>' +
+    '<circle cx="38.5" cy="52" r="1.2" fill="#fff" stroke="none"/><circle cx="59.5" cy="52" r="1.2" fill="#fff" stroke="none"/>' +
+    '<path d="M32 42 C35 40 39 40 42 42 M58 42 C61 40 65 40 68 42" fill="none" stroke="#3a3442" stroke-width="1.5"/>' +
+    '<path d="M44 74 C47 77 53 77 56 74" fill="none" stroke="#3a3442" stroke-width="1.8"/>' +
+    '<ellipse cx="34" cy="67" rx="4" ry="2.2" fill="#ef9aa8" opacity=".35" stroke="none"/><ellipse cx="66" cy="67" rx="4" ry="2.2" fill="#ef9aa8" opacity=".35" stroke="none"/>'
+  )
+});
+part({
+  id: 'shinO-hair-back', name: '后发·夜会卷', cat: 'person', layer: 10, color: '#6f4a9c', s: 1.65,
+  art: (item) =>
+    '<defs><linearGradient id="g' + item.id + 'hbk" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="100"><stop offset="0" style="stop-color:var(--c1-k)"/><stop offset=".45" style="stop-color:var(--c1)"/><stop offset="1" style="stop-color:var(--c1-l)"/></linearGradient></defs>' +
+    ink(
+      '<path d="M18 46 C16 20 32 6 50 6 C68 6 84 20 82 46 C86 62 82 80 74 92 L62 94 L62 68 L38 68 L38 94 L26 92 C18 80 14 62 18 46Z" fill="url(#g' + item.id + 'hbk)"/>' +
+      '<circle cx="79" cy="38" r="14" fill="url(#g' + item.id + 'hbk)"/>' +
+      '<path d="M70 34 C76 27 86 30 85 40 C84 48 73 48 72 40" fill="none" stroke="#fff" stroke-width="2" opacity=".28"/>' +
+      '<path d="M22 34 C28 20 40 14 50 14 M78 34 C72 20 60 14 50 14" fill="none" stroke="#fff" stroke-width="2.4" opacity=".3"/>'
+    )
+});
+part({
+  id: 'shinO-hair-front', name: '刘海', cat: 'person', layer: 60, color: '#6f4a9c', s: 1.5,
+  art: (item) =>
+    '<defs><linearGradient id="g' + item.id + 'hfk" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="100"><stop offset="0" style="stop-color:var(--c1-k)"/><stop offset=".42" style="stop-color:var(--c1)"/><stop offset="1" style="stop-color:var(--c1-l)"/></linearGradient></defs>' +
+    ink(
+      '<path d="M16 48 C14 22 30 8 50 8 C70 8 86 22 84 48 C80 38 74 35 68 35 C64 45 58 49 50 49 C42 49 36 45 32 35 C26 35 20 38 16 48Z" fill="url(#g' + item.id + 'hfk)"/>' +
+      '<path d="M18 44 C13 60 13 76 19 90 C24 76 26 60 26 44Z" fill="url(#g' + item.id + 'hfk)"/>' +
+      '<path d="M82 44 C87 60 87 76 81 90 C76 76 74 60 74 44Z" fill="url(#g' + item.id + 'hfk)"/>' +
+      '<path d="M34 17 C42 11 58 11 66 17" fill="none" stroke="#fff" stroke-width="2.2" opacity=".28"/>' +
+      '<path d="M27 39 C31 47 36 49 42 49 M73 39 C69 47 64 49 58 49" fill="none" stroke="#fff" stroke-width="1.5" opacity=".2"/>'
+    )
+});
+part({
+  id: 'hairpinO', name: '蝴蝶发饰', cat: 'person', layer: 70, color: '#8fd6c8', anim: 'twinkle', s: 0.78,
+  art: () => ink(
+    '<g fill="var(--c1)" stroke="#4b3566" stroke-width="2.4"><path d="M50 50 C40 30 18 26 14 38 C10 50 32 58 50 54Z"/><path d="M50 50 C60 30 82 26 86 38 C90 50 68 58 50 54Z"/></g>' +
+    '<g fill="var(--c1-l)" stroke="none" opacity=".7"><circle cx="31" cy="38" r="4"/><circle cx="69" cy="38" r="4"/></g>' +
+    '<g fill="var(--c1)" stroke="#4b3566" stroke-width="2.2"><path d="M50 54 C40 62 30 76 34 84 C40 90 48 74 50 62Z"/><path d="M50 54 C60 62 70 76 66 84 C60 90 52 74 50 62Z"/></g>' +
+    '<rect x="47" y="40" width="6" height="28" rx="3" fill="#3a2f4a"/>'
+  )
+});
+part({
+  id: 'shinO-body', name: '身体（队服）', cat: 'cloth', layer: 30, color: '#302b3a', s: 2.55,
+  art: () => ink(
+    '<path d="M40 8 H60 L63 32 L61 56 H39 L37 32 Z" fill="var(--c1)"/>' +
+    '<path d="M39 56 H49 L48 78 H39 Z" fill="var(--c1)"/><path d="M51 56 H61 L61 78 H52 Z" fill="var(--c1)"/>' +
+    '<path d="M39 78 H48 L48 88 H38 Z" fill="#f7f3ea"/><path d="M52 78 H61 L62 88 H52 Z" fill="#f7f3ea"/>' +
+    '<path d="M38 88 H48 L47 94 H36 Z" fill="#2a2533"/><path d="M52 88 H62 L64 94 H53 Z" fill="#2a2533"/>' +
+    '<path d="M44 8 L50 22 L56 8" fill="none" stroke="#f7f3ea" stroke-width="2.4"/>' +
+    '<path d="M43 36 H57 M43 44 H57" fill="none" stroke="var(--c1-l)" stroke-width="1.2" opacity=".5"/>' +
+    '<path d="M50 22 V56" fill="none" stroke="var(--c1-l)" stroke-width="1.2" opacity=".4"/>'
+  )
+});
+part({
+  id: 'shinO-obi', name: '白色腰带', cat: 'cloth', layer: 40, color: '#fffdf6', s: 2.35,
+  art: () => ink(
+    '<rect x="37" y="47" width="26" height="7" rx="2.5" fill="var(--c1)"/>' +
+    '<path d="M63 50 C69 46 73 48 73 52 C72 56 67 57 63 53Z" fill="var(--c1)"/>' +
+    '<path d="M63 53 C66 58 66 64 64 68 M67 54 C72 60 73 66 72 70" fill="none" stroke="var(--c1)" stroke-width="2.2"/>'
+  )
+});
+part({
+  id: 'shinO-haori', name: '蝴蝶羽织', cat: 'cloth', layer: 45, color: '#fffdf6', s: 2.55,
+  art: () => ink(
+    '<path d="M44 14 C34 14 28 20 22 34 L8 60 C6 66 12 73 19 71 L27 60 L34 88 L40 86 L40 58 L44 34 Z" fill="var(--c1)"/>' +
+    '<path d="M56 14 C66 14 72 20 78 34 L92 60 C94 66 88 73 81 71 L73 60 L66 88 L60 86 L60 58 L56 34 Z" fill="var(--c1)"/>' +
+    '<path d="M40 86 L40 58 L44 34 M44 14 C42 26 40 42 40 58" fill="none" stroke="#4b3566" stroke-width="2.2"/>' +
+    '<path d="M60 86 L60 58 L56 34 M56 14 C58 26 60 42 60 58" fill="none" stroke="#4b3566" stroke-width="2.2"/>' +
+    '<g fill="#6f4a9c" stroke="#382f48" stroke-width="1.2"><path d="M26 38 C18 34 12 39 12 47 C12 55 20 59 26 55 C22 61 22 67 27 70 C32 68 31 58 30 51Z"/><path d="M74 38 C82 34 88 39 88 47 C88 55 80 59 74 55 C78 61 78 67 73 70 C68 68 69 58 70 51Z"/></g>' +
+    '<g fill="#6f4a9c" stroke="#382f48" stroke-width="1.1"><path d="M37 64 C32 61 28 64 28 68 C28 73 32 76 36 74 C34 78 34 83 37 85 C40 84 40 77 39 71Z"/><path d="M63 64 C68 61 72 64 72 68 C72 73 68 76 64 74 C66 78 66 83 63 85 C60 84 60 77 61 71Z"/></g>' +
+    '<g fill="#b594da" stroke="none" opacity=".7"><circle cx="32" cy="68" r="2.2"/><circle cx="68" cy="68" r="2.2"/><circle cx="36" cy="80" r="1.8"/><circle cx="64" cy="80" r="1.8"/></g>' +
+    '<g fill="#b594da" stroke="none" opacity=".65"><circle cx="20" cy="46" r="3"/><circle cx="80" cy="46" r="3"/><circle cx="26" cy="64" r="2.4"/><circle cx="74" cy="64" r="2.4"/></g>' +
+    '<g fill="#382f48" stroke="none" opacity=".65"><circle cx="30" cy="42" r="2"/><circle cx="70" cy="42" r="2"/></g>' +
+    '<path d="M30 60 L34 88 M70 60 L66 88" fill="none" stroke="var(--c1-d)" stroke-width="1.2" opacity=".5"/>'
+  )
+});
+part({
+  id: 'shinO-sword', name: '日轮刀', cat: 'props', layer: 46, color: '#302b3a', s: 1.45,
+  art: () => ink(
+    '<g transform="rotate(32 50 50)">' +
+      '<rect x="8" y="47" width="64" height="6" rx="3" fill="var(--c1)"/>' +
+      '<path d="M12 50 H66" fill="none" stroke="var(--c1-l)" stroke-width="1.2" opacity=".5"/>' +
+      '<rect x="9" y="45.5" width="5" height="9" rx="2" fill="#4b3566"/>' +
+      '<path d="M72 44 C76 40 82 40 84 44 C82 48 78 48 76 50 C78 52 82 52 84 56 C82 60 76 60 72 56Z" fill="#4b3566"/>' +
+      '<rect x="80" y="46" width="13" height="8" rx="3" fill="#f7f3ea"/>' +
+      '<path d="M83 46 L87 54 M88 46 L84 54" fill="none" stroke="#4b3566" stroke-width="1.4"/>' +
+      '<circle cx="94" cy="50" r="3" fill="#f5c84c"/>' +
+    '</g>'
+  )
+});
+
 /* ======================= 背景 ======================= */
 function validBg(theme, bg) {
   return (BGS[theme] || []).some((b) => b.id === bg) ? bg : THEMES[theme].defaultBg;
@@ -1310,23 +1490,35 @@ function bgMarkup(theme, bg, prefix) {
 }
 
 /* ======================= 状态与存档 ======================= */
-function newDoc(theme) {
-  return { theme: theme, bg: THEMES[theme].defaultBg, items: [], nextId: 1, playing: true };
+function newDoc(workspace) {
+  const key = WORKSPACES[workspace] ? workspace : 'pelican';
+  const ws = WORKSPACES[key];
+  return { workspace: key, theme: ws.theme, bg: THEMES[ws.theme].defaultBg, items: [], nextId: 1, playing: true };
 }
 function loadStore() {
-  const base = { author: '', current: 'pelican', docs: { pelican: newDoc('pelican'), butterfly: newDoc('butterfly') } };
+  const base = {
+    author: '', current: 'pelican', bfVariant: 'q',
+    docs: { pelican: newDoc('pelican'), butterflyQ: newDoc('butterflyQ'), butterflyOrig: newDoc('butterflyOrig') }
+  };
   try {
     const raw = localStorage.getItem(STORE_KEY);
     if (!raw) return base;
     const data = JSON.parse(raw);
     if (!data || typeof data !== 'object') return base;
     if (typeof data.author === 'string') base.author = data.author.slice(0, 12);
-    base.current = data.current === 'butterfly' ? 'butterfly' : 'pelican';
-    for (const t of ['pelican', 'butterfly']) {
-      const saved = data.docs && data.docs[t];
+    const savedDocs = data.docs && typeof data.docs === 'object' ? data.docs : {};
+    /* 旧存档只有一个 butterfly：把它当成 Q 版，不丢孩子已经拼好的画 */
+    if (!savedDocs.butterflyQ && savedDocs.butterfly) savedDocs.butterflyQ = savedDocs.butterfly;
+    let cur = data.current;
+    if (cur === 'butterfly') cur = 'butterflyQ';
+    base.current = WORKSPACES[cur] ? cur : 'pelican';
+    base.bfVariant = data.bfVariant === 'orig' || base.current === 'butterflyOrig' ? 'orig' : 'q';
+    for (const ws of ['pelican', 'butterflyQ', 'butterflyOrig']) {
+      const saved = savedDocs[ws];
       if (!saved || !Array.isArray(saved.items)) continue;
-      const doc = base.docs[t];
-      doc.bg = validBg(t, saved.bg);
+      const doc = base.docs[ws];
+      const theme = WORKSPACES[ws].theme;
+      doc.bg = validBg(theme, saved.bg);
       doc.playing = saved.playing !== false;
       const seen = new Set();
       let nextId = 1;
@@ -1357,9 +1549,9 @@ function loadStore() {
 
 const store = loadStore();
 let selectedId = null;
-const activeCat = { pelican: 'pelican', butterfly: 'person' };
-const undoStacks = { pelican: [], butterfly: [] };
-const redoStacks = { pelican: [], butterfly: [] };
+const activeCat = { pelican: 'pelican', butterflyQ: 'person', butterflyOrig: 'person' };
+const undoStacks = { pelican: [], butterflyQ: [], butterflyOrig: [] };
+const redoStacks = { pelican: [], butterflyQ: [], butterflyOrig: [] };
 let drag = null;
 let saveTimer = null;
 let colorBusy = false;
@@ -1373,7 +1565,7 @@ function safeName() {
   const clean = raw.replace(/[\\/:*?"<>|]/g, '').slice(0, 12);
   return clean || '小小创作者';
 }
-function fileName() { return safeName() + '-' + THEMES[store.current].file; }
+function fileName() { return safeName() + '-' + WORKSPACES[store.current].file; }
 function selectedItem() {
   return doc().items.find((it) => it.id === selectedId) || null;
 }
@@ -1430,7 +1622,7 @@ function buildItemMarkup(item, opts) {
   const sx = s * (item.flip ? -1 : 1);
   const animOn = !!opts.animated && !!item.anim && !!def.anim;
   const cls = 'art' + (animOn ? ' anim-' + def.anim : '');
-  return '<g class="part" data-id="' + esc(item.id) + '" transform="translate(' + num(x) + ' ' + num(y) + ') rotate(' + num(r) + ') scale(' + num(sx) + ' ' + num(s) + ')" style="--c1:' + c1 + ';--c1-l:' + shade(c1, .26) + ';--c1-d:' + shade(c1, -.26) + '">' +
+  return '<g class="part" data-id="' + esc(item.id) + '" transform="translate(' + num(x) + ' ' + num(y) + ') rotate(' + num(r) + ') scale(' + num(sx) + ' ' + num(s) + ')" style="--c1:' + c1 + ';--c1-k:' + shade(c1, -.62) + ';--c1-l:' + shade(c1, .26) + ';--c1-d:' + shade(c1, -.26) + '">' +
     '<g class="' + cls + '"><g transform="translate(-50 -50)">' + def.art(item) + '</g></g></g>';
 }
 
@@ -1458,13 +1650,13 @@ function drawSelection() {
 }
 
 function renderParts() {
-  const theme = store.current;
-  const cats = CATS[theme];
-  const active = activeCat[theme];
+  const ws = store.current;
+  const cats = CATS[ws];
+  const active = activeCat[ws];
   $('catTabs').innerHTML = cats.map((c) =>
     '<button class="cat-tab" type="button" role="tab" data-cat="' + c.id + '" aria-selected="' + (c.id === active ? 'true' : 'false') + '">' + c.name + '</button>'
   ).join('');
-  const ids = (TRAY[theme] && TRAY[theme][active]) || [];
+  const ids = (TRAY[ws] && TRAY[ws][active]) || [];
   $('partsGrid').innerHTML = ids.map((id) => {
     const def = PARTS[id];
     const fake = { id: 'pv-' + id, part: id, x: 0, y: 0, s: 0.84, r: 0, flip: false, color: def.color, anim: false };
@@ -1474,12 +1666,21 @@ function renderParts() {
   }).join('');
 }
 function renderTabs() {
+  const curTheme = WORKSPACES[store.current].theme;
   document.querySelectorAll('.theme-tab').forEach((btn) => {
-    const on = btn.dataset.theme === store.current;
+    const on = btn.dataset.theme === curTheme;
     btn.setAttribute('aria-selected', on ? 'true' : 'false');
     btn.tabIndex = on ? 0 : -1;
   });
-  $('lab').dataset.theme = store.current;
+  $('lab').dataset.theme = curTheme;
+  const isBF = curTheme === 'butterfly';
+  $('bfVersionRow').hidden = !isBF;
+  const variant = WORKSPACES[store.current].variant;
+  document.querySelectorAll('#bfVersionTabs [data-variant]').forEach((btn) => {
+    const on = isBF && btn.dataset.variant === variant;
+    btn.setAttribute('aria-selected', on ? 'true' : 'false');
+    btn.tabIndex = on ? 0 : -1;
+  });
 }
 function renderHint() {
   $('hintText').textContent = HINTS[store.current];
@@ -1518,7 +1719,7 @@ function renderTools() {
     }
   });
 
-  $('bgChips').innerHTML = BGS[store.current].map((b) =>
+  $('bgChips').innerHTML = BGS[d.theme].map((b) =>
     '<button class="bg-chip' + (d.bg === b.id ? ' active' : '') + '" type="button" data-bg="' + b.id + '"><i style="background:' + b.color + '"></i>' + b.name + '</button>'
   ).join('');
 
@@ -1666,8 +1867,8 @@ function act(kind) {
   scheduleSave();
 }
 function setBackground(bg) {
-  if (!validBg(store.current, bg)) return;
   const d = doc();
+  if (!validBg(d.theme, bg)) return;
   if (d.bg === bg) return;
   pushUndo();
   d.bg = bg;
@@ -1689,9 +1890,9 @@ function clearCanvas() {
 }
 
 /* ======================= 示例 ======================= */
-function sampleDoc(theme) {
-  const d = newDoc(theme);
-  const specs = theme === 'pelican' ? [
+function sampleDoc(workspace) {
+  const d = newDoc(workspace);
+  const pelicanSpecs = [
     ['cloud', 150, 105, 1.7, 0],
     ['cloud', 600, 180, 1.0, 0],
     ['sun', 655, 100, 1.1, 0],
@@ -1714,7 +1915,8 @@ function sampleDoc(theme) {
     ['glasses', 471, 155, 0.8, 0],
     ['star', 735, 330, 0.7, 0],
     ['star', 240, 215, 0.5, 0]
-  ] : [
+  ];
+  const butterflyQSpecs = [
     ['wisteria', 690, 100, 1.3, 0],
     ['star', 660, 90, 0.7, 0],
     ['star', 150, 120, 0.55, 0],
@@ -1734,8 +1936,30 @@ function sampleDoc(theme) {
     ['shin-hair-front', 400, 212, 1.55, 0],
     ['hairpin', 452, 183, 0.9, 0]
   ];
+  const butterflyOrigSpecs = [
+    ['wisteria', 690, 100, 1.3, 0],
+    ['star', 660, 90, 0.7, 0],
+    ['star', 150, 120, 0.55, 0],
+    ['petal', 300, 180, 0.7, 0],
+    ['petal', 530, 280, 0.55, 0],
+    ['petal', 480, 455, 0.5, 0],
+    ['petal', 250, 150, 0.5, 0],
+    ['butterfly', 585, 185, 1.0, 0],
+    ['butterfly', 225, 300, 0.75, 0],
+    ['flower', 620, 415, 0.85, 0],
+    ['flower', 210, 435, 0.9, 0],
+    ['shinO-hair-back', 400, 180, 1.65, 0],
+    ['shinO-body', 400, 340, 2.55, 0],
+    ['shinO-obi', 400, 348, 2.35, 0],
+    ['shinO-haori', 400, 318, 2.55, 0],
+    ['shinO-sword', 350, 360, 1.45, 0],
+    ['shinO-face', 400, 181, 1.4, 0],
+    ['shinO-hair-front', 400, 180, 1.5, 0],
+    ['hairpinO', 450, 156, 0.78, 0]
+  ];
+  const specs = workspace === 'pelican' ? pelicanSpecs : workspace === 'butterflyOrig' ? butterflyOrigSpecs : butterflyQSpecs;
   d.items = specs.map((r, i) => ({
-    id: 'smp-' + theme + '-' + i,
+    id: 'smp-' + workspace + '-' + i,
     part: r[0],
     x: r[1], y: r[2], s: r[3], r: r[4] || 0,
     flip: false,
@@ -1745,15 +1969,104 @@ function sampleDoc(theme) {
   d.items.sort((a, b) => PARTS[a.part].layer - PARTS[b.part].layer);
   return d;
 }
-function sampleSvg(theme) {
-  const d = sampleDoc(theme);
+function sampleSvg(workspace) {
+  const d = sampleDoc(workspace);
   const items = d.items.map((it) => buildItemMarkup(it, { animated: false })).join('');
-  return '<svg viewBox="0 0 800 600" role="img" aria-label="' + esc(THEMES[theme].title) + '示例">' +
-    bgMarkup(theme, d.bg, 'smp-' + theme) + '<g>' + items + '</g></svg>';
+  return '<svg viewBox="0 0 800 600" role="img" aria-label="' + esc(WORKSPACES[workspace].title) + '示例">' +
+    bgMarkup(d.theme, d.bg, 'smp-' + workspace) + '<g>' + items + '</g></svg>';
 }
 function renderExamples() {
   $('ex-pelican').innerHTML = sampleSvg('pelican');
-  $('ex-butterfly').innerHTML = sampleSvg('butterfly');
+  $('ex-butterfly').innerHTML = sampleSvg('butterflyQ');
+  $('ex-butterflyOrig').innerHTML = sampleSvg('butterflyOrig');
+}
+
+/* ======================= 两版并排对比 ======================= */
+function sceneInnerMarkup(d, prefix) {
+  const items = d.items.map((it) =>
+    buildItemMarkup(Object.assign({}, it, { id: prefix + '-' + it.id }), { animated: false })
+  ).join('');
+  return bgMarkup(d.theme, d.bg, 'cmp-' + prefix) + '<g>' + items + '</g>';
+}
+function sceneInlineSvg(d, prefix) {
+  return '<svg viewBox="0 0 800 600" role="img" aria-label="' + esc(WORKSPACES[d.workspace].title) + '">' +
+    sceneInnerMarkup(d, prefix) + '</svg>';
+}
+function sceneStandaloneSvg(d, prefix) {
+  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">' +
+    '<style>' + BASE_SVG_CSS + '</style>' + sceneInnerMarkup(d, prefix) + '</svg>';
+}
+function svgToImage(svg) {
+  return new Promise((resolve, reject) => {
+    const img = new Image();
+    img.onload = () => resolve(img);
+    img.onerror = () => reject(new Error('图片加载失败'));
+    img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+  });
+}
+function openCompare() {
+  const q = store.docs.butterflyQ;
+  const o = store.docs.butterflyOrig;
+  $('compareQ').innerHTML = q.items.length
+    ? sceneInlineSvg(q, 'cmpq')
+    : '<div class="compare-empty">Q 版还没拼作品。<br>回到画布，加几个零件吧。</div>';
+  $('compareOrig').innerHTML = o.items.length
+    ? sceneInlineSvg(o, 'cmpo')
+    : '<div class="compare-empty">贴近原型版还没拼作品。<br>回到画布，加几个零件吧。</div>';
+  const both = q.items.length > 0 && o.items.length > 0;
+  $('comparePng').disabled = !both;
+  $('compareHint').textContent = both
+    ? '看看：头发颜色、羽织图案、队服、发饰、日轮刀，哪一样最让你认出她？点「存成对比 PNG」可以把两张一起带回家。'
+    : '两版都拼好以后，就能把两张一起存成对比图。';
+  openModal('compareModal');
+}
+async function saveComparePng() {
+  const q = store.docs.butterflyQ;
+  const o = store.docs.butterflyOrig;
+  if (!q.items.length || !o.items.length) {
+    toast('先在两个版本里各拼一幅作品。');
+    return;
+  }
+  const btn = $('comparePng');
+  const old = btn.textContent;
+  btn.disabled = true;
+  btn.textContent = '正在生成…';
+  try {
+    const imgQ = await svgToImage(sceneStandaloneSvg(q, 'q'));
+    const imgO = await svgToImage(sceneStandaloneSvg(o, 'o'));
+    const canvas = document.createElement('canvas');
+    canvas.width = 1720;
+    canvas.height = 740;
+    const ctx = canvas.getContext('2d');
+    ctx.fillStyle = '#fffdf6';
+    ctx.fillRect(0, 0, 1720, 740);
+    ctx.textBaseline = 'middle';
+    ctx.fillStyle = '#2f2a38';
+    ctx.font = '600 28px "PingFang SC","Microsoft YaHei",sans-serif';
+    ctx.fillText('蝴蝶忍 · Q 版', 40, 36);
+    ctx.fillText('蝴蝶忍 · 贴近原型', 900, 36);
+    ctx.drawImage(imgQ, 20, 70, 800, 600);
+    ctx.drawImage(imgO, 900, 70, 800, 600);
+    ctx.strokeStyle = 'rgba(47,42,56,.18)';
+    ctx.lineWidth = 2;
+    ctx.strokeRect(20, 70, 800, 600);
+    ctx.strokeRect(900, 70, 800, 600);
+    ctx.fillStyle = '#544d5f';
+    ctx.font = '15px "PingFang SC","Microsoft YaHei",sans-serif';
+    ctx.fillText('小作者：' + safeName() + ' · Peanut 的编程乐园 · SVG 创意实验室', 40, 696);
+    ctx.fillStyle = '#7d7587';
+    ctx.font = '12px "PingFang SC","Microsoft YaHei",sans-serif';
+    ctx.fillText('《蝴蝶忍》为《鬼灭之刃》角色，版权归原作者及权利方所有；本图为粉丝向原创演绎。', 40, 720);
+    const blob = await new Promise((resolve) => canvas.toBlob(resolve, 'image/png'));
+    if (!blob) throw new Error('生成失败');
+    downloadBlob(blob, safeName() + '-蝴蝶忍-两版对比.png');
+    toast('对比图存好啦！');
+  } catch (e) {
+    toast('对比图没存下来，请再试一次');
+  } finally {
+    btn.disabled = !(q.items.length && o.items.length);
+    btn.textContent = old;
+  }
 }
 
 /* ======================= SVG 小课堂 + 图形 ↔ 代码 ======================= */
@@ -1963,7 +2276,7 @@ function exportSvg(d, animated) {
   const items = d.items.map((it) => buildItemMarkup(it, { animated: animated })).join('');
   const hasAnim = !!animated && d.items.some((it) => it.anim && PARTS[it.part] && PARTS[it.part].anim);
   const css = BASE_SVG_CSS + (hasAnim ? ANIM_CSS : '');
-  const title = THEMES[d.theme].title + (store.author ? ' · ' + store.author : '');
+  const title = WORKSPACES[d.workspace].title + (store.author ? ' · ' + store.author : '');
   let desc = '用 Peanut 的 SVG 创意实验室拼出来的作品。';
   if (d.theme === 'butterfly') {
     desc += '《蝴蝶忍》为《鬼灭之刃》角色，版权归原作者及权利方所有；本作品为粉丝向原创演绎，不使用官方素材，与官方无关。';
@@ -2064,20 +2377,37 @@ function svgPoint(e) {
   return p.matrixTransform(stageSvg.getScreenCTM().inverse());
 }
 
+function switchWorkspace(ws) {
+  if (!WORKSPACES[ws] || ws === store.current) return;
+  store.current = ws;
+  if (WORKSPACES[ws].theme === 'butterfly') store.bfVariant = WORKSPACES[ws].variant;
+  selectedId = null;
+  drag = null;
+  renderAll();
+  $('saveState').textContent = '已自动收好';
+  scheduleSave();
+}
+
 function bindEvents() {
   // 主题切换
   document.querySelectorAll('.theme-tab').forEach((btn) => {
     btn.addEventListener('click', () => {
       const t = btn.dataset.theme;
-      if (!t || t === store.current) return;
-      store.current = t;
-      selectedId = null;
-      drag = null;
-      renderAll();
-      $('saveState').textContent = '已自动收好';
-      scheduleSave();
+      if (!t) return;
+      const ws = t === 'butterfly'
+        ? (store.bfVariant === 'orig' ? 'butterflyOrig' : 'butterflyQ')
+        : 'pelican';
+      switchWorkspace(ws);
     });
   });
+  // 蝴蝶忍的两个版本
+  $('bfVersionTabs').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-variant]');
+    if (!b) return;
+    switchWorkspace(b.dataset.variant === 'orig' ? 'butterflyOrig' : 'butterflyQ');
+  });
+  $('compareBtn').addEventListener('click', openCompare);
+  $('comparePng').addEventListener('click', saveComparePng);
   // 作者名
   $('author').addEventListener('input', (e) => {
     store.author = e.target.value.replace(/[\\/:*?"<>|]/g, '').slice(0, 12);
