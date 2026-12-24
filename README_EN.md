@@ -1,12 +1,12 @@
 # Peanut's Coding Lesson 🎓
 
-A coding-learning project for children: **six lessons** — programming, physics, history on the map, a 3D art toy, a 3D anatomy lesson — plus **the Cabinet**, a growing collection of small things to play with by hand: a zoetrope, a frosted window, a pin screen, a pottery wheel, a marbling tray, a koi pond, a murmuration, a bamboo whirligig and a glass workshop.
+A coding-learning project for children: **seven lessons** — programming, typing, physics, history on the map, a 3D art toy, a 3D anatomy lesson and an SVG creative lab — plus **the Cabinet**, a growing collection of small things to play with by hand: a zoetrope, a frosted window, a pin screen, a pottery wheel, a marbling tray, a koi pond, a murmuration, a bamboo whirligig and a glass workshop.
 
 **Open it online: <https://peanut-rice.github.io/Peanut-Coding-Lesson/>** — nothing to install. For offline use, download the repo and open `index.html`.
 
 [中文版](README.md)
 
-## 📚 Six Lessons
+## 📚 Seven Lessons
 
 A set of child-friendly coding learning projects.
 
@@ -80,6 +80,19 @@ It is not a syntax lesson; it is a playful entry point to 3D graphics, best used
 - All illustrations are inline SVG (layered body, heart, alveoli); no external images and no BodyVista model assets are bundled; models and content remain the property of their respective projects
 - Includes ready-made print files: `教师手册·身体探索局.pdf` and `学习单·身体探索局.pdf`
 - Licensing note: this project **does not bundle** BodyVista's models or pages, it only links to the official site; the course illustrations and text are original, and anatomical structure names are cited as factual teaching content. BodyVista's code is MIT, but the anatomical models come from third-party sources such as Z-Anatomy / BodyParts3D, which upstream marks with restrictions such as `NC exceptions; research only` — check the licences before redistributing
+
+### 7. 🎨 SVG Creative Lab · Making Imagination Real
+**File:** `SVG创意实验室：让想象变成现实.html`
+
+- A single-file, offline parent–child / classroom digital-art session: about 60 minutes (flexible), for ages around 10
+- **No pre-made artwork**: the canvas starts empty. Children pick shapes and parts from the parts box and build 《鹈鹕骑自行车》 (Pelican on a Bicycle) and 《蝴蝶忍》 (Butterfly Shinobu) themselves; step hints and reference examples live on the page
+- No coding required: click a part to add it and drag to place it; once selected, enlarge, shrink, rotate, flip, reorder, duplicate, delete or recolour it
+- **Understanding SVG**: the top-right "SVG 小课堂" opens two interactive examples — one line (one tag) draws a circle / square / star, and a few lines stack into a little house — explaining that SVG describes pictures with text and stays crisp at any size, and showing how tags, attributes, colours and numbers map to the picture. With a part selected, "看看它背后的写法" shows its read-only SVG; clicking a code line or a shape highlights the other, including how `transform` controls position, rotation and scale
+- Wheels spin, butterflies flutter and stars twinkle; pause or resume everything, or control one part's animation on its own
+- Works autosave on this device; export an **animated SVG** (plays when opened in a browser) or a **static PNG** for printing and sharing; filenames include the young artist's name
+- Includes a printable "For teachers / parents" guide: pacing, facilitation tips, saving and copyright notes
+- Same offline single-file rules as the repository: no external resources, works in phone portrait
+- Licensing note: Shinobu Kocho is a character from *Demon Slayer*; rights belong to the original author and rights holders. This is unofficial fan art, not affiliated with the original author or rights holders; every shape is an original SVG drawing, with no official images, screenshots or assets
 
 ## 🎪 The Cabinet · A Cabinet of Little Toys
 
@@ -213,7 +226,7 @@ The original repositories do not include licence files; this note is a credit an
 ## 🚀 Quick Start
 
 1. Clone or download this repository
-2. Open `index.html` — the **six lessons** are listed there
+2. Open `index.html` — the **seven lessons** are listed there
 3. To play, keep going past the lessons — the **Cabinet** door is at the bottom of the page; inside, every toy links back with 「← 奇趣阁」, and the Cabinet links back to the atelier with 「← 乐园」
 
 ## 📖 How to Use
@@ -258,6 +271,13 @@ The original repositories do not include licence files; this note is a credit an
 - Click "教师手册" in the top-right for the teacher's guide; "打印学习单" prints the worksheet or saves it as PDF
 - Progress is stored in this computer's browser and does not sync across devices
 
+### SVG Creative Lab
+- Open `SVG创意实验室：让想象变成现实.html` — the canvas starts empty
+- Click parts in the parts box to drop them onto the canvas; drag to arrange, then select a part to recolour, resize, rotate or reorder it
+- Use "看看示例" for a reference layout, "全部动起来" to animate, then save an animated SVG or a static PNG
+- Open "SVG 小课堂" in the top bar for interactive shape ↔ code examples; with a part selected, click "看看它背后的写法" and click a code line or a shape to highlight the other
+- The top-right "给老师 / 家长" button opens the printable guide
+
 ### The Cabinet (a growing cabinet: zoetrope / frost window / pin screen / wheel / marbling / koi / murmuration / bamboo whirligig / glass workshop)
 - Enter from the Cabinet door at the bottom of the home page, after the lessons (`奇趣阁：N件小玩具.html`); 「← 奇趣阁」 at the top-left of each toy goes back to the Cabinet
 - **Frost window**: press and hold to breathe, write in the fog; tap the thermometer on the left stile to change the weather; 「快进 / 留住 / 重新结霜」 sit on the sill
@@ -278,6 +298,7 @@ The original repositories do not include licence files; this note is a credit an
 - 🌐 Chinese language interface
 - 🧸 3D creation: procedural geometry, PBR materials, lighting studies and still export
 - 🔎 Learning through play: four Chinese discovery missions on viewpoint, lighting, materials and composition
+- 🔍 Visible SVG: a shape ↔ code classroom where clicking a code line or a shape highlights the other
 - 🫀 Layered anatomy with a five-station lesson, teacher's guide and printable worksheet
 - 🔄 Gradual learning curve
 - 🖐️ Hand-first toys: a growing cabinet of things with no score that hold a child by feel and by "one more time"

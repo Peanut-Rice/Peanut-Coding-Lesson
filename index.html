@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#f5f0e7">
 <title>Peanut 的编程乐园 · 首页</title>
-<meta name="description" content="为小朋友准备的小馆：六堂课——Logo 绘画、星光琴键、物理实验室、拉布布 3D、江山小史官、身体探索局；隔壁奇趣阁还有一柜子小玩具：转筒、霜窗、针幕、陶轮、水拓画、锦鲤池、椋鸟、竹蜻蜓和玻璃工坊。全部离线可用。">
+<meta name="description" content="为小朋友准备的小馆：七堂课——Logo 绘画、星光琴键、物理实验室、拉布布 3D、江山小史官、身体探索局、SVG 创意实验室；隔壁奇趣阁还有一柜子小玩具：转筒、霜窗、针幕、陶轮、水拓画、锦鲤池、椋鸟、竹蜻蜓和玻璃工坊。全部离线可用。">
 <!-- 分享卡片：图片是绝对地址（Twitter / Facebook 只接受绝对地址）。
      换域名时改这三处 og:image、twitter:image、og:url，以及下面的 canonical -->
 <link rel="canonical" href="https://peanut-rice.github.io/Peanut-Coding-Lesson/">
@@ -13,15 +13,15 @@
 <meta property="og:site_name" content="Peanut's Atelier">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:url" content="https://peanut-rice.github.io/Peanut-Coding-Lesson/">
-<meta property="og:title" content="Peanut 的编程乐园 · 六堂课，外加一个奇趣阁">
-<meta property="og:description" content="六堂课：画图、打字、做实验、逛 3D 展台、上历史课、拆开一具 3D 人体。隔壁奇趣阁里还有一柜子不用学的小玩具：会动的转筒、霜窗、针幕、陶轮、水拓画、锦鲤池、会躲手的椋鸟、会飞的竹蜻蜓和奇妙玻璃工坊。每件都是单文件，完全离线。">
+<meta property="og:title" content="Peanut 的编程乐园 · 七堂课，外加一个奇趣阁">
+<meta property="og:description" content="七堂课：画图、打字、做实验、逛 3D 展台、上历史课、拆开一具 3D 人体、拼一幅会动的 SVG 画。隔壁奇趣阁里还有一柜子不用学的小玩具：会动的转筒、霜窗、针幕、陶轮、水拓画、锦鲤池、会躲手的椋鸟、会飞的竹蜻蜓和奇妙玻璃工坊。每件都是单文件，完全离线。">
 <meta property="og:image" content="https://peanut-rice.github.io/Peanut-Coding-Lesson/assets/labubu-preview.jpg">
 <meta property="og:image:width" content="1000">
 <meta property="og:image:height" content="700">
 <meta property="og:image:alt" content="拉布布 3D 展台：深色画廊中的拉布布，手里拿着一朵黄铜玫瑰">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Peanut 的编程乐园 · 六堂课，外加一个奇趣阁">
-<meta name="twitter:description" content="六堂课：画图、打字、做实验、逛 3D 展台、上历史课、拆开一具 3D 人体。隔壁奇趣阁里还有一柜子不用学的小玩具：会动的转筒、霜窗、针幕、陶轮、水拓画、锦鲤池、会躲手的椋鸟、会飞的竹蜻蜓和奇妙玻璃工坊。每件都是单文件，完全离线。">
+<meta name="twitter:title" content="Peanut 的编程乐园 · 七堂课，外加一个奇趣阁">
+<meta name="twitter:description" content="七堂课：画图、打字、做实验、逛 3D 展台、上历史课、拆开一具 3D 人体、拼一幅会动的 SVG 画。隔壁奇趣阁里还有一柜子不用学的小玩具：会动的转筒、霜窗、针幕、陶轮、水拓画、锦鲤池、会躲手的椋鸟、会飞的竹蜻蜓和奇妙玻璃工坊。每件都是单文件，完全离线。">
 <meta name="twitter:image" content="https://peanut-rice.github.io/Peanut-Coding-Lesson/assets/labubu-preview.jpg">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🥜</text></svg>">
 <style>
@@ -263,6 +263,7 @@
   .c-labubu{--accent:#8f5f78}
   .c-hist{--accent:#9d5334}
   .c-body{--accent:#3c6e66}
+  .c-svg{--accent:#6f4d96}
   .c-zoom{--accent:#a8483f}
 
   /* ---------- 整行卡 ---------- */
@@ -454,17 +455,17 @@
 
   <div class="masthead rise d1">
     <span class="brand"><span class="pea" aria-hidden="true">🥜</span> <b>Peanut's</b> Atelier</span>
-    <span>Vol. 01 · 六堂课</span>
+    <span>Vol. 01 · 七堂课</span>
   </div>
 
   <header>
     <span class="eyebrow rise d2">A small atelier for curious kids</span>
     <h1 class="rise d2"><span class="brand-serif">Peanut</span> 的编程乐园</h1>
     <p class="lead rise d3">
-      六堂课，外加一个奇趣阁：画图、打字、做实验、逛 3D 展台、上一堂历史课、拆开一具 3D 人体。<br class="lead-br">上完课，往下走一段——奇趣阁里有<span class="nb">一柜子不用学的小东西</span>。
+      七堂课，外加一个奇趣阁：画图、打字、做实验、逛 3D 展台、上一堂历史课、拆开一具 3D 人体、拼一幅会动的 SVG 画。<br class="lead-br">上完课，往下走一段——奇趣阁里有<span class="nb">一柜子不用学的小东西</span>。
     </p>
     <ul class="meta rise d3">
-      <li>六堂课</li>
+      <li>七堂课</li>
       <li>一柜子小玩具</li>
       <li>单文件</li>
       <li>完全离线</li>
@@ -474,7 +475,7 @@
 
   <div class="section-head rise d3">
     <span class="lbl">Collection</span>
-    <span class="cn">收藏 · 六堂课</span>
+    <span class="cn">收藏 · 七堂课</span>
     <span class="line"></span>
   </div>
 
@@ -558,6 +559,19 @@
       </figure>
     </a>
 
+    <a class="card c-svg wide rise d6" href="SVG创意实验室：让想象变成现实.html">
+      <span class="num" aria-hidden="true">07</span>
+      <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 20.4a8.4 8.4 0 1 1 8.4-8.4c0 2.5-1.6 3.6-3.4 3.6h-1.5a1.8 1.8 0 0 0-1.4 3 1.8 1.8 0 0 1-1.4 3Z"/><circle cx="7.6" cy="12" r="1"/><circle cx="9.4" cy="7.8" r="1"/><circle cx="14" cy="7.2" r="1"/></svg></span>
+      <div class="body">
+        <h2>SVG 创意实验室<em class="en">SVG Creative Lab</em></h2>
+        <p>用图形和零件自己拼出《鹈鹕骑自行车》和《蝴蝶忍》：换颜色、加装饰、让画面动起来。还能打开「SVG 小课堂」，看见每个图形和代码是怎么对应的。不用写代码，打开就能玩；作品能存成会动的 SVG，也能存成静态 PNG。</p>
+        <div class="tags">
+          <span>图形拼贴</span><span>零代码</span><span>看懂 SVG</span><span>SVG 动画</span><span>导出作品</span>
+        </div>
+      </div>
+      <span class="go">开始创作 <span class="arrow">→</span></span>
+    </a>
+
   </main>
 
   <div class="section-head rise d6">
@@ -595,9 +609,10 @@
     <div class="notes-grid">
       <p class="note"><b>浏览器</b> 用 Chrome 或 Edge 打开效果最好，手机上也能用。</p>
       <p class="note"><b>离线</b> 每个页面都是单个 HTML 文件，断网也能玩。</p>
-      <p class="note"><b>顺序</b> 建议：先画图 → 再练打字 → 做实验 → 逛 3D 展台 → 上一堂历史课 → 拆一具 3D 人体。</p>
+      <p class="note"><b>顺序</b> 建议：先画图 → 再练打字 → 做实验 → 逛 3D 展台 → 上一堂历史课 → 拆一具 3D 人体 → 拼一幅会动的 SVG 画。</p>
       <p class="note"><b>3D 展台</b> 拖拽旋转、滚轮缩放；按 <code>T</code> 转盘、按 <code>S</code> 保存静帧。</p>
       <p class="note"><b>手机</b> 竖屏也能用：Logo 课的编辑器会自动换行，历史课的地图可以双指放大，课程手册也能直接打印。</p>
+      <p class="note"><b>SVG 创意实验室</b> 从空白画布开始，从「零件盒」拼出鹈鹕和蝴蝶忍；「SVG 小课堂」和「看看它背后的写法」会告诉孩子图形和代码怎么对应。作品自动保存在本机，还能存成会动的 SVG 或静态 PNG。</p>
       <p class="note"><b>奇趣阁</b> 一柜子小玩具在课程下面，往下走就是。都是不用学的，没有分数，慢慢玩就好。</p>
       <p class="note"><b>课程配套</b> 历史课 <a href="教师手册·江山小史官.pdf">教师手册</a> · <a href="疆域长卷·十八朝（A3海报）.pdf">A3 长卷海报</a>；人体课 <a href="教师手册·身体探索局.pdf">教师手册</a> · <a href="学习单·身体探索局.pdf">学习单</a>。都可以打印，人体课的 3D 模型需要联网。</p>
     </div>
