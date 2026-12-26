@@ -170,6 +170,7 @@
 
 相关文件：
 
+- [AGENTS.md](AGENTS.md)：给 AI 助手的项目指令入口，开始新会话时先读。
 - [贡献指南](CONTRIBUTING.md)：如何提交修改、运行自检。
 - [首页](index.html)：课程与奇趣阁的入口。
 - [README.md](README.md) / [README_EN.md](README_EN.md)：对外说明；新增内容时两边同步。
