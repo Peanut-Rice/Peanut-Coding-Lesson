@@ -86,11 +86,13 @@ It is not a syntax lesson; it is a playful entry point to 3D graphics, best used
 
 - A single-file, offline parent–child / classroom digital-art session: about 60 minutes (flexible), for ages around 10
 - **No pre-made artwork**: the canvas starts empty. Children pick shapes and parts from the parts box and build 《鹈鹕骑自行车》 (Pelican on a Bicycle) and 《蝴蝶忍》 (Butterfly Shinobu) themselves; step hints and reference examples live on the page
-- **Two Shinobu versions**: a chibi Q version and a closer-to-original version, each with its own canvas and parts box — pick one or build both. The original-style set adds black hair fading to purple tips, a night-meeting-roll bun, a mint butterfly hairpin with deep-purple edges, a white butterfly-wing-pattern haori, a dark Demon Slayer uniform, a white belt and an optional Nichirin sword
+- **Two Shinobu versions**: a chibi Q version and a closer-to-original version, each with its own canvas and parts box — pick one or build both. The original-style set adds black hair fading to purple tips, a night-meeting-roll bun, a mint butterfly hairpin with deep-purple edges, a white → mint → pink butterfly-wing haori with deep-purple dotted wing-edge trim, a dark Demon Slayer uniform, a white belt and a Nichirin sword; both versions can add a butterfly swarm and a wisteria potion, and the Q parts box includes the sword too
+- **Recognition clues**: in the Shinobu theme, live badges light up as children assemble the right parts and colours — hair, hairpin, haori, uniform, eyes, sword (or butterfly friends). Click a dim clue to jump straight to the needed part in the parts box; lighting all six sets off a little butterfly burst. These are observation hints, not a score
+- **Sharper character detail**: the original-style version redraws the purple eyes and gentle smile, the night-meeting-roll bun, mint hairpin, butterfly-wing haori and Nichirin sword; the Q version upgrades the purple eyes, hairpin and wing pattern. Hair and haori also sway gently
 - **Side-by-side comparison**: once both versions are built, view them side by side and save the pair as one comparison PNG
 - No coding required: click a part to add it and drag to place it; once selected, enlarge, shrink, rotate, flip, reorder, duplicate, delete or recolour it
 - **Understanding SVG**: the top-right "SVG 小课堂" opens two interactive examples — one line (one tag) draws a circle / square / star, and a few lines stack into a little house — explaining that SVG describes pictures with text and stays crisp at any size, and showing how tags, attributes, colours and numbers map to the picture. With a part selected, "看看它背后的写法" shows its read-only SVG; clicking a code line or a shape highlights the other, including how `transform` controls position, rotation and scale
-- Wheels spin, butterflies flutter and stars twinkle; pause or resume everything, or control one part's animation on its own
+- Wheels spin, butterflies flutter and stars twinkle, and Shinobu's hair and haori sway gently; pause or resume everything, or control one part's animation on its own
 - Works autosave on this device; export an **animated SVG** (plays when opened in a browser) or a **static PNG** for printing and sharing; filenames include the young artist's name
 - Includes a printable "For teachers / parents" guide: pacing, facilitation tips, saving and copyright notes
 - Same offline single-file rules as the repository: no external resources, works in phone portrait
@@ -276,6 +278,7 @@ The original repositories do not include licence files; this note is a credit an
 ### SVG Creative Lab
 - Open `SVG创意实验室：让想象变成现实.html` — the canvas starts empty
 - After opening the Butterfly Shinobi theme, switch between Q version and closer-to-original below the tabs; each version keeps its own canvas
+- In the Shinobu theme, the "认出她的小线索" clues light up as you build and recolour; click a dim clue to jump to the matching part in the parts box
 - Click parts in the parts box to drop them onto the canvas; drag to arrange, then select a part to recolour, resize, rotate or reorder it
 - Use "看看示例" for a reference layout, "全部动起来" to animate, then save an animated SVG or a static PNG
 - Open "SVG 小课堂" in the top bar for interactive shape ↔ code examples; with a part selected, click "看看它背后的写法" and click a code line or a shape to highlight the other

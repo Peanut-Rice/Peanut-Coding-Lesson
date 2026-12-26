@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f6f0e1">
 <title>SVG 创意实验室：让想象变成现实 · Peanut 的编程乐园</title>
-<meta name="description" content="给孩子的 SVG 创意实验室：用图形和零件自己拼出《鹈鹕骑自行车》和《蝴蝶忍》（Q 版 / 贴近原型），换颜色、加装饰、让画面动起来；还能在 SVG 小课堂里看懂图形和代码的对应。不用写代码，单文件离线，作品可以存成会动的 SVG 和静态 PNG。">
+<meta name="description" content="给孩子的 SVG 创意实验室：用图形和零件自己拼出《鹈鹕骑自行车》和《蝴蝶忍》（Q 版 / 贴近原型），换颜色、加装饰、让画面动起来，还能点亮「认出她的小线索」；也能在 SVG 小课堂里看懂图形和代码的对应。不用写代码，单文件离线，作品可以存成会动的 SVG 和静态 PNG。">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='15' fill='%23f6f0e1'/><circle cx='25' cy='27' r='9' fill='%23b594da'/><circle cx='40' cy='24' r='7' fill='%23ef9aa8'/><circle cx='38' cy='39' r='8' fill='%233d8f8b'/><circle cx='24' cy='42' r='6' fill='%23f5c84c'/></svg>">
 <style>
 :root{
@@ -174,6 +174,54 @@ h1 .accent{color:var(--purple)}
 .version-row .version-label{font-size:11px;letter-spacing:.1em;color:var(--muted);white-space:nowrap}
 .version-row small{font-size:11px;color:var(--faint)}
 
+/* ---------- 认出她的小线索 ---------- */
+.identity-row{
+  margin:0 0 10px;padding:9px 11px 10px;
+  border:1px solid var(--line);border-radius:14px;
+  background:
+    radial-gradient(420px 120px at 0% 0%, rgba(181,148,218,.20), transparent 72%),
+    rgba(255,253,246,.62);
+  transition:border-color .25s,background .25s;
+}
+.identity-row[hidden]{display:none}
+.identity-row.complete{
+  border-color:var(--theme);
+  background:linear-gradient(120deg,rgba(236,226,245,.95),rgba(255,253,246,.88));
+}
+.identity-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.identity-ico{width:19px;height:19px;flex:0 0 auto;color:var(--theme)}
+.identity-ico svg{display:block;width:100%;height:100%}
+.identity-title{font-family:var(--round);font-weight:700;font-size:12.5px;letter-spacing:.03em;color:var(--ink)}
+.identity-count{
+  font-size:10.5px;font-weight:600;letter-spacing:.04em;
+  color:var(--theme);background:var(--theme-soft);
+  padding:2px 8px;border-radius:999px;white-space:nowrap;
+}
+.identity-row.complete .identity-count{background:var(--theme);color:#fff}
+.identity-note{font-size:11px;color:var(--muted);margin-left:auto}
+.identity-row.complete .identity-note{color:var(--theme);font-weight:600}
+.identity-chips{display:flex;flex-wrap:wrap;gap:6px}
+.identity-chip{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:4px 10px;border-radius:999px;border:1px dashed var(--line-2);
+  background:rgba(255,253,246,.7);color:var(--muted);
+  font-size:11.5px;line-height:1.4;
+  transition:border-color .2s,background .2s,color .2s,transform .2s;
+}
+.identity-chip:hover{border-color:var(--theme);color:var(--theme);transform:translateY(-1px)}
+.identity-chip .id-mark{
+  width:8px;height:8px;border-radius:50%;flex:0 0 auto;
+  border:1.5px solid currentColor;background:transparent;opacity:.55;
+}
+.identity-chip.on{
+  border-style:solid;border-color:var(--theme);background:var(--theme-soft);
+  color:var(--theme);font-weight:600;
+}
+.identity-chip.on .id-mark{
+  background:var(--theme);border-color:var(--theme);opacity:1;
+  box-shadow:0 0 0 2px rgba(111,77,150,.16);
+}
+
 .hint-bar{
   display:flex;align-items:center;gap:10px;
   padding:8px 12px;margin-bottom:12px;
@@ -220,6 +268,9 @@ h1 .accent{color:var(--purple)}
   color:var(--theme);background:var(--theme-soft);padding:5px 13px;border-radius:999px;
 }
 .stage-empty p{font-size:12.5px;line-height:1.6;max-width:240px}
+.stage-burst{position:absolute;inset:0;z-index:4;pointer-events:none;overflow:hidden}
+.stage-burst .burst-bf{position:absolute;display:block;opacity:0;filter:drop-shadow(0 4px 6px rgba(47,42,56,.18));animation:lab-burst var(--t,2.6s) ease-out var(--d,0s) forwards}
+.stage-burst .burst-bf svg{display:block;width:100%;height:auto}
 
 .stage-actions{display:flex;flex-wrap:wrap;gap:7px}
 .tool-btn{
@@ -260,6 +311,7 @@ h1 .accent{color:var(--purple)}
 }
 .part-btn:hover{border-color:var(--theme);transform:translateY(-2px);box-shadow:0 8px 16px -14px var(--theme)}
 .part-btn:active{transform:translateY(0)}
+.part-btn.pulse{border-color:var(--theme);background:linear-gradient(180deg,#fffdf8,var(--theme-soft));animation:lab-pulse .9s ease-in-out 2}
 .part-btn .pv{display:block;width:100%;aspect-ratio:1;max-width:62px}
 .part-btn .pv svg{display:block;width:100%;height:100%}
 .part-btn span:last-child{white-space:nowrap}
@@ -494,11 +546,19 @@ h1 .accent{color:var(--purple)}
 @keyframes lab-twinkle{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.55;transform:scale(.86)}}
 @keyframes lab-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
 @keyframes lab-sway{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
+@keyframes lab-breeze{0%,100%{transform:rotate(-1.4deg)}50%{transform:rotate(1.4deg)}}
+@keyframes lab-pulse{0%,100%{box-shadow:0 0 0 0 rgba(111,77,150,0);transform:translateY(0)}50%{box-shadow:0 0 0 5px rgba(111,77,150,.18);transform:translateY(-2px)}}
+@keyframes lab-burst{
+  0%{opacity:0;transform:translate(-50%,-30%) scale(.45) rotate(0deg)}
+  12%{opacity:.95}
+  100%{opacity:0;transform:translate(calc(-50% + var(--dx,0px)),-160px) scale(1.12) rotate(var(--rot,25deg))}
+}
 .anim-spin{animation:lab-spin 3s linear infinite}
 .anim-flutter{animation:lab-flutter 1.3s ease-in-out infinite}
 .anim-twinkle{animation:lab-twinkle 2.4s ease-in-out infinite}
 .anim-float{animation:lab-float 3.6s ease-in-out infinite}
 .anim-sway{animation:lab-sway 3.4s ease-in-out infinite}
+.anim-breeze{animation:lab-breeze 5.6s ease-in-out infinite}
 
 /* ---------- 响应式 ---------- */
 @media (max-width:900px){
@@ -517,6 +577,7 @@ h1 .accent{color:var(--purple)}
   .hint-bar{flex-wrap:wrap;align-items:flex-start}
   .hint-bar p{flex-basis:calc(100% - 58px)}
   .link-btn{margin-left:auto}
+  .identity-note{flex-basis:100%;margin-left:0}
   .examples{grid-template-columns:1fr}
   .examples.three{grid-template-columns:1fr}
   .compare-pair{grid-template-columns:1fr}
@@ -579,7 +640,7 @@ h1 .accent{color:var(--purple)}
   <section class="hero">
     <p class="eyebrow">SVG Creative Lab</p>
     <h1>SVG 创意<span class="accent">实验室</span></h1>
-    <p class="lead">让想象变成现实。这里没有现成的画——从零件盒里挑出图形，自己拼出《鹈鹕骑自行车》和《蝴蝶忍》（Q 版 / 贴近原型，两版可以任选），换颜色、加装饰，再让它们动起来。还能点「看看它背后的写法」，看看每个零件背后写着什么。</p>
+    <p class="lead">让想象变成现实。这里没有现成的画——从零件盒里挑出图形，自己拼出《鹈鹕骑自行车》和《蝴蝶忍》（Q 版 / 贴近原型，两版可以任选），换颜色、加装饰，再让它们动起来。蝴蝶忍还有「认出她的小线索」，每找到一个特征就会亮一条。还能点「看看它背后的写法」，看看每个零件背后写着什么。</p>
     <div class="hero-facts" aria-label="课程信息">
       <span>约 60 分钟</span>
       <span>约 10 岁</span>
@@ -615,6 +676,16 @@ h1 .accent{color:var(--purple)}
       <small>两版画布各自保存，可任选或都做。</small>
     </div>
 
+    <div class="identity-row" id="identityRow" hidden>
+      <div class="identity-head">
+        <span class="identity-ico" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M16 16C12 7 4 5 3 10c-1 5 6 8 13 7-7 2-10 7-6 10 4 2 7-4 6-11Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M16 16c4-9 12-11 13-6 1 5-6 8-13 7 7 2 10 7 6 10-4 2-7-4-6-11Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M16 12v14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+        <span class="identity-title">认出她的小线索</span>
+        <span class="identity-count" id="identityCount">已点亮 0 / 6</span>
+        <span class="identity-note" id="identityNote">点一条线索，看看去哪儿找</span>
+      </div>
+      <div class="identity-chips" id="identityChips" role="group" aria-label="蝴蝶忍的辨识线索"></div>
+    </div>
+
     <div class="hint-bar">
       <span class="hint-mark">小提示</span>
       <p id="hintText"></p>
@@ -629,6 +700,7 @@ h1 .accent{color:var(--purple)}
             <span class="empty-mark">空白画布</span>
             <p>去零件盒点一个零件，它就会跳到画布上。</p>
           </div>
+          <div class="stage-burst" id="stageBurst" aria-hidden="true"></div>
         </div>
         <div class="stage-actions">
           <button class="tool-btn" type="button" id="undoBtn" title="撤销上一步">↶ 撤销</button>
@@ -708,9 +780,10 @@ h1 .accent{color:var(--purple)}
     <div class="steps">
       <div class="step"><span class="step-num">1</span><div><b>挑零件</b><span>在零件盒里点一个零件，它就会跳到画布中间。想加几个就加几个；点上面的分类标签，能找到鹈鹕、自行车、装饰、蝴蝶和花。</span></div></div>
       <div class="step"><span class="step-num">2</span><div><b>摆一摆</b><span>用手指或鼠标拖动它；点中以后，可以在右边给它换颜色、放大缩小、转一转、翻个面、放到前面或后面，也可以复制和删除。</span></div></div>
-      <div class="step"><span class="step-num">3</span><div><b>让它动，再带回家</b><span>车轮会转、蝴蝶会飞、星星会闪。想让画面安静一下，就点「全部停一停」；再点「全部动起来」继续。满意了，点「存成动图 SVG」或「存成静态 PNG」。</span></div></div>
+      <div class="step"><span class="step-num">3</span><div><b>让它动，再带回家</b><span>车轮会转、蝴蝶会飞、星星会闪，蝴蝶忍的头发和羽织还会轻轻摆。想让画面安静一下，就点「全部停一停」；再点「全部动起来」继续。满意了，点「存成动图 SVG」或「存成静态 PNG」。</span></div></div>
     </div>
     <p class="guide-note">画布一开始是空的，拼成什么样都由你决定。想不出先放什么，就点「看看示例」——那只是参考，你的作品可以和它完全不一样。蝴蝶忍有两个版本可以切换：Q 版和贴近原型，各自有一块画布，可以任选，也可以都做；都拼好后还能点「两版并排看」。</p>
+    <p class="guide-note">蝴蝶忍的主题里还有一条「认出她的小线索」：紫色眼睛、蝴蝶发饰、蝶翅羽织、队服、头发、蝴蝶朋友或日轮刀……找到哪一条，哪一条就会亮起来。它只是提示，不是打分，怎么改都由你决定。</p>
     <p class="guide-note">想看看图形和文字怎么对应？点右上角「SVG 小课堂」；选中一个零件后，也可以点「看看它背后的写法」。</p>
     <div class="chip-list">
       <span>小零件是矢量图形（SVG）：放得再大，边也是清楚的</span>
@@ -733,11 +806,11 @@ h1 .accent{color:var(--purple)}
       </figure>
       <figure>
         <div class="example-art" id="ex-butterfly"></div>
-        <figcaption><b>蝴蝶忍 · Q 版</b><span>圆圆的 Q 版：先后发、羽织和身体，再放脸和刘海；最后添蝴蝶和花。</span></figcaption>
+        <figcaption><b>蝴蝶忍 · Q 版</b><span>圆圆的 Q 版：先后发、羽织和身体，再放脸和刘海；最后添蝴蝶和花，还能加一个紫藤药瓶。</span></figcaption>
       </figure>
       <figure>
         <div class="example-art" id="ex-butterflyOrig"></div>
-        <figcaption><b>蝴蝶忍 · 贴近原型</b><span>黑发到紫发梢、白底蝶纹羽织、深色队服；还可以加一把日轮刀。</span></figcaption>
+        <figcaption><b>蝴蝶忍 · 贴近原型</b><span>黑发到紫发梢、白底蝶纹羽织、深色队服；还可以加一把日轮刀、紫藤药瓶和蝴蝶群。</span></figcaption>
       </figure>
     </div>
     <p class="guide-note">示例里的每一个零件，在零件盒里都能找到。蝴蝶忍的两个版本各有自己的画布，都拼好以后可以点「两版并排看」。</p>
@@ -781,6 +854,8 @@ h1 .accent{color:var(--purple)}
       <li>约 10 岁；单次亲子或课堂体验；建议约 60 分钟，可按孩子的节奏延长或压缩，不卡点。</li>
       <li>两个主题在页面里自由切换；每个主题的画布各自保存，可以来回继续改。</li>
       <li>《蝴蝶忍》提供 Q 版和贴近原型两个版本，各有自己的画布；可以任选一个，也可以两版都做，用来比较和讨论。</li>
+      <li>蝴蝶忍的主题里有「认出她的小线索」：头发、发饰、羽织、队服、眼睛、日轮刀（或蝴蝶朋友）等特征会随拼装和配色自动点亮。它只帮孩子发现辨识特征，不是评分，也不限制自由改色。</li>
+      <li>两版都能使用新配件：蝴蝶群、紫藤药瓶；日轮刀也放进了 Q 版的「配件」里。</li>
       <li>不需要提前准备素材、底稿或账号；课前打开页面一次即可。</li>
     </ul>
 
@@ -801,6 +876,7 @@ h1 .accent{color:var(--purple)}
       <li>卡住时，可以点「看看示例」，或只问一句：「要不要给鹈鹕加一顶帽子？」</li>
       <li>「全部停一停 / 全部动起来」控制预览动画；选中零件后，也可以用「动一动 / 停一下」单独控制它。</li>
       <li>想比较两版蝴蝶忍，可以切换「Q 版 / 贴近原型」；两版的画布互不影响。</li>
+      <li>孩子把头发或羽织改成了别的颜色，线索会暗下来；可以顺口问一句：「要不要试试她原来的颜色？」</li>
       <li>两版都拼好以后，点「两版并排看」可以并排对照，还能存成一张对比 PNG。</li>
     </ul>
 
@@ -956,6 +1032,27 @@ const shade = (hex, p) => {
   return '#' + [r, g, b].map((x) => x.toString(16).padStart(2, '0')).join('');
 };
 const SVG_NS = 'http://www.w3.org/2000/svg';
+function hexHsv(hex) {
+  const n = parseInt(normHex(hex).slice(1), 16);
+  const r = ((n >> 16) & 255) / 255, g = ((n >> 8) & 255) / 255, b = (n & 255) / 255;
+  const max = Math.max(r, g, b), min = Math.min(r, g, b), d = max - min;
+  let h = 0;
+  if (d) {
+    if (max === r) h = ((g - b) / d) % 6;
+    else if (max === g) h = (b - r) / d + 2;
+    else h = (r - g) / d + 4;
+    h *= 60;
+    if (h < 0) h += 360;
+  }
+  return { h: h, s: max ? d / max : 0, v: max };
+}
+const isPurpleish = (hex) => { const c = hexHsv(hex); return c.h >= 235 && c.h <= 330 && c.s >= .28 && c.v >= .28; };
+const isMintish = (hex) => { const c = hexHsv(hex); return c.h >= 150 && c.h <= 190 && c.s >= .20 && c.v >= .55; };
+const isWhiteish = (hex) => {
+  const n = parseInt(normHex(hex).slice(1), 16);
+  const r = (n >> 16) & 255, g = (n >> 8) & 255, b = n & 255;
+  return Math.min(r, g, b) >= 220 && Math.max(r, g, b) - Math.min(r, g, b) <= 28;
+};
 
 /* 给代码上色：标签、属性名、属性值各不相同，孩子更容易看出结构 */
 function highlightXml(raw) {
@@ -990,6 +1087,17 @@ function starPointString(cx, cy, R, r, n) {
   }
   return pts.join(' ');
 }
+function miniButterfly(cx, cy, s, rot, upper, lower) {
+  return '<g transform="translate(' + cx + ' ' + cy + ') rotate(' + rot + ') scale(' + s + ')">' +
+    '<g fill="' + upper + '"><path d="M0 0 C-8 -22 -34 -32 -42 -18 C-48 -5 -28 6 0 5Z"/><path d="M0 0 C8 -22 34 -32 42 -18 C48 -5 28 6 0 5Z"/></g>' +
+    '<g fill="' + lower + '"><path d="M0 5 C-12 12 -24 26 -18 34 C-12 42 0 26 0 11Z"/><path d="M0 5 C12 12 24 26 18 34 C12 42 0 26 0 11Z"/></g>' +
+    '<g fill="none" stroke="#3a3442" stroke-width="1.4" stroke-linecap="round" opacity=".65"><path d="M-24 -6 C-18 -9 -10 -8 -3 -2"/><path d="M24 -6 C18 -9 10 -8 3 -2"/><path d="M-15 15 C-10 12 -5 10 -1 8"/><path d="M15 15 C10 12 5 10 1 8"/></g>' +
+    '<g fill="#fffdf6" stroke="none" opacity=".85"><circle cx="-24" cy="-18" r="3.2"/><circle cx="24" cy="-18" r="3.2"/><circle cx="-14" cy="24" r="2"/><circle cx="14" cy="24" r="2"/></g>' +
+    '<rect x="-2.8" y="-10" width="5.6" height="27" rx="2.8" fill="#3a3442"/>' +
+    '<path d="M-2 -10 C-6 -17 -11 -21 -15 -22 M2 -10 C6 -17 11 -21 15 -22" fill="none" stroke="#3a3442" stroke-width="1.8" stroke-linecap="round"/>' +
+  '</g>';
+}
+const BURST_BUTTERFLY = '<svg viewBox="0 0 100 100"><path d="M50 50C40 28 14 18 8 32c-5 15 18 27 42 28-18 7-26 24-18 32 9 8 18-10 18-28 0 18 9 36 18 28 8-8 0-25-18-32 24-1 47-13 42-28-6-14-32-4-42 18Z" fill="currentColor"/><rect x="47" y="38" width="6" height="32" rx="3" fill="#3a3442"/></svg>';
 
 /* ======================= 主题 ======================= */
 const THEMES = {
@@ -1023,6 +1131,7 @@ const CATS = {
   butterflyQ: [
     { id: 'person', name: '人物' },
     { id: 'cloth', name: '服装' },
+    { id: 'props', name: '配件' },
     { id: 'flutter', name: '蝴蝶与花' }
   ],
   butterflyOrig: [
@@ -1042,24 +1151,25 @@ const TRAY = {
   butterflyQ: {
     person: ['shin-face', 'shin-hair-back', 'shin-hair-front', 'hairpin'],
     cloth: ['shin-body', 'shin-obi', 'shin-haori'],
-    flutter: ['butterfly', 'flower', 'petal', 'wisteria', 'star']
+    props: ['shinO-sword', 'potion'],
+    flutter: ['butterfly', 'butterfly-swarm', 'flower', 'petal', 'wisteria', 'star']
   },
   butterflyOrig: {
     person: ['shinO-face', 'shinO-hair-back', 'shinO-hair-front', 'hairpinO'],
     cloth: ['shinO-body', 'shinO-obi', 'shinO-haori'],
-    props: ['shinO-sword'],
-    flutter: ['butterfly', 'flower', 'petal', 'wisteria', 'star']
+    props: ['shinO-sword', 'potion'],
+    flutter: ['butterfly', 'butterfly-swarm', 'flower', 'petal', 'wisteria', 'star']
   }
 };
 const HINTS = {
   pelican: '先放两个车轮，再拼车架、车座和车把；然后放鹈鹕的身体、翅膀、脑袋和大嘴，最后加车篮和装饰。',
-  butterflyQ: 'Q 版：先放后发、羽织和身体，再放脸和刘海；然后加蝴蝶发饰、蝴蝶和花。每一步都可以按自己的想法改。',
-  butterflyOrig: '贴近原型：先放后发、羽织和身体，再放脸和刘海；然后加发饰、蝴蝶和花。想要日轮刀，就去「配件」里拿。'
+  butterflyQ: 'Q 版：先放后发、蝶翅羽织和身体，再放脸和刘海；然后加蝴蝶发饰、蝴蝶朋友。点「认出她的小线索」，看看哪几条亮起来。',
+  butterflyOrig: '贴近原型：先放夜会卷后发、白底蝶纹羽织和队服，再放脸和刘海；加蝴蝶发饰、日轮刀，或者一个紫藤药瓶。点「认出她的小线索」看看。'
 };
 const PALETTE = [
   ['#fffdf6', '奶油白'], ['#3a3442', '墨黑'], ['#7b58a8', '葡萄紫'], ['#4c3366', '深紫'],
   ['#b389e6', '丁香紫'], ['#e8b6d2', '樱粉'], ['#ef8fa6', '花瓣粉'], ['#e5796d', '珊瑚红'],
-  ['#f3a24a', '橘子橙'], ['#f5c84c', '太阳黄'], ['#7fbf7a', '草绿'], ['#4e9a94', '湖水绿'],
+  ['#f3a24a', '橘子橙'], ['#f5c84c', '太阳黄'], ['#7fbf7a', '草绿'], ['#4e9a94', '湖水绿'], ['#8fd6c8', '薄荷绿'],
   ['#bfe3ee', '天空蓝'], ['#f4d2be', '皮肤色'], ['#d6a566', '藤篮色'], ['#6c5140', '木头棕']
 ];
 
@@ -1260,15 +1370,18 @@ part({
   art: () => ink(
     '<path d="M20 50 C20 26 34 14 50 14 C66 14 80 26 80 50 C80 70 66 88 50 88 C34 88 20 70 20 50Z" fill="var(--c1)"/>' +
     '<ellipse cx="36" cy="54" rx="6.5" ry="8.5" fill="#3a3442"/><ellipse cx="64" cy="54" rx="6.5" ry="8.5" fill="#3a3442"/>' +
-    '<ellipse cx="36" cy="55" rx="3.2" ry="4.6" fill="#8a67b8" stroke="none"/><ellipse cx="64" cy="55" rx="3.2" ry="4.6" fill="#8a67b8" stroke="none"/>' +
-    '<circle cx="34" cy="51" r="2.2" fill="#fff" stroke="none"/><circle cx="62" cy="51" r="2.2" fill="#fff" stroke="none"/>' +
-    '<path d="M31 42 C34 40 38 40 41 42 M59 42 C62 40 66 40 69 42" fill="none" stroke="#3a3442" stroke-width="1.8"/>' +
+    '<ellipse cx="36" cy="55" rx="5" ry="6.8" fill="#9670c9" stroke="none"/><ellipse cx="64" cy="55" rx="5" ry="6.8" fill="#9670c9" stroke="none"/>' +
+    '<ellipse cx="36" cy="56" rx="2.3" ry="3.4" fill="#5b3d86" stroke="none"/><ellipse cx="64" cy="56" rx="2.3" ry="3.4" fill="#5b3d86" stroke="none"/>' +
+    '<circle cx="33.5" cy="51.5" r="2.3" fill="#fff" stroke="none"/><circle cx="61.5" cy="51.5" r="2.3" fill="#fff" stroke="none"/>' +
+    '<circle cx="38.5" cy="58.8" r="1" fill="#fff" stroke="none" opacity=".75"/><circle cx="66.5" cy="58.8" r="1" fill="#fff" stroke="none" opacity=".75"/>' +
+    '<path d="M27.5 48.5 C31 45 36 45 40 48 M60 48 C64 45 69 45 72.5 48.5" fill="none" stroke="#3a3442" stroke-width="2" stroke-linecap="round"/>' +
+    '<path d="M31 42 C34 40 38 40 41 42 M59 42 C62 40 66 40 69 42" fill="none" stroke="#3a3442" stroke-width="1.6"/>' +
     '<path d="M44 74 C48 78 52 78 56 74" fill="none" stroke="#3a3442" stroke-width="2"/>' +
     '<ellipse cx="30" cy="67" rx="5" ry="3" fill="#ef9aa8" opacity=".5" stroke="none"/><ellipse cx="70" cy="67" rx="5" ry="3" fill="#ef9aa8" opacity=".5" stroke="none"/>'
   )
 });
 part({
-  id: 'shin-hair-back', name: '后发', cat: 'person', layer: 10, color: '#7b58a8', s: 1.8,
+  id: 'shin-hair-back', name: '后发', cat: 'person', layer: 10, color: '#7b58a8', anim: 'breeze', s: 1.8,
   art: (item) =>
     '<defs><linearGradient id="g' + item.id + 'hb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--c1-l)"/><stop offset=".5" style="stop-color:var(--c1)"/><stop offset="1" style="stop-color:var(--c1-d)"/></linearGradient></defs>' +
     ink(
@@ -1277,7 +1390,7 @@ part({
     )
 });
 part({
-  id: 'shin-hair-front', name: '刘海', cat: 'person', layer: 60, color: '#7b58a8', s: 1.55,
+  id: 'shin-hair-front', name: '刘海', cat: 'person', layer: 60, color: '#7b58a8', anim: 'breeze', s: 1.55,
   art: (item) =>
     '<defs><linearGradient id="g' + item.id + 'hf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--c1-l)"/><stop offset="1" style="stop-color:var(--c1)"/></linearGradient></defs>' +
     ink(
@@ -1288,11 +1401,14 @@ part({
     )
 });
 part({
-  id: 'hairpin', name: '蝴蝶发饰', cat: 'person', layer: 70, color: '#b389e6', anim: 'twinkle', s: 0.9,
+  id: 'hairpin', name: '蝴蝶发饰', cat: 'person', layer: 70, color: '#d9c2ff', anim: 'twinkle', s: 0.95,
   art: () => ink(
     '<g fill="var(--c1)"><path d="M50 50 C40 30 18 26 14 38 C10 50 32 58 50 54Z"/><path d="M50 50 C60 30 82 26 86 38 C90 50 68 58 50 54Z"/></g>' +
     '<g fill="var(--c1-l)"><path d="M50 54 C40 62 30 76 34 84 C40 90 48 74 50 62Z"/><path d="M50 54 C60 62 70 76 66 84 C60 90 52 74 50 62Z"/></g>' +
-    '<rect x="47" y="40" width="6" height="28" rx="3" fill="#3a3442"/>'
+    '<g fill="none" stroke="#3a3442" stroke-width="1.5" opacity=".55"><path d="M48 48 C38 40 28 34 19 35"/><path d="M52 48 C62 40 72 34 81 35"/><path d="M48 58 C42 64 38 73 36 80"/><path d="M52 58 C58 64 62 73 64 80"/></g>' +
+    '<g fill="#fffdf6" stroke="none" opacity=".9"><circle cx="30" cy="38" r="3"/><circle cx="70" cy="38" r="3"/><circle cx="39" cy="70" r="1.9"/><circle cx="61" cy="70" r="1.9"/></g>' +
+    '<rect x="47" y="40" width="6" height="28" rx="3" fill="#3a3442"/>' +
+    '<path d="M49 40 C46 33 41 28 36 26 M51 40 C54 33 59 28 64 26" fill="none" stroke="#3a3442" stroke-width="1.6" stroke-linecap="round"/>'
   )
 });
 part({
@@ -1314,13 +1430,15 @@ part({
   )
 });
 part({
-  id: 'shin-haori', name: '蝴蝶羽织', cat: 'cloth', layer: 20, color: '#7b58a8', s: 3,
+  id: 'shin-haori', name: '蝶翅羽织', cat: 'cloth', layer: 20, color: '#7b58a8', anim: 'breeze', s: 3,
   art: (item) =>
     '<defs><linearGradient id="g' + item.id + 'ha" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--c1-l)"/><stop offset=".55" style="stop-color:var(--c1)"/><stop offset="1" style="stop-color:var(--c1-d)"/></linearGradient></defs>' +
     ink(
       '<g fill="url(#g' + item.id + 'ha)"><path d="M48 30 C34 8 8 8 4 26 C0 42 18 54 34 52 C20 62 14 80 26 88 C40 96 50 74 50 58Z"/><path d="M52 30 C66 8 92 8 96 26 C100 42 82 54 66 52 C80 62 86 80 74 88 C60 96 50 74 50 58Z"/></g>' +
-      '<g fill="none" stroke="var(--c1-l)" stroke-width="3" opacity=".8"><path d="M44 34 C32 24 18 22 12 30"/><path d="M56 34 C68 24 82 22 88 30"/><path d="M40 58 C30 66 24 78 28 86"/><path d="M60 58 C70 66 76 78 72 86"/></g>' +
-      '<g fill="var(--c1-d)" stroke="none" opacity=".35"><circle cx="20" cy="32" r="5"/><circle cx="80" cy="32" r="5"/><circle cx="16" cy="66" r="4"/><circle cx="84" cy="66" r="4"/></g>'
+      '<g fill="none" stroke="#fffdf6" stroke-width="2.4" stroke-linecap="round" opacity=".72"><path d="M44 35 C32 25 19 22 12 29"/><path d="M44 35 C32 42 24 50 19 58"/><path d="M40 57 C31 64 25 76 28 84"/><path d="M44 48 C38 56 34 68 36 76"/><path d="M56 35 C68 25 81 22 88 29"/><path d="M56 35 C68 42 76 50 81 58"/><path d="M60 57 C69 64 75 76 72 84"/><path d="M56 48 C62 56 66 68 64 76"/></g>' +
+      '<g stroke="#3a3442" stroke-width="1.3"><circle cx="20" cy="32" r="5" fill="#fffdf6"/><circle cx="20" cy="32" r="2.1" fill="var(--c1)"/><circle cx="80" cy="32" r="5" fill="#fffdf6"/><circle cx="80" cy="32" r="2.1" fill="var(--c1)"/><circle cx="17" cy="64" r="3.6" fill="#fffdf6"/><circle cx="17" cy="64" r="1.4" fill="var(--c1)"/><circle cx="83" cy="64" r="3.6" fill="#fffdf6"/><circle cx="83" cy="64" r="1.4" fill="var(--c1)"/></g>' +
+      '<g fill="#fffdf6" stroke="none" opacity=".7"><circle cx="30" cy="78" r="2"/><circle cx="70" cy="78" r="2"/><circle cx="36" cy="46" r="1.3"/><circle cx="64" cy="46" r="1.3"/><circle cx="44" cy="86" r="1.5"/><circle cx="56" cy="86" r="1.5"/></g>' +
+      '<path d="M48 30 C34 8 8 8 4 26 M52 30 C66 8 92 8 96 26" fill="none" stroke="#fffdf6" stroke-width="2" stroke-linecap="round" opacity=".55"/>'
     )
 });
 part({
@@ -1344,46 +1462,57 @@ part({
   id: 'shinO-face', name: '脸', cat: 'person', layer: 50, color: '#f5d7c4', s: 1.4,
   art: () => ink(
     '<path d="M28 48 C28 26 38 15 50 15 C62 15 72 26 72 48 C72 69 62 88 50 88 C38 88 28 69 28 48Z" fill="var(--c1)"/>' +
-    '<ellipse cx="28" cy="52" rx="4" ry="7" fill="var(--c1)"/><ellipse cx="72" cy="52" rx="4" ry="7" fill="var(--c1)"/>' +
-    '<path d="M34 52 C36 46 43 45 46 50 C44 57 42 61 39 61 C36 61 34 57 34 52Z" fill="#3a3442"/>' +
-    '<path d="M66 52 C64 46 57 45 54 50 C56 57 58 61 61 61 C64 61 66 57 66 52Z" fill="#3a3442"/>' +
-    '<ellipse cx="39.5" cy="54.5" rx="3" ry="4.6" fill="#8a67b8" stroke="none"/><ellipse cx="60.5" cy="54.5" rx="3" ry="4.6" fill="#8a67b8" stroke="none"/>' +
-    '<circle cx="38.5" cy="52" r="1.2" fill="#fff" stroke="none"/><circle cx="59.5" cy="52" r="1.2" fill="#fff" stroke="none"/>' +
-    '<path d="M32 42 C35 40 39 40 42 42 M58 42 C61 40 65 40 68 42" fill="none" stroke="#3a3442" stroke-width="1.5"/>' +
-    '<path d="M44 74 C47 77 53 77 56 74" fill="none" stroke="#3a3442" stroke-width="1.8"/>' +
-    '<ellipse cx="34" cy="67" rx="4" ry="2.2" fill="#ef9aa8" opacity=".35" stroke="none"/><ellipse cx="66" cy="67" rx="4" ry="2.2" fill="#ef9aa8" opacity=".35" stroke="none"/>'
+    '<ellipse cx="27.5" cy="53" rx="3.6" ry="7" fill="var(--c1)"/><ellipse cx="72.5" cy="53" rx="3.6" ry="7" fill="var(--c1)"/>' +
+    '<path d="M33.5 53.2 C35.2 47.8 42 46.8 46.2 50.8 C46.2 57 43 61.4 39.6 61.4 C36.2 61.4 33.5 57.2 33.5 53.2Z" fill="#fffdf6" stroke="none"/>' +
+    '<path d="M66.5 53.2 C64.8 47.8 58 46.8 53.8 50.8 C53.8 57 57 61.4 60.4 61.4 C63.8 61.4 66.5 57.2 66.5 53.2Z" fill="#fffdf6" stroke="none"/>' +
+    '<ellipse cx="39.7" cy="54.8" rx="4.3" ry="5.4" fill="#8a67b8" stroke="none"/>' +
+    '<ellipse cx="60.3" cy="54.8" rx="4.3" ry="5.4" fill="#8a67b8" stroke="none"/>' +
+    '<ellipse cx="39.7" cy="55.7" rx="1.9" ry="2.9" fill="#5b3d86" stroke="none"/>' +
+    '<ellipse cx="60.3" cy="55.7" rx="1.9" ry="2.9" fill="#5b3d86" stroke="none"/>' +
+    '<circle cx="38.1" cy="52.4" r="1.5" fill="#fff" stroke="none"/><circle cx="58.7" cy="52.4" r="1.5" fill="#fff" stroke="none"/>' +
+    '<circle cx="41.6" cy="58" r=".8" fill="#fff" stroke="none" opacity=".7"/><circle cx="62.2" cy="58" r=".8" fill="#fff" stroke="none" opacity=".7"/>' +
+    '<path d="M32.5 52.8 C34.5 46.8 42.2 45.8 46.8 50.2" fill="none" stroke="#2f2a38" stroke-width="2.4" stroke-linecap="round"/>' +
+    '<path d="M67.5 52.8 C65.5 46.8 57.8 45.8 53.2 50.2" fill="none" stroke="#2f2a38" stroke-width="2.4" stroke-linecap="round"/>' +
+    '<path d="M32.2 52.4 C30.8 51 29.8 49.6 29.2 48.2 M67.8 52.4 C69.2 51 70.2 49.6 70.8 48.2" fill="none" stroke="#2f2a38" stroke-width="1.7" stroke-linecap="round"/>' +
+    '<path d="M35.8 61.2 C38 62.2 41 62.2 43.6 60.8 M64.2 61.2 C62 62.2 59 62.2 56.4 60.8" fill="none" stroke="#3a3442" stroke-width="1.1" stroke-linecap="round" opacity=".4"/>' +
+    '<path d="M32 42.5 C35 40.2 39 40.2 42.5 42.5 M58 42.5 C61 40.2 65 40.2 68 42.5" fill="none" stroke="#3a3442" stroke-width="1.4" stroke-linecap="round" opacity=".85"/>' +
+    '<path d="M45.5 75.5 C48 77.8 52 77.8 54.5 75.5" fill="none" stroke="#3a3442" stroke-width="1.6" stroke-linecap="round"/>' +
+    '<ellipse cx="33.5" cy="67.5" rx="4" ry="2.2" fill="#ef9aa8" opacity=".35" stroke="none"/><ellipse cx="66.5" cy="67.5" rx="4" ry="2.2" fill="#ef9aa8" opacity=".35" stroke="none"/>'
   )
 });
 part({
-  id: 'shinO-hair-back', name: '后发·夜会卷', cat: 'person', layer: 10, color: '#6f4a9c', s: 1.65,
+  id: 'shinO-hair-back', name: '后发·夜会卷', cat: 'person', layer: 10, color: '#6f4a9c', anim: 'breeze', s: 1.65,
   art: (item) =>
-    '<defs><linearGradient id="g' + item.id + 'hbk" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="100"><stop offset="0" style="stop-color:var(--c1-k)"/><stop offset=".45" style="stop-color:var(--c1)"/><stop offset="1" style="stop-color:var(--c1-l)"/></linearGradient></defs>' +
+    '<defs><linearGradient id="g' + item.id + 'hbk" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="100"><stop offset="0" style="stop-color:var(--c1-k)"/><stop offset=".36" style="stop-color:var(--c1-k)"/><stop offset=".7" style="stop-color:var(--c1)"/><stop offset="1" style="stop-color:var(--c1-l)"/></linearGradient></defs>' +
     ink(
       '<path d="M18 46 C16 20 32 6 50 6 C68 6 84 20 82 46 C86 62 82 80 74 92 L62 94 L62 68 L38 68 L38 94 L26 92 C18 80 14 62 18 46Z" fill="url(#g' + item.id + 'hbk)"/>' +
-      '<circle cx="79" cy="38" r="14" fill="url(#g' + item.id + 'hbk)"/>' +
-      '<path d="M70 34 C76 27 86 30 85 40 C84 48 73 48 72 40" fill="none" stroke="#fff" stroke-width="2" opacity=".28"/>' +
+      '<circle cx="80" cy="34" r="15" fill="url(#g' + item.id + 'hbk)"/>' +
+      '<path d="M71 35 C74 27 85 25 89 34 C91 40 86 45 80 44" fill="none" stroke="#fff" stroke-width="1.8" opacity=".3"/>' +
+      '<path d="M73 43 C78 47 86 46 90 42 M68 30 C73 24 82 23 88 27" fill="none" stroke="#3a3442" stroke-width="1.3" opacity=".42"/>' +
       '<path d="M22 34 C28 20 40 14 50 14 M78 34 C72 20 60 14 50 14" fill="none" stroke="#fff" stroke-width="2.4" opacity=".3"/>'
     )
 });
 part({
-  id: 'shinO-hair-front', name: '刘海', cat: 'person', layer: 60, color: '#6f4a9c', s: 1.5,
+  id: 'shinO-hair-front', name: '刘海', cat: 'person', layer: 60, color: '#6f4a9c', anim: 'breeze', s: 1.5,
   art: (item) =>
-    '<defs><linearGradient id="g' + item.id + 'hfk" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="100"><stop offset="0" style="stop-color:var(--c1-k)"/><stop offset=".42" style="stop-color:var(--c1)"/><stop offset="1" style="stop-color:var(--c1-l)"/></linearGradient></defs>' +
+    '<defs><linearGradient id="g' + item.id + 'hfk" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="100"><stop offset="0" style="stop-color:var(--c1-k)"/><stop offset=".34" style="stop-color:var(--c1-k)"/><stop offset=".68" style="stop-color:var(--c1)"/><stop offset="1" style="stop-color:var(--c1-l)"/></linearGradient></defs>' +
     ink(
       '<path d="M16 48 C14 22 30 8 50 8 C70 8 86 22 84 48 C80 38 74 35 68 35 C64 45 58 49 50 49 C42 49 36 45 32 35 C26 35 20 38 16 48Z" fill="url(#g' + item.id + 'hfk)"/>' +
       '<path d="M18 44 C13 60 13 76 19 90 C24 76 26 60 26 44Z" fill="url(#g' + item.id + 'hfk)"/>' +
       '<path d="M82 44 C87 60 87 76 81 90 C76 76 74 60 74 44Z" fill="url(#g' + item.id + 'hfk)"/>' +
-      '<path d="M34 17 C42 11 58 11 66 17" fill="none" stroke="#fff" stroke-width="2.2" opacity=".28"/>' +
-      '<path d="M27 39 C31 47 36 49 42 49 M73 39 C69 47 64 49 58 49" fill="none" stroke="#fff" stroke-width="1.5" opacity=".2"/>'
+      '<path d="M34 17 C42 11 58 11 66 17" fill="none" stroke="#fff" stroke-width="2.2" opacity=".3"/>' +
+      '<path d="M22 58 C24 70 22 80 24 88 M78 58 C76 70 78 80 76 88" fill="none" stroke="var(--c1-l)" stroke-width="1.6" opacity=".55"/>'
     )
 });
 part({
-  id: 'hairpinO', name: '蝴蝶发饰', cat: 'person', layer: 70, color: '#8fd6c8', anim: 'twinkle', s: 0.78,
+  id: 'hairpinO', name: '蝴蝶发饰', cat: 'person', layer: 70, color: '#8fd6c8', anim: 'twinkle', s: 0.88,
   art: () => ink(
     '<g fill="var(--c1)" stroke="#4b3566" stroke-width="2.4"><path d="M50 50 C40 30 18 26 14 38 C10 50 32 58 50 54Z"/><path d="M50 50 C60 30 82 26 86 38 C90 50 68 58 50 54Z"/></g>' +
-    '<g fill="var(--c1-l)" stroke="none" opacity=".7"><circle cx="31" cy="38" r="4"/><circle cx="69" cy="38" r="4"/></g>' +
+    '<g fill="var(--c1-l)" stroke="none" opacity=".85"><circle cx="31" cy="38" r="4"/><circle cx="69" cy="38" r="4"/><circle cx="40" cy="69" r="2.4"/><circle cx="60" cy="69" r="2.4"/></g>' +
     '<g fill="var(--c1)" stroke="#4b3566" stroke-width="2.2"><path d="M50 54 C40 62 30 76 34 84 C40 90 48 74 50 62Z"/><path d="M50 54 C60 62 70 76 66 84 C60 90 52 74 50 62Z"/></g>' +
-    '<rect x="47" y="40" width="6" height="28" rx="3" fill="#3a2f4a"/>'
+    '<g fill="none" stroke="#4b3566" stroke-width="1.3" opacity=".55"><path d="M48 48 C38 40 27 35 18 38"/><path d="M52 48 C62 40 73 35 82 38"/><path d="M48 58 C42 64 38 73 36 80"/><path d="M52 58 C58 64 62 73 64 80"/></g>' +
+    '<rect x="47" y="40" width="6" height="28" rx="3" fill="#3a2f4a"/>' +
+    '<path d="M49 40 C46 32 41 27 35 25 M51 40 C54 32 59 27 65 25" fill="none" stroke="#3a2f4a" stroke-width="1.7" stroke-linecap="round"/>'
   )
 });
 part({
@@ -1393,7 +1522,8 @@ part({
     '<path d="M39 56 H49 L48 78 H39 Z" fill="var(--c1)"/><path d="M51 56 H61 L61 78 H52 Z" fill="var(--c1)"/>' +
     '<path d="M39 78 H48 L48 88 H38 Z" fill="#f7f3ea"/><path d="M52 78 H61 L62 88 H52 Z" fill="#f7f3ea"/>' +
     '<path d="M38 88 H48 L47 94 H36 Z" fill="#2a2533"/><path d="M52 88 H62 L64 94 H53 Z" fill="#2a2533"/>' +
-    '<path d="M44 8 L50 22 L56 8" fill="none" stroke="#f7f3ea" stroke-width="2.4"/>' +
+    '<path d="M44 8 L50 22 L56 8" fill="none" stroke="#f7f3ea" stroke-width="3"/>' +
+    '<path d="M40 91 H47 M53 91 H60" fill="none" stroke="#7b58a8" stroke-width="1.6"/>' +
     '<path d="M43 36 H57 M43 44 H57" fill="none" stroke="var(--c1-l)" stroke-width="1.2" opacity=".5"/>' +
     '<path d="M50 22 V56" fill="none" stroke="var(--c1-l)" stroke-width="1.2" opacity=".4"/>'
   )
@@ -1407,34 +1537,172 @@ part({
   )
 });
 part({
-  id: 'shinO-haori', name: '蝴蝶羽织', cat: 'cloth', layer: 45, color: '#fffdf6', s: 2.55,
+  id: 'shinO-haori', name: '蝶纹羽织', cat: 'cloth', layer: 45, color: '#fffdf6', anim: 'breeze', s: 2.55,
+  art: (item) => {
+    const g = 'g' + item.id + 'ho';
+    return '<defs><linearGradient id="' + g + '" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="100">' +
+      '<stop offset="0" style="stop-color:var(--c1)"/><stop offset=".30" style="stop-color:var(--c1)"/>' +
+      '<stop offset=".54" stop-color="#c3ebdf"/><stop offset=".76" stop-color="#dfc4e5"/><stop offset=".92" stop-color="#f0bcd5"/><stop offset="1" stop-color="#f0bcd5"/>' +
+      '</linearGradient></defs>' +
+      ink(
+        '<path d="M44 14 C34 14 28 20 22 34 L8 60 C6 66 12 73 19 71 L27 60 L34 88 L40 86 L40 58 L44 34 Z" fill="url(#' + g + ')"/>' +
+        '<path d="M56 14 C66 14 72 20 78 34 L92 60 C94 66 88 73 81 71 L73 60 L66 88 L60 86 L60 58 L56 34 Z" fill="url(#' + g + ')"/>' +
+        '<path d="M27 60 C30 68 32 78 34 86 M73 60 C70 68 68 78 66 86" fill="none" stroke="#4b3566" stroke-width="1.2" opacity=".45"/>' +
+        '<g fill="none" stroke="#3b2a55" stroke-width="4.4" stroke-linecap="round"><path d="M8.6 61 C7.4 66.5 12.5 72.2 18.7 70.7"/><path d="M91.4 61 C92.6 66.5 87.5 72.2 81.3 70.7"/><path d="M34.5 86.5 L39.5 84.8"/><path d="M65.5 86.5 L60.5 84.8"/></g>' +
+        '<g fill="#fffdf6" stroke="none"><circle cx="9.6" cy="64" r="1.3"/><circle cx="10.8" cy="67.4" r="1.3"/><circle cx="13.8" cy="70" r="1.3"/><circle cx="17.2" cy="70.7" r="1.3"/><circle cx="90.4" cy="64" r="1.3"/><circle cx="89.2" cy="67.4" r="1.3"/><circle cx="86.2" cy="70" r="1.3"/><circle cx="82.8" cy="70.7" r="1.3"/><circle cx="35.4" cy="85.1" r="1.2"/><circle cx="38.4" cy="84" r="1.2"/><circle cx="64.6" cy="85.1" r="1.2"/><circle cx="61.6" cy="84" r="1.2"/></g>' +
+        '<g fill="#fffdf6" fill-opacity=".38" stroke="#3b2a55" stroke-width="2.1">' +
+          '<path d="M26 38 C18 33 11 38 11 47 C11 56 20 60 27 55 C22 62 22 68 27 71 C32 69 31 58 30 51 Z"/>' +
+          '<path d="M74 38 C82 33 89 38 89 47 C89 56 80 60 73 55 C78 62 78 68 73 71 C68 69 69 58 70 51 Z"/>' +
+          '<path d="M37 65 C32 62 28 65 28 69 C28 74 32 77 36 75 C34 79 34 84 37 86 C40 85 40 78 39 72 Z"/>' +
+          '<path d="M63 65 C68 62 72 65 72 69 C72 74 68 77 64 75 C66 79 66 84 63 86 C60 85 60 78 61 72 Z"/>' +
+        '</g>' +
+        '<g fill="none" stroke="#3b2a55" stroke-width="1.1" opacity=".75">' +
+          '<path d="M25 41 C22 46 21 51 23 55 M25 41 C19 40 15 42 13 45 M26 56 C24 60 24 65 26 69"/>' +
+          '<path d="M75 41 C78 46 79 51 77 55 M75 41 C81 40 85 42 87 45 M74 56 C76 60 76 65 74 69"/>' +
+          '<path d="M36 67 C34 70 33 73 34 75 M36 76 C35 79 35 82 37 84"/>' +
+          '<path d="M64 67 C66 70 67 73 66 75 M64 76 C65 79 65 82 63 84"/>' +
+        '</g>' +
+        '<g fill="#3b2a55" stroke="none">' +
+          '<circle cx="14" cy="50" r="1.5"/><circle cx="16" cy="56" r="1.2"/><circle cx="21" cy="59" r="1.2"/><circle cx="25" cy="64" r="1.1"/><circle cx="28" cy="69" r="1.1"/>' +
+          '<circle cx="86" cy="50" r="1.5"/><circle cx="84" cy="56" r="1.2"/><circle cx="79" cy="59" r="1.2"/><circle cx="75" cy="64" r="1.1"/><circle cx="72" cy="69" r="1.1"/>' +
+          '<circle cx="31" cy="68" r="1"/><circle cx="33" cy="73" r="1"/><circle cx="36" cy="79" r="1"/>' +
+          '<circle cx="69" cy="68" r="1"/><circle cx="67" cy="73" r="1"/><circle cx="64" cy="79" r="1"/>' +
+        '</g>' +
+        '<g fill="#fffdf6" stroke="none" opacity=".6"><circle cx="20" cy="45" r="1.4"/><circle cx="17" cy="53" r="1.1"/><circle cx="24" cy="49" r="1.1"/><circle cx="80" cy="45" r="1.4"/><circle cx="83" cy="53" r="1.1"/><circle cx="76" cy="49" r="1.1"/></g>' +
+        '<path d="M40 86 C40 79 40 70 40 60 M60 86 C60 79 60 70 60 60" fill="none" stroke="#fffdf6" stroke-width="1.6" opacity=".45"/>' +
+        '<g fill="#8fd6c8" stroke="none" opacity=".7"><circle cx="30" cy="28" r="2"/><circle cx="70" cy="28" r="2"/></g>'
+      );
+  }
+});
+part({
+  id: 'shinO-sword', name: '日轮刀', cat: 'props', layer: 46, color: '#3a2a55', s: 1.5,
+  art: (item) => {
+    const g = 'g' + item.id + 'sw';
+    return '<defs><linearGradient id="' + g + '" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f7fbff"/><stop offset=".5" stop-color="#dbe7f3"/><stop offset="1" stop-color="#a9bdd2"/></linearGradient></defs>' +
+      ink(
+        '<g transform="rotate(32 50 50)">' +
+          '<path d="M4 50 L11 43.5 L67 45 L75 50 L67 55 L11 56.5 Z" fill="url(#' + g + ')" stroke="#465469" stroke-width="1.4"/>' +
+          '<path d="M13 50 H68" fill="none" stroke="#fff" stroke-width="1.1" opacity=".75"/>' +
+          '<path d="M13 53 H66" fill="none" stroke="#9db2c8" stroke-width="1" opacity=".7"/>' +
+          '<g fill="var(--c1)" stroke="#2f2a38" stroke-width="2">' +
+            '<path d="M75 50 C70 39 61 38 59 44 C57 50 66 52 75 50Z"/>' +
+            '<path d="M75 50 C70 61 61 62 59 56 C57 50 66 48 75 50Z"/>' +
+            '<path d="M77 50 C82 39 91 38 93 44 C95 50 86 52 77 50Z"/>' +
+            '<path d="M77 50 C82 61 91 62 93 56 C95 50 86 48 77 50Z"/>' +
+          '</g>' +
+          '<circle cx="76" cy="50" r="2.2" fill="#f5c84c" stroke="#2f2a38" stroke-width="1.2"/>' +
+          '<rect x="80" y="44.5" width="16" height="11" rx="5" fill="#fffdf6" stroke="#2f2a38" stroke-width="1.8"/>' +
+          '<path d="M84 45.5 L88 54.5 M89 45.5 L93 54.5" fill="none" stroke="var(--c1)" stroke-width="1.6"/>' +
+          '<circle cx="98" cy="50" r="3.2" fill="#f5c84c" stroke="#2f2a38" stroke-width="1.6"/>' +
+          '<g fill="#fffdf6" stroke="none" opacity=".85"><circle cx="66" cy="48.6" r="1.2"/><circle cx="60" cy="48.2" r="1"/></g>' +
+        '</g>'
+      );
+  }
+});
+part({
+  id: 'butterfly-swarm', name: '蝴蝶群', cat: 'flutter', layer: 79, color: '#b389e6', anim: 'float', s: 1.35,
   art: () => ink(
-    '<path d="M44 14 C34 14 28 20 22 34 L8 60 C6 66 12 73 19 71 L27 60 L34 88 L40 86 L40 58 L44 34 Z" fill="var(--c1)"/>' +
-    '<path d="M56 14 C66 14 72 20 78 34 L92 60 C94 66 88 73 81 71 L73 60 L66 88 L60 86 L60 58 L56 34 Z" fill="var(--c1)"/>' +
-    '<path d="M40 86 L40 58 L44 34 M44 14 C42 26 40 42 40 58" fill="none" stroke="#4b3566" stroke-width="2.2"/>' +
-    '<path d="M60 86 L60 58 L56 34 M56 14 C58 26 60 42 60 58" fill="none" stroke="#4b3566" stroke-width="2.2"/>' +
-    '<g fill="#6f4a9c" stroke="#382f48" stroke-width="1.2"><path d="M26 38 C18 34 12 39 12 47 C12 55 20 59 26 55 C22 61 22 67 27 70 C32 68 31 58 30 51Z"/><path d="M74 38 C82 34 88 39 88 47 C88 55 80 59 74 55 C78 61 78 67 73 70 C68 68 69 58 70 51Z"/></g>' +
-    '<g fill="#6f4a9c" stroke="#382f48" stroke-width="1.1"><path d="M37 64 C32 61 28 64 28 68 C28 73 32 76 36 74 C34 78 34 83 37 85 C40 84 40 77 39 71Z"/><path d="M63 64 C68 61 72 64 72 68 C72 73 68 76 64 74 C66 78 66 83 63 85 C60 84 60 77 61 71Z"/></g>' +
-    '<g fill="#b594da" stroke="none" opacity=".7"><circle cx="32" cy="68" r="2.2"/><circle cx="68" cy="68" r="2.2"/><circle cx="36" cy="80" r="1.8"/><circle cx="64" cy="80" r="1.8"/></g>' +
-    '<g fill="#b594da" stroke="none" opacity=".65"><circle cx="20" cy="46" r="3"/><circle cx="80" cy="46" r="3"/><circle cx="26" cy="64" r="2.4"/><circle cx="74" cy="64" r="2.4"/></g>' +
-    '<g fill="#382f48" stroke="none" opacity=".65"><circle cx="30" cy="42" r="2"/><circle cx="70" cy="42" r="2"/></g>' +
-    '<path d="M30 60 L34 88 M70 60 L66 88" fill="none" stroke="var(--c1-d)" stroke-width="1.2" opacity=".5"/>'
+    miniButterfly(28, 30, .42, -12, 'var(--c1)', 'var(--c1-l)') +
+    miniButterfly(70, 40, .36, 14, 'var(--c1-l)', 'var(--c1)') +
+    miniButterfly(46, 74, .32, 3, 'var(--c1)', 'var(--c1-d)')
   )
 });
 part({
-  id: 'shinO-sword', name: '日轮刀', cat: 'props', layer: 46, color: '#302b3a', s: 1.45,
-  art: () => ink(
-    '<g transform="rotate(32 50 50)">' +
-      '<rect x="8" y="47" width="64" height="6" rx="3" fill="var(--c1)"/>' +
-      '<path d="M12 50 H66" fill="none" stroke="var(--c1-l)" stroke-width="1.2" opacity=".5"/>' +
-      '<rect x="9" y="45.5" width="5" height="9" rx="2" fill="#4b3566"/>' +
-      '<path d="M72 44 C76 40 82 40 84 44 C82 48 78 48 76 50 C78 52 82 52 84 56 C82 60 76 60 72 56Z" fill="#4b3566"/>' +
-      '<rect x="80" y="46" width="13" height="8" rx="3" fill="#f7f3ea"/>' +
-      '<path d="M83 46 L87 54 M88 46 L84 54" fill="none" stroke="#4b3566" stroke-width="1.4"/>' +
-      '<circle cx="94" cy="50" r="3" fill="#f5c84c"/>' +
-    '</g>'
-  )
+  id: 'potion', name: '紫藤药瓶', cat: 'props', layer: 47, color: '#a47bd8', anim: 'float', s: 0.95,
+  art: (item) => {
+    const cid = 'cp' + item.id + 'po';
+    return '<defs><clipPath id="' + cid + '"><path d="M40 28 C29 38 22 51 22 66 C22 82 35 93 50 93 C65 93 78 82 78 66 C78 51 71 38 60 28 Z"/></clipPath></defs>' +
+      ink(
+        '<path d="M40 14 H60 V27 C72 36 79 51 78 66 C77 82 65 93 50 93 C35 93 23 82 22 66 C21 51 28 36 40 27 Z" fill="rgba(255,253,246,.55)" stroke="#3a3442" stroke-width="2.4"/>' +
+        '<g clip-path="url(#' + cid + ')">' +
+          '<path d="M22 54 C32 48 42 56 50 54 C60 52 68 47 78 52 L78 96 L22 96 Z" fill="var(--c1)" stroke="none"/>' +
+          '<path d="M22 54 C32 48 42 56 50 54 C60 52 68 47 78 52" fill="none" stroke="var(--c1-l)" stroke-width="3"/>' +
+          '<path d="M26 66 C36 61 44 68 51 66 C60 63 68 59 78 63 L78 96 L22 96 Z" fill="var(--c1-d)" opacity=".35" stroke="none"/>' +
+        '</g>' +
+        '<g fill="none" stroke="#fffdf6" stroke-width="1.4" opacity=".8"><circle cx="38" cy="66" r="4"/><circle cx="58" cy="75" r="3"/><circle cx="48" cy="82" r="2"/><circle cx="64" cy="58" r="2.4"/></g>' +
+        '<rect x="40" y="16" width="20" height="10" rx="3" fill="#fffdf6" stroke="#3a3442" stroke-width="1.8"/>' +
+        '<rect x="42" y="6" width="16" height="12" rx="3" fill="#c79a62" stroke="#3a3442" stroke-width="1.8"/>' +
+        '<rect x="34" y="62" width="32" height="20" rx="7" fill="#fffdf6" stroke="#4b3566" stroke-width="1.6"/>' +
+        '<path d="M50 63 V77" stroke="#5c3d86" stroke-width="1.2" fill="none" stroke-linecap="round"/>' +
+        '<g fill="#8f6bc4" stroke="none"><ellipse cx="50" cy="66" rx="3.4" ry="2.6"/><ellipse cx="45" cy="69.5" rx="3.4" ry="2.6" transform="rotate(-25 45 69.5)"/><ellipse cx="55" cy="69.5" rx="3.4" ry="2.6" transform="rotate(25 55 69.5)"/><ellipse cx="47.5" cy="74" rx="3.2" ry="2.4" transform="rotate(-25 47.5 74)"/><ellipse cx="52.5" cy="74" rx="3.2" ry="2.4" transform="rotate(25 52.5 74)"/><ellipse cx="50" cy="78" rx="3" ry="2.2"/></g>' +
+        '<g fill="#7fbf7a" stroke="#4f8a5c" stroke-width=".8"><path d="M50 65 C46 62 43 63 42 66 C45 67 48 66 50 65Z"/><path d="M50 65 C54 62 57 63 58 66 C55 67 52 66 50 65Z"/></g>' +
+        '<path d="M30 52 C32 44 37 38 42 34" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" opacity=".6"/>'
+      );
+  }
 });
+
+/* ======================= 认出她的小线索 ======================= */
+const inDoc = (d, part) => d.items.some((it) => it.part === part);
+const inDocColor = (d, part, ok) => d.items.some((it) => it.part === part && ok(it.color));
+function butterflyFriends(d) {
+  return d.items.reduce((n, it) => n + (it.part === 'butterfly' ? 1 : it.part === 'butterfly-swarm' ? 3 : 0), 0);
+}
+const IDENTITY = {
+  butterflyQ: [
+    {
+      label: '紫色渐变头发', cat: 'person', needs: ['shin-hair-back', 'shin-hair-front'],
+      test: (d) => inDocColor(d, 'shin-hair-back', isPurpleish) && inDocColor(d, 'shin-hair-front', isPurpleish),
+      tip: '去「人物」里拿后发和刘海，再把头发换成紫色。'
+    },
+    {
+      label: '蝴蝶发饰', cat: 'person', needs: ['hairpin'],
+      test: (d) => inDoc(d, 'hairpin'),
+      tip: '去「人物」里拿一个蝴蝶发饰，戴在头发上。'
+    },
+    {
+      label: '蝶翅羽织', cat: 'cloth', needs: ['shin-haori'],
+      test: (d) => inDoc(d, 'shin-haori'),
+      tip: '去「服装」里拿一件蝶翅羽织。'
+    },
+    {
+      label: '和服与腰带', cat: 'cloth', needs: ['shin-body', 'shin-obi'],
+      test: (d) => inDoc(d, 'shin-body') && inDoc(d, 'shin-obi'),
+      tip: '去「服装」里拿身体和腰带。'
+    },
+    {
+      label: '紫色眼睛', cat: 'person', needs: ['shin-face'],
+      test: (d) => inDoc(d, 'shin-face'),
+      tip: '去「人物」里拿一张脸，她有一双紫色的眼睛。'
+    },
+    {
+      label: '两只蝴蝶朋友', cat: 'flutter', needs: ['butterfly'],
+      test: (d) => butterflyFriends(d) >= 2,
+      tip: '去「蝴蝶与花」里拿蝴蝶，或者放一群蝴蝶。'
+    }
+  ],
+  butterflyOrig: [
+    {
+      label: '黑发紫梢·夜会卷', cat: 'person', needs: ['shinO-hair-back', 'shinO-hair-front'],
+      test: (d) => inDocColor(d, 'shinO-hair-back', isPurpleish) && inDocColor(d, 'shinO-hair-front', isPurpleish),
+      tip: '去「人物」里拿夜会卷后发和刘海，保留黑发紫梢。'
+    },
+    {
+      label: '薄荷色蝴蝶发饰', cat: 'person', needs: ['hairpinO'],
+      test: (d) => inDocColor(d, 'hairpinO', isMintish),
+      tip: '去「人物」里拿蝴蝶发饰，再把颜色换成薄荷绿。'
+    },
+    {
+      label: '白底蝶纹羽织', cat: 'cloth', needs: ['shinO-haori'],
+      test: (d) => inDocColor(d, 'shinO-haori', isWhiteish),
+      tip: '去「服装」里拿蝶纹羽织，保留奶白底色。'
+    },
+    {
+      label: '队服与白腰带', cat: 'cloth', needs: ['shinO-body', 'shinO-obi'],
+      test: (d) => inDoc(d, 'shinO-body') && inDocColor(d, 'shinO-obi', isWhiteish),
+      tip: '去「服装」里拿队服和白色腰带。'
+    },
+    {
+      label: '紫色眼睛', cat: 'person', needs: ['shinO-face'],
+      test: (d) => inDoc(d, 'shinO-face'),
+      tip: '去「人物」里拿一张脸，她有一双紫色的眼睛。'
+    },
+    {
+      label: '日轮刀', cat: 'props', needs: ['shinO-sword'],
+      test: (d) => inDoc(d, 'shinO-sword'),
+      tip: '去「配件」里拿一把日轮刀。'
+    }
+  ]
+};
 
 /* ======================= 背景 ======================= */
 function validBg(theme, bg) {
@@ -1552,6 +1820,7 @@ let selectedId = null;
 const activeCat = { pelican: 'pelican', butterflyQ: 'person', butterflyOrig: 'person' };
 const undoStacks = { pelican: [], butterflyQ: [], butterflyOrig: [] };
 const redoStacks = { pelican: [], butterflyQ: [], butterflyOrig: [] };
+const identityPrev = {};
 let drag = null;
 let saveTimer = null;
 let colorBusy = false;
@@ -1603,11 +1872,13 @@ const ANIM_CSS =
   '@keyframes lab-twinkle{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.55;transform:scale(.86)}}' +
   '@keyframes lab-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}' +
   '@keyframes lab-sway{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}' +
+  '@keyframes lab-breeze{0%,100%{transform:rotate(-1.4deg)}50%{transform:rotate(1.4deg)}}' +
   '.anim-spin{animation:lab-spin 3s linear infinite}' +
   '.anim-flutter{animation:lab-flutter 1.3s ease-in-out infinite}' +
   '.anim-twinkle{animation:lab-twinkle 2.4s ease-in-out infinite}' +
   '.anim-float{animation:lab-float 3.6s ease-in-out infinite}' +
   '.anim-sway{animation:lab-sway 3.4s ease-in-out infinite}' +
+  '.anim-breeze{animation:lab-breeze 5.6s ease-in-out infinite}' +
   '@media (prefers-reduced-motion: reduce){.art{animation:none!important}}';
 
 function buildItemMarkup(item, opts) {
@@ -1738,6 +2009,60 @@ function renderTools() {
   $('saveNote').textContent = d.items.length
     ? '会自动收好。文件名：' + fileName() + '.svg / .png'
     : '加一个零件，作品就能保存了。';
+  renderIdentity();
+}
+function renderIdentity() {
+  const row = $('identityRow');
+  if (!row) return;
+  const ws = store.current;
+  const rules = IDENTITY[ws];
+  if (!rules) { row.hidden = true; return; }
+  row.hidden = false;
+  const d = doc();
+  const lit = rules.map((r) => {
+    try { return !!r.test(d); } catch (e) { return false; }
+  });
+  const count = lit.filter(Boolean).length;
+  const total = rules.length;
+  $('identityCount').textContent = '已点亮 ' + count + ' / ' + total;
+  $('identityNote').textContent = count === total ? '全亮了——一眼就认出她！' : '点一条线索，看看零件盒里该找什么';
+  row.classList.toggle('complete', count === total);
+  $('identityChips').innerHTML = rules.map((r, i) => {
+    const on = lit[i];
+    return '<button class="identity-chip' + (on ? ' on' : '') + '" type="button" data-clue="' + i + '" title="' +
+      esc(on ? '已点亮：' + r.label : r.tip) + '" aria-label="' +
+      esc(r.label + (on ? '，已点亮' : '，未点亮，点一下看看去哪儿找')) + '"><span class="id-mark" aria-hidden="true"></span>' +
+      esc(r.label) + '</button>';
+  }).join('');
+  const prev = identityPrev[ws];
+  if (prev === undefined) {
+    identityPrev[ws] = count;
+  } else {
+    if (count === total && prev < total) celebrateIdentity(ws);
+    identityPrev[ws] = count;
+  }
+}
+function celebrateIdentity(ws) {
+  toast(ws === 'butterflyQ' ? 'Q 版的六条线索都亮啦，一眼就认出她！' : '贴近原型的六条线索都亮啦，一眼就认出她！');
+  const burst = $('stageBurst');
+  if (!burst) return;
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const colors = ['#b389e6', '#8fd6c8', '#ef9fa8', '#f5c84c', '#fffdf6', '#9670c9'];
+  let html = '';
+  for (let i = 0; i < 12; i++) {
+    const left = 6 + Math.random() * 88;
+    const top = 34 + Math.random() * 54;
+    const width = 18 + Math.random() * 20;
+    const dx = (Math.random() * 60 - 30).toFixed(1);
+    const rot = (Math.random() * 40 - 20).toFixed(1);
+    const delay = (Math.random() * 0.35).toFixed(2);
+    const dur = (2.2 + Math.random() * 1.3).toFixed(2);
+    html += '<span class="burst-bf" style="left:' + left.toFixed(1) + '%;top:' + top.toFixed(1) + '%;width:' + width.toFixed(0) +
+      'px;--dx:' + dx + 'px;--rot:' + rot + 'deg;--d:' + delay + 's;--t:' + dur + 's;color:' + colors[i % colors.length] + '">' +
+      BURST_BUTTERFLY + '</span>';
+  }
+  burst.innerHTML = html;
+  setTimeout(() => { if (burst) burst.innerHTML = ''; }, 3800);
 }
 function renderAll() {
   renderTabs();
@@ -1926,7 +2251,8 @@ function sampleDoc(workspace) {
     ['petal', 250, 150, 0.5, 0],
     ['butterfly', 585, 185, 1.0, 0],
     ['butterfly', 225, 300, 0.75, 0],
-    ['flower', 620, 415, 0.85, 0],
+    ['potion', 620, 420, 0.9, 0],
+    ['flower', 690, 448, 0.75, 0],
     ['flower', 210, 435, 0.9, 0],
     ['shin-hair-back', 400, 230, 1.8, 0],
     ['shin-haori', 400, 345, 3.0, 0],
@@ -1934,7 +2260,7 @@ function sampleDoc(workspace) {
     ['shin-obi', 400, 370, 1.7, 0],
     ['shin-face', 400, 220, 1.5, 0],
     ['shin-hair-front', 400, 212, 1.55, 0],
-    ['hairpin', 452, 183, 0.9, 0]
+    ['hairpin', 456, 176, 0.95, 0]
   ];
   const butterflyOrigSpecs = [
     ['wisteria', 690, 100, 1.3, 0],
@@ -1944,18 +2270,19 @@ function sampleDoc(workspace) {
     ['petal', 530, 280, 0.55, 0],
     ['petal', 480, 455, 0.5, 0],
     ['petal', 250, 150, 0.5, 0],
-    ['butterfly', 585, 185, 1.0, 0],
-    ['butterfly', 225, 300, 0.75, 0],
-    ['flower', 620, 415, 0.85, 0],
+    ['butterfly-swarm', 590, 220, 1.05, 0],
+    ['butterfly', 225, 290, 0.8, 0],
+    ['potion', 585, 420, 0.95, 0],
+    ['flower', 680, 448, 0.75, 0],
     ['flower', 210, 435, 0.9, 0],
     ['shinO-hair-back', 400, 180, 1.65, 0],
     ['shinO-body', 400, 340, 2.55, 0],
     ['shinO-obi', 400, 348, 2.35, 0],
     ['shinO-haori', 400, 318, 2.55, 0],
-    ['shinO-sword', 350, 360, 1.45, 0],
+    ['shinO-sword', 240, 390, 1.3, 0],
     ['shinO-face', 400, 181, 1.4, 0],
     ['shinO-hair-front', 400, 180, 1.5, 0],
-    ['hairpinO', 450, 156, 0.78, 0]
+    ['hairpinO', 449, 153, 0.9, 0]
   ];
   const specs = workspace === 'pelican' ? pelicanSpecs : workspace === 'butterflyOrig' ? butterflyOrigSpecs : butterflyQSpecs;
   d.items = specs.map((r, i) => ({
@@ -2436,6 +2763,35 @@ function bindEvents() {
     const b = e.target.closest('[data-bg]');
     if (b) setBackground(b.dataset.bg);
   });
+  // 认出她的小线索：点一条还没亮的线索，直接带去零件盒里找
+  $('identityChips').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-clue]');
+    if (!b) return;
+    const ws = store.current;
+    const rules = IDENTITY[ws] || [];
+    const rule = rules[+b.dataset.clue];
+    if (!rule) return;
+    const d = doc();
+    if (rule.test(d)) {
+      toast('这条线索已经点亮啦 ✨');
+      return;
+    }
+    const missing = (rule.needs || []).find((part) => !d.items.some((it) => it.part === part));
+    if (missing) {
+      activeCat[ws] = rule.cat;
+      renderParts();
+      toast(rule.tip);
+      requestAnimationFrame(() => {
+        const btn = document.querySelector('.part-btn[data-add="' + missing + '"]');
+        if (!btn) return;
+        btn.classList.add('pulse');
+        try { btn.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' }); } catch (err) { btn.scrollIntoView(); }
+        setTimeout(() => btn.classList.remove('pulse'), 2600);
+      });
+    } else {
+      toast(rule.tip);
+    }
+  });
   // 色板
   $('swatches').addEventListener('click', (e) => {
     const b = e.target.closest('.swatch');
@@ -2457,6 +2813,7 @@ function bindEvents() {
     $('selSwatch').style.background = sel.color;
     document.querySelectorAll('.swatch').forEach((b) => b.classList.toggle('active', b.dataset.color === sel.color));
     renderStage();
+    renderIdentity();
     scheduleSave();
   });
   $('colorPick').addEventListener('change', () => { colorBusy = false; });
