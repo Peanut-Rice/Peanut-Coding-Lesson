@@ -309,6 +309,7 @@ The original repositories do not include licence files; this note is a credit an
 - Choose "连衣裙" or "上衣 + 下装" on the design desk, then change the shape, fabric and details; add outerwear, shoes, hats and bags
 - Pick an inspiration card and change the model, then click "走秀" for the little fashion show; "作品卡" lets you add a title and design note
 - Click "收进衣橱" to save; the closet has no item limit, click a thumbnail to enlarge it, and saved looks can be reopened, copied or deleted. Everything stays on this device
+- To start another look, click "新建设计" under the stage; the look in progress is saved to the closet first
 - The top-right "给老师 / 家长" button opens the printable guide
 
 ### The Cabinet (a growing cabinet: zoetrope / frost window / pin screen / wheel / marbling / koi / murmuration / bamboo whirligig / glass workshop)

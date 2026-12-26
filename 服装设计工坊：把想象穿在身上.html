@@ -711,7 +711,7 @@ a{color:inherit}
   }
   .stage-card{height:clamp(220px,38vh,360px);aspect-ratio:auto}
   .stage-card .look-svg{height:100%}
-  .stage-actions{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+  .stage-actions{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
   .stage-actions #cardBtn{grid-column:auto}
   .stage-actions .btn{padding:9px 6px;font-size:12px}
   .stage-foot{font-size:11px}
@@ -729,7 +729,7 @@ a{color:inherit}
   .panel-section{padding-top:13px;margin-top:13px}
   .texture-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
   .pattern-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .stage-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+  .stage-actions{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
   .stage-actions #cardBtn{grid-column:auto}
   .stage-foot{padding:0 1px}
   .stage-topline .stage-brief{max-width:52vw;overflow:hidden;text-overflow:ellipsis}
@@ -853,6 +853,7 @@ a{color:inherit}
         <button class="btn primary" type="button" id="runwayBtn">走秀</button>
         <button class="btn" type="button" id="saveBtn">收进衣橱</button>
         <button class="btn ghost" type="button" id="cardBtn">作品卡</button>
+        <button class="btn" type="button" id="newDesignMainBtn" title="会先保存正在改的这套，再开始一件新的">新建设计</button>
       </div>
       <div class="stage-foot">
         <span class="auto-state" id="saveState" aria-live="polite">自动保存在本机</span>
@@ -879,7 +880,7 @@ a{color:inherit}
       <div class="step"><span class="step-num">2</span><div><b>调版型</b><span>改衣长、裙长、宽松度、裙摆，选领口和袖子。只是换一个版型，小模特身上的轮廓就会变。</span></div></div>
       <div class="step"><span class="step-num">3</span><div><b>配布料，加细节</b><span>主色、配色、花纹和质感都能换；再加上口袋、腰带、蝴蝶结、荷叶边。同一条裙子，换块布就像换了一种性格。</span></div></div>
       <div class="step"><span class="step-num">4</span><div><b>配饰和灵感</b><span>挑鞋、帽子、包和发饰，也可以换小模特的发型、发色和肤色。点一张灵感卡，舞台会换一个气氛。</span></div></div>
-      <div class="step"><span class="step-num">5</span><div><b>走秀，带回家</b><span>点「走秀」去小小发布会；点「作品卡」写名字和设计想法，收进衣橱，存成 PNG、SVG，或者打印出来。衣橱里的图片点一下可以放大看。</span></div></div>
+      <div class="step"><span class="step-num">5</span><div><b>走秀，带回家</b><span>点「走秀」去小小发布会；点「作品卡」写名字和设计想法，收进衣橱，存成 PNG、SVG，或者打印出来。衣橱里的图片点一下可以放大看。想再做一件，点舞台下面的「新建设计」，正在改的这套会先收好。</span></div></div>
     </div>
     <p class="guide-note">没有分数，也没有标准答案。设计不是把衣服做得越复杂越好，而是想清楚：<b>给谁穿、去哪里穿、为什么这样穿。</b></p>
     <div class="chip-list">
@@ -947,6 +948,7 @@ a{color:inherit}
       <li>“作品卡”可填写作品名、小作者名和设计说明，并生成带配色与衣服清单的竖版卡片。</li>
       <li>作品卡可以导出 PNG、SVG，或打印 / 存为 PDF。</li>
       <li>“收进衣橱”会把作品保存在这台设备的浏览器里；衣橱不设件数上限，刷新、关掉再打开还在。换设备不会同步。</li>
+      <li>舞台下面和衣橱里都有「新建设计」；开始新的前，正在改的这套会先收进衣橱。</li>
       <li>衣橱里的图片可以点击放大看；在放大层里可以直接“继续改”。</li>
       <li>文件名会带上小作者名和作品名；所有保存都在本机完成，不上传。</li>
     </ul>
@@ -3493,6 +3495,7 @@ function bindClosetEvents() {
     });
   }
   if ($('newDesignBtn')) $('newDesignBtn').addEventListener('click', newDesign);
+  if ($('newDesignMainBtn')) $('newDesignMainBtn').addEventListener('click', newDesign);
   if ($('lookZoomOpen')) $('lookZoomOpen').addEventListener('click', function(){
     const id = this.dataset.id;
     closeModal('lookZoomModal');
