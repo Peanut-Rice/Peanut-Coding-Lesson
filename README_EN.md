@@ -1,6 +1,6 @@
 # Peanut's Coding Lesson 🎓
 
-A coding-learning project for children: **eight lessons** — programming, typing, physics, history on the map, a 3D art toy, a 3D anatomy lesson, an SVG creative lab and a fashion atelier — plus **the Cabinet**, a growing collection of small things to play with by hand: a zoetrope, a frosted window, a pin screen, a pottery wheel, a marbling tray, a koi pond, a murmuration, a bamboo whirligig and a glass workshop.
+A coding-learning project whose primary user is Peanut, a ten-year-old girl: **eight lessons** — programming, typing, physics, history on the map, a 3D art toy, a 3D anatomy lesson, an SVG creative lab and a fashion atelier — plus **the Cabinet**, a growing collection of small things to play with by hand: a zoetrope, a frosted window, a pin screen, a pottery wheel, a marbling tray, a koi pond, a murmuration, a bamboo whirligig and a glass workshop.
 
 **Open it online: <https://peanut-rice.github.io/Peanut-Coding-Lesson/>** — nothing to install. For offline use, download the repo and open `index.html`.
 
@@ -66,7 +66,7 @@ A set of child-friendly coding learning projects.
 3. **Talk about it**: What changes between the front and the side? How do the fur and shadows change with the light? Why are the eyes shiny? Which view would you keep?
 
 The child practises **spatial viewpoint and occlusion, light and colour, surface reflection, and composition**, plus the intuition that a 3D model is assembled from geometry, materials, lights and camera parameters—not simply drawn.  
-It is not a syntax lesson; it is a playful entry point to 3D graphics, best used as a parent–child activity or a classroom warm-up, for no more than about 20 minutes.
+It is not a syntax lesson; it is a playful entry point to 3D graphics that a child can explore on their own, or share as a parent–child activity or a classroom warm-up, for no more than about 20 minutes.
 
 ### 6. 🫀 Body Atlas Lab · A 3D Anatomy Lesson
 **File:** `身体探索局：一堂用 3D 解剖讲的人体课.html`
@@ -84,7 +84,7 @@ It is not a syntax lesson; it is a playful entry point to 3D graphics, best used
 ### 7. 🎨 SVG Creative Lab · Making Imagination Real
 **File:** `SVG创意实验室：让想象变成现实.html`
 
-- A single-file, offline parent–child / classroom digital-art session: about 60 minutes (flexible), for ages around 10
+- A single-file, offline digital-art session that a child can start on their own, or share with a parent or in class: about 60 minutes (flexible), for ages around 10
 - **No pre-made artwork**: the canvas starts empty. Children pick shapes and parts from the parts box and build 《鹈鹕骑自行车》 (Pelican on a Bicycle) and 《蝴蝶忍》 (Butterfly Shinobu) themselves; step hints and reference examples live on the page
 - **Two Shinobu versions**: a chibi Q version and a closer-to-original version, each with its own canvas and parts box — pick one or build both. The original-style set adds black hair fading to purple tips, a night-meeting-roll bun, a mint butterfly hairpin with deep-purple edges, a white → mint → pink butterfly-wing haori with deep-purple dotted wing-edge trim, a dark Demon Slayer uniform, a white belt and a Nichirin sword; both versions can add a butterfly swarm and a wisteria potion, and the Q parts box includes the sword too
 - **Recognition clues**: in the Shinobu theme, live badges light up as children assemble the right parts and colours — hair, hairpin, haori, uniform, eyes, sword (or butterfly friends). Click a dim clue to jump straight to the needed part in the parts box; lighting all six sets off a little butterfly burst. These are observation hints, not a score
@@ -94,7 +94,7 @@ It is not a syntax lesson; it is a playful entry point to 3D graphics, best used
 - **Understanding SVG**: the top-right "SVG 小课堂" opens two interactive examples — one line (one tag) draws a circle / square / star, and a few lines stack into a little house — explaining that SVG describes pictures with text and stays crisp at any size, and showing how tags, attributes, colours and numbers map to the picture. With a part selected, "看看它背后的写法" shows its read-only SVG; clicking a code line or a shape highlights the other, including how `transform` controls position, rotation and scale
 - Wheels spin, butterflies flutter and stars twinkle, and Shinobu's hair and haori sway gently; pause or resume everything, or control one part's animation on its own
 - Works autosave on this device; export an **animated SVG** (plays when opened in a browser) or a **static PNG** for printing and sharing; filenames include the young artist's name
-- Includes a printable "For teachers / parents" guide: pacing, facilitation tips, saving and copyright notes
+- Includes an optional, printable "For teachers / parents" guide: pacing, facilitation tips, saving and copyright notes
 - Same offline single-file rules as the repository: no external resources, works in phone portrait
 - Licensing note: Shinobu Kocho is a character from *Demon Slayer*; rights belong to the original author and rights holders. This is unofficial fan art, not affiliated with the original author or rights holders; every shape is an original SVG drawing, with no official images, screenshots or assets
 
@@ -103,7 +103,7 @@ It is not a syntax lesson; it is a playful entry point to 3D graphics, best used
 
 ![Fashion Atelier](assets/fashion-lesson-preview.webp)
 
-- The eighth lesson, and a fashion studio made for a girl: about 60 minutes, ages 8–12; the default model is a long-haired girl and the default outfit is a berry floral dress
+- The eighth lesson, and a fashion studio made for a ten-year-old girl: about 60 minutes, also suited to ages 8–12; the child can start on her own, and the default model is a long-haired girl in a berry floral dress
 - Two dressing modes: a dress (A-line, column, tutu) or a top + bottom (T-shirt, shirt, hoodie + skirt, trousers, shorts); layer a jacket, coat or raincoat on top
 - Real shape changes: garment length, fit, hem and leg width, necklines and sleeves — not just recolouring; girls can design trousers, jackets and raincoats too
 - Fabric: 15 main colours, 10 accent colours, 9 patterns and 5 textures, all clipped to each pattern piece
@@ -112,7 +112,7 @@ It is not a syntax lesson; it is a playful entry point to 3D graphics, best used
 - Inspiration cards: spring outing, rainy day, stage, sports day and free design; each changes the stage backdrop and gives a small prompt
 - **Runway show**: the "little fashion show" brings the look title and backdrop onstage; **Closet**: save multiple looks locally, then reopen, copy or delete them
 - **Look card**: write a title, a young designer and a design note; export PNG / SVG, or print / save as PDF (portrait A4)
-- Built-in "How to play" and "For teachers / parents" guides; the latter includes a 60-minute flow, prompts, differentiation, saving and boundary notes, and is printable
+- Built-in "How to play" and an optional "For teachers / parents" guide; the latter includes a 60-minute flow, prompts, differentiation, saving and boundary notes, and is printable. The main flow needs no adult to start
 - Single-file, fully offline, portrait-phone friendly, supports reduced motion; all artwork is original inline SVG with no external images, fonts or scripts
 - "Pattern" here means a design sketch, not a 1:1 cutting pattern for sewing
 
@@ -250,6 +250,7 @@ The original repositories do not include licence files; this note is a credit an
 1. Clone or download this repository
 2. Open `index.html` — the **eight lessons** are listed there
 3. To play, keep going past the lessons — the **Cabinet** door is at the bottom of the page; inside, every toy links back with 「← 奇趣阁」, and the Cabinet links back to the atelier with 「← 乐园」
+4. Every page is designed for the child to open and use directly. Teacher / parent guides are optional support; only steps marked in the safety notes need an adult's help
 
 ## 📖 How to Use
 
@@ -354,7 +355,7 @@ Future additions will include:
 
 ## 💝 About
 
-This project was created for Peanut's coding education, teaching basic programming concepts through playful and engaging exercises.
+This project was created for Peanut, a ten-year-old girl, to learn programming through playful and engaging exercises.
 
 ## 📄 License
 
