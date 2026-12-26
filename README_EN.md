@@ -106,6 +106,7 @@ It is not a syntax lesson; it is a playful entry point to 3D graphics that a chi
 - The eighth lesson, and a fashion studio made for a ten-year-old girl: about 60 minutes, also suited to ages 8–12; the child can start on her own, and the default model is a long-haired girl in a berry floral dress
 - Two dressing modes: a dress (A-line, column, tutu) or a top + bottom (T-shirt, shirt, hoodie + skirt, trousers, shorts); layer a jacket, coat or raincoat on top
 - Real shape changes: garment length, fit, hem and leg width, necklines and sleeves — not just recolouring; girls can design trousers, jackets and raincoats too
+- All necklines sit high at the base of the neck, so shoulders, collarbones and the upper chest stay covered; outerwear closes to a high neck and wraps the inner upper body, leaving only the neck visible
 - Fabric: 15 main colours, 10 accent colours, 9 patterns and 5 textures, all clipped to each pattern piece
 - Details and accessories: pockets, belts, bows, ruffles, pleats, hoods, buttons / zips and turned-up cuffs; Mary Janes, sneakers or boots, plus hats, bags and hair accessories
 - Four skin tones, four hairstyles (long, twin tails, bun, bob) and six hair colours

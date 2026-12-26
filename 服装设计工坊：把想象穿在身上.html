@@ -906,6 +906,7 @@ a{color:inherit}
       <li>单次自主体验，建议约 60 分钟，可按她自己的节奏延长或压缩，不卡点；老师或家长想参与时，可以按下面的节奏。</li>
       <li>默认小模特是长直发女孩，默认作品是一条莓果色的小花连衣裙；孩子可以自由改。</li>
       <li>女孩也可以设计上衣、长裤、夹克和雨衣：裙子、裤装、功能装都有完整的版型、布料和细节。</li>
+      <li>所有领口都收在颈根，肩部、锁骨和上胸不露；穿外套时外套会高领闭合，包住内搭上身，只露脖子。</li>
       <li>页面自带引导，打开即可开始，不需要提前准备素材、底稿或账号。</li>
     </ul>
 
@@ -1829,15 +1830,16 @@ function torsoRightPoints(fit, hemY) {
   return pts;
 }
 
+// 所有领口都收在颈根：肩线沿身体曲线往上，肩头、锁骨和上胸由衣身盖住。
 function necklineCommands(style) {
-  if (style === 'v') return 'L210 226 L228 198 ';
-  if (style === 'square') return 'L200 214 L220 214 L228 198 ';
-  if (style === 'heart') return 'C196 198 199 211 203 214 C204 223 209 224 210 216 C211 224 216 223 217 214 C221 211 224 198 228 198 ';
-  return 'C197 219 223 219 228 198 ';
+  if (style === 'v') return 'L210 192 L222 186 ';
+  if (style === 'square') return 'L202 188 L202 192 L218 192 L218 188 L222 186 ';
+  if (style === 'heart') return 'C199 188 200 190 204 191 C205 194 208 194 210 191 C212 194 215 194 216 191 C220 190 221 188 222 186 ';
+  return 'C201 191 219 191 222 186 ';
 }
 
 function necklineTop(style) {
-  return 'M162 207 L192 198 ' + necklineCommands(style) + 'L258 207 ';
+  return 'M162 207 C172 191 184 187 198 186 ' + necklineCommands(style) + 'C236 187 248 191 258 207 ';
 }
 
 function pathWithTop(top, rightPoints) {
@@ -1928,10 +1930,6 @@ function pantsHalfPath(g, hemY, geo) {
 function outerHalfAt(y, fit) {
   const baseY = Math.min(y, 378);
   return torsoHalf(baseY, fit) + Math.max(0, y - 378) * 0.04;
-}
-
-function outerGapHalf(y, fit) {
-  return 5.5 + fit * 0.025 + Math.max(0, y - 200) * 0.05;
 }
 
 /* ======================= 人体、发型与鞋 ======================= */
@@ -2072,18 +2070,6 @@ function beltDetail(cx, y, halfW, fill) {
     '<rect x="' + f(cx - 3.5) + '" y="' + f(y - 4.5) + '" width="7" height="10" rx="2" fill="' + fill + '"/></g>';
 }
 
-function outerBeltDetail(g, fill) {
-  const o = outerHalfAt(322, g.fit) + 2;
-  const gp = outerGapHalf(322, g.fit) + 1;
-  const y = 316;
-  const left = '<rect x="' + f(210 - o) + '" y="' + y + '" width="' + f(o - gp) + '" height="14" rx="4" fill="' + fill + '" ' + LINE + '/>';
-  let s = mirrorPair(left);
-  const bx = 210 + gp - 4;
-  s += '<rect x="' + f(bx) + '" y="' + (y - 1) + '" width="14" height="16" rx="4" fill="' + shade(fill, -.2) + '" stroke="' + shade(fill, -.55) + '" stroke-width="1.2"/>';
-  s += '<rect x="' + f(bx + 3.5) + '" y="' + (y + 2.5) + '" width="7" height="9" rx="2" fill="' + fill + '"/>';
-  return s;
-}
-
 function ruffleRow(x1, x2, y, fill) {
   if (x2 - x1 < 24) return '';
   let s = '<g fill="' + fill + '" ' + LINE_THIN + '>';
@@ -2140,12 +2126,8 @@ function shoulderCoverInfo(design) {
   return { body: bodyPath(g.neckline, g.fit, hemY), fill: 'upper' };
 }
 
-function lapelShape(fill) {
-  return '<path d="M192 198 L174 204 L184 222 L200 242 L210 232 L202 208 Z" fill="' + fill + '" ' + LINE + '/>';
-}
-
 function collarShape(fill) {
-  return '<path d="M191 197 L179 200 L186 214 L200 223 L207 214 L198 203 Z" fill="' + fill + '" ' + LINE + '/>';
+  return '<path d="M191 190 L179 193 L186 207 L200 216 L207 207 L198 196 Z" fill="' + fill + '" ' + LINE + '/>';
 }
 
 function hoodBackMarkup(g, fill) {
@@ -2195,7 +2177,7 @@ function upperMarkup(g, fill, hideSleeves) {
       s += buttonDot(210, y, 3.2, g.accent);
     }
   } else if (g.type === 'hoodie') {
-    s += drawstrings(198, 222, 208, g.accent, 30);
+    s += drawstrings(198, 222, 194, g.accent, 30);
   }
 
   if (g.details.pocket) {
@@ -2268,28 +2250,18 @@ function pantsMarkup(g, fill) {
 
 function outerMarkup(g, fill) {
   const hemY = lengthY('outer', g.type, g.length);
-  const gapTopY = 202;
-  const inner = [[210 - outerGapHalf(gapTopY, g.fit), gapTopY]];
-  [245, 322, 378].forEach((y) => {
-    if (hemY > y + 4) inner.push([210 - outerGapHalf(y, g.fit), y]);
-  });
-  inner.push([210 - outerGapHalf(hemY, g.fit), hemY]);
+  // 外套高领闭合，前襟不再开口；内搭上身只从脖子处露出。
+  const top = 'M162 207 C172 190 184 186 198 183 C201 187 219 187 222 183 C236 186 248 190 258 207 ';
   const rightOuter = [[258, 207], [210 + outerHalfAt(245, g.fit), 245]];
   if (hemY > 328) rightOuter.push([210 + outerHalfAt(322, g.fit), 322]);
   if (hemY > 384) rightOuter.push([210 + outerHalfAt(378, g.fit), 378]);
   if (hemY > 455) rightOuter.push([210 + outerHalfAt((378 + hemY) / 2, g.fit), (378 + hemY) / 2]);
   rightOuter.push([210 + outerHalfAt(hemY, g.fit), hemY]);
-  const outerLeftRev = rightOuter.slice().reverse().map(([x, y]) => [420 - x, y]);
-  const leftOuterHem = 210 - outerHalfAt(hemY, g.fit);
-  let panel = 'M162 207 L192 198 L' + f(210 - outerGapHalf(gapTopY, g.fit)) + ' ' + gapTopY + ' ';
-  panel += smoothChain(inner) + ' L' + f(leftOuterHem) + ' ' + f(hemY) + ' ' + smoothChain(outerLeftRev) + ' Z';
-  let s = mirrorPair('<path d="' + panel + '" fill="' + fill + '" ' + LINE + '/>');
+  let s = '<path d="' + pathWithTop(top, rightOuter) + '" fill="' + fill + '" ' + LINE + '/>';
   s += sleeveMarkup('long', fill, g.accent);
 
   if (g.details.hood) {
-    s += drawstrings(198, 222, 208, g.accent, 32);
-  } else {
-    s += mirrorPair(lapelShape(fill));
+    s += drawstrings(198, 222, 190, g.accent, 32);
   }
 
   if (g.details.pocket) {
@@ -2299,19 +2271,20 @@ function outerMarkup(g, fill) {
       s += mirrorPair(patchPocket(210 - o + 20, py, 26, 28, g.accent));
     }
   }
-  if (g.details.belt) s += outerBeltDetail(g, g.accent);
+  if (g.details.belt) s += beltDetail(210, 322, outerHalfAt(322, g.fit) + 2, g.accent);
 
   if (g.details.buttons) {
+    s += '<path d="M210 190 V' + f(hemY - 8) + '" fill="none" stroke="' + shade(g.color, -.32) + '" stroke-width="1.1" opacity=".55"/>';
     for (let y = 250; y < hemY - 20; y += 41) {
-      s += buttonDot(210 + outerGapHalf(y, g.fit) + 9, y, 3.4, g.accent);
+      s += buttonDot(210, y, 3.4, g.accent);
     }
   } else {
     let zip = 'M';
     const zy = [];
-    for (let y = 214; y < hemY - 8; y += 28) zy.push(y);
-    zip += f(210 + outerGapHalf(zy[0], g.fit) + 3.5) + ' ' + zy[0];
+    for (let y = 194; y < hemY - 8; y += 28) zy.push(y);
+    zip += '210 ' + zy[0];
     zy.slice(1).forEach((y) => {
-      zip += ' L' + f(210 + outerGapHalf(y, g.fit) + 3.5) + ' ' + y;
+      zip += ' L210 ' + y;
     });
     s += '<path d="' + zip + '" fill="none" stroke="' + shade(g.color, -.35) + '" stroke-width="1.25" stroke-dasharray="2 3" opacity=".8"/>';
   }
@@ -2805,7 +2778,7 @@ function garmentPanel(slot, g) {
   if (isOuter && !g) {
     return '<div class="panel-section">' + sectionHead('01', '版型', '还没加外套') +
       typeChipRow(slot, null) +
-      '<div class="empty-outer"><p>外套是可选的叠穿。点上面的夹克、大衣或雨衣，让小模特暖一点、精神一点；不穿也完全没问题。</p></div></div>';
+      '<div class="empty-outer"><p>外套是可选的叠穿。点上面的夹克、大衣或雨衣，让小模特暖一点、精神一点；穿上后它会扣好或拉上拉链，盖住肩膀和内搭前襟，只露脖子。不穿也完全没问题。</p></div></div>';
   }
   const def = TYPES[slot][g.type];
   let s = '<div class="panel-section">';
@@ -2837,7 +2810,7 @@ function garmentPanel(slot, g) {
     s += '<p class="panel-tip tight">腰带和蝴蝶结如果被上衣盖住了，把上衣改短一点就能看见啦。</p>';
   }
   if (slot === 'outer') {
-    s += '<p class="panel-tip tight">“纽扣”不勾选时，前面会变成拉链；兜帽也可以去掉。</p>';
+    s += '<p class="panel-tip tight">外套会扣好或拉上拉链，盖住肩膀和内搭前襟，只露脖子。“纽扣”不勾选时，前面会变成拉链；兜帽也可以去掉。</p>';
   }
   return s;
 }
