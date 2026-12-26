@@ -1,12 +1,12 @@
 # Peanut's Coding Lesson 🎓
 
-A coding-learning project for children: **seven lessons** — programming, typing, physics, history on the map, a 3D art toy, a 3D anatomy lesson and an SVG creative lab — plus **the Cabinet**, a growing collection of small things to play with by hand: a zoetrope, a frosted window, a pin screen, a pottery wheel, a marbling tray, a koi pond, a murmuration, a bamboo whirligig and a glass workshop.
+A coding-learning project for children: **eight lessons** — programming, typing, physics, history on the map, a 3D art toy, a 3D anatomy lesson, an SVG creative lab and a fashion atelier — plus **the Cabinet**, a growing collection of small things to play with by hand: a zoetrope, a frosted window, a pin screen, a pottery wheel, a marbling tray, a koi pond, a murmuration, a bamboo whirligig and a glass workshop.
 
 **Open it online: <https://peanut-rice.github.io/Peanut-Coding-Lesson/>** — nothing to install. For offline use, download the repo and open `index.html`.
 
 [中文版](README.md)
 
-## 📚 Seven Lessons
+## 📚 Eight Lessons
 
 A set of child-friendly coding learning projects.
 
@@ -97,6 +97,24 @@ It is not a syntax lesson; it is a playful entry point to 3D graphics, best used
 - Includes a printable "For teachers / parents" guide: pacing, facilitation tips, saving and copyright notes
 - Same offline single-file rules as the repository: no external resources, works in phone portrait
 - Licensing note: Shinobu Kocho is a character from *Demon Slayer*; rights belong to the original author and rights holders. This is unofficial fan art, not affiliated with the original author or rights holders; every shape is an original SVG drawing, with no official images, screenshots or assets
+
+### 8. 👗 Fashion Atelier · Imagine It, Wear It
+**File:** `服装设计工坊：把想象穿在身上.html`
+
+![Fashion Atelier](assets/fashion-lesson-preview.webp)
+
+- The eighth lesson, and a fashion studio made for a girl: about 60 minutes, ages 8–12; the default model is a long-haired girl and the default outfit is a berry floral dress
+- Two dressing modes: a dress (A-line, column, tutu) or a top + bottom (T-shirt, shirt, hoodie + skirt, trousers, shorts); layer a jacket, coat or raincoat on top
+- Real shape changes: garment length, fit, hem and leg width, necklines and sleeves — not just recolouring; girls can design trousers, jackets and raincoats too
+- Fabric: 15 main colours, 10 accent colours, 9 patterns and 5 textures, all clipped to each pattern piece
+- Details and accessories: pockets, belts, bows, ruffles, pleats, hoods, buttons / zips and turned-up cuffs; Mary Janes, sneakers or boots, plus hats, bags and hair accessories
+- Four skin tones, four hairstyles (long, twin tails, bun, bob) and six hair colours
+- Inspiration cards: spring outing, rainy day, stage, sports day and free design; each changes the stage backdrop and gives a small prompt
+- **Runway show**: the "little fashion show" brings the look title and backdrop onstage; **Closet**: save multiple looks locally, then reopen, copy or delete them
+- **Look card**: write a title, a young designer and a design note; export PNG / SVG, or print / save as PDF (portrait A4)
+- Built-in "How to play" and "For teachers / parents" guides; the latter includes a 60-minute flow, prompts, differentiation, saving and boundary notes, and is printable
+- Single-file, fully offline, portrait-phone friendly, supports reduced motion; all artwork is original inline SVG with no external images, fonts or scripts
+- "Pattern" here means a design sketch, not a 1:1 cutting pattern for sewing
 
 ## 🎪 The Cabinet · A Cabinet of Little Toys
 
@@ -230,7 +248,7 @@ The original repositories do not include licence files; this note is a credit an
 ## 🚀 Quick Start
 
 1. Clone or download this repository
-2. Open `index.html` — the **seven lessons** are listed there
+2. Open `index.html` — the **eight lessons** are listed there
 3. To play, keep going past the lessons — the **Cabinet** door is at the bottom of the page; inside, every toy links back with 「← 奇趣阁」, and the Cabinet links back to the atelier with 「← 乐园」
 
 ## 📖 How to Use
@@ -284,6 +302,13 @@ The original repositories do not include licence files; this note is a credit an
 - Open "SVG 小课堂" in the top bar for interactive shape ↔ code examples; with a part selected, click "看看它背后的写法" and click a code line or a shape to highlight the other
 - The top-right "给老师 / 家长" button opens the printable guide
 
+### Fashion Atelier
+- Open `服装设计工坊：把想象穿在身上.html`; the model starts in a berry floral dress
+- Choose "连衣裙" or "上衣 + 下装" on the design desk, then change the shape, fabric and details; add outerwear, shoes, hats and bags
+- Pick an inspiration card and change the model, then click "走秀" for the little fashion show; "作品卡" lets you add a title and design note
+- Click "收进衣橱" to save; saved looks can be reopened, copied or deleted, and everything stays on this device
+- The top-right "给老师 / 家长" button opens the printable guide
+
 ### The Cabinet (a growing cabinet: zoetrope / frost window / pin screen / wheel / marbling / koi / murmuration / bamboo whirligig / glass workshop)
 - Enter from the Cabinet door at the bottom of the home page, after the lessons (`奇趣阁：N件小玩具.html`); 「← 奇趣阁」 at the top-left of each toy goes back to the Cabinet
 - **Frost window**: press and hold to breathe, write in the fog; tap the thermometer on the left stile to change the weather; 「快进 / 留住 / 重新结霜」 sit on the sill
@@ -309,6 +334,7 @@ The original repositories do not include licence files; this note is a credit an
 - 🔄 Gradual learning curve
 - 🖐️ Hand-first toys: a growing cabinet of things with no score that hold a child by feel and by "one more time"
 - 🔬 Every toy answers one "why": why frost grows, why pins spring back, why clay slumps, why ink floats, why a fish follows your finger, why birds become one cloth, why glass softens in the heat
+- 👗 Fashion design: shape, fabric, details and accessories through to a runway show and a printable look card
 
 ## 📝 Planned Features
 
