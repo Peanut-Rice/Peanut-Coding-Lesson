@@ -555,8 +555,12 @@ a{color:inherit}
   transition:transform .3s,box-shadow .3s,border-color .3s;
 }
 .closet-item:hover{transform:translateY(-2px);border-color:var(--line-2);box-shadow:var(--shadow)}
-.closet-thumb{aspect-ratio:560/640;background:#f7eadb;border-bottom:1px solid var(--line);overflow:hidden}
-.closet-thumb svg{display:block;width:100%;height:100%}
+.closet-thumb{
+  display:block;width:100%;aspect-ratio:560/640;padding:0;border:0;border-bottom:1px solid var(--line);
+  background:#f7eadb;overflow:hidden;cursor:zoom-in;-webkit-appearance:none;appearance:none;
+}
+.closet-thumb svg{display:block;width:100%;height:100%;transition:transform .35s ease}
+.closet-thumb:hover svg{transform:scale(1.035)}
 .closet-info{padding:10px 11px 12px;display:flex;flex-direction:column;gap:2px;min-width:0}
 .closet-title{font-family:var(--serif);font-weight:600;font-size:14px;line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .closet-meta{font-size:10.5px;color:var(--muted);line-height:1.5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -577,6 +581,19 @@ a{color:inherit}
 .closet-empty b{font-family:var(--serif);font-size:18px;font-weight:600;color:var(--ink)}
 .closet-empty p{font-size:12.5px;color:var(--muted);line-height:1.7}
 .closet-note{margin-top:14px;font-size:11.5px;color:var(--muted);line-height:1.7}
+
+/* 衣橱放大看 */
+.look-zoom-modal{z-index:130}
+.look-zoom-card{width:min(720px,100%)}
+.look-zoom-card .kicker{text-align:center;padding:0 clamp(18px,5vw,40px)}
+.look-zoom-card h2{text-align:center;padding:0 clamp(18px,5vw,40px);margin-bottom:16px}
+.look-zoom-art{
+  border:1px solid var(--line);border-radius:18px;overflow:hidden;background:#f7eadb;
+  max-width:560px;margin:0 auto;box-shadow:0 18px 34px -26px rgba(48,38,47,.45);
+}
+.look-zoom-art svg{display:block;width:100%;height:auto}
+.look-zoom-meta{text-align:center;margin:12px 0 0;font-size:12px;line-height:1.7;color:var(--muted)}
+.look-zoom-actions{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin-top:14px}
 
 /* 发布会 */
 .runway-modal{
@@ -862,7 +879,7 @@ a{color:inherit}
       <div class="step"><span class="step-num">2</span><div><b>调版型</b><span>改衣长、裙长、宽松度、裙摆，选领口和袖子。只是换一个版型，小模特身上的轮廓就会变。</span></div></div>
       <div class="step"><span class="step-num">3</span><div><b>配布料，加细节</b><span>主色、配色、花纹和质感都能换；再加上口袋、腰带、蝴蝶结、荷叶边。同一条裙子，换块布就像换了一种性格。</span></div></div>
       <div class="step"><span class="step-num">4</span><div><b>配饰和灵感</b><span>挑鞋、帽子、包和发饰，也可以换小模特的发型、发色和肤色。点一张灵感卡，舞台会换一个气氛。</span></div></div>
-      <div class="step"><span class="step-num">5</span><div><b>走秀，带回家</b><span>点「走秀」去小小发布会；点「作品卡」写名字和设计想法，收进衣橱，存成 PNG、SVG，或者打印出来。</span></div></div>
+      <div class="step"><span class="step-num">5</span><div><b>走秀，带回家</b><span>点「走秀」去小小发布会；点「作品卡」写名字和设计想法，收进衣橱，存成 PNG、SVG，或者打印出来。衣橱里的图片点一下可以放大看。</span></div></div>
     </div>
     <p class="guide-note">没有分数，也没有标准答案。设计不是把衣服做得越复杂越好，而是想清楚：<b>给谁穿、去哪里穿、为什么这样穿。</b></p>
     <div class="chip-list">
@@ -928,7 +945,8 @@ a{color:inherit}
       <li>“走秀”会打开小小发布会，模型、作品名和舞台气氛一起出现。</li>
       <li>“作品卡”可填写作品名、小作者名和设计说明，并生成带配色与衣服清单的竖版卡片。</li>
       <li>作品卡可以导出 PNG、SVG，或打印 / 存为 PDF。</li>
-      <li>“收进衣橱”会把作品保存在这台设备的浏览器里；刷新、关掉再打开还在。换设备不会同步。</li>
+      <li>“收进衣橱”会把作品保存在这台设备的浏览器里；衣橱不设件数上限，刷新、关掉再打开还在。换设备不会同步。</li>
+      <li>衣橱里的图片可以点击放大看；在放大层里可以直接“继续改”。</li>
       <li>文件名会带上小作者名和作品名；所有保存都在本机完成，不上传。</li>
     </ul>
 
@@ -962,7 +980,22 @@ a{color:inherit}
       </div>
     </div>
     <div class="closet-grid" id="closetGrid"></div>
-    <p class="closet-note">作品只保存在这台设备的浏览器里，不上传。点“继续改”可以带走一件接着设计；“复制”会多留一份。</p>
+    <p class="closet-note">衣橱不设件数上限，作品只保存在这台设备的浏览器里，不上传。点图片可以放大看；点“继续改”可以带走一件接着设计；“复制”会多留一份。</p>
+  </div>
+</div>
+
+<!-- 衣橱放大看 -->
+<div class="modal look-zoom-modal" id="lookZoomModal" hidden>
+  <div class="modal-card look-zoom-card" role="dialog" aria-modal="true" aria-labelledby="lookZoomTitle">
+    <button class="modal-close" type="button" data-close aria-label="关闭放大图">×</button>
+    <p class="kicker">Closer look</p>
+    <h2 id="lookZoomTitle">放大看看</h2>
+    <div class="look-zoom-art" id="lookZoomArt"></div>
+    <p class="look-zoom-meta" id="lookZoomMeta"></p>
+    <div class="look-zoom-actions">
+      <button class="btn primary small" type="button" id="lookZoomOpen">继续改</button>
+      <button class="btn small" type="button" data-close>回到衣橱</button>
+    </div>
   </div>
 </div>
 
@@ -1031,7 +1064,6 @@ a{color:inherit}
 
 /* ======================= 基础工具 ======================= */
 const STORE_KEY = 'fashion-atelier-v1';
-const MAX_GALLERY = 24;
 const $ = (id) => document.getElementById(id);
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const lerp = (a, b, t) => a + (b - a) * t;
@@ -1455,7 +1487,6 @@ function loadStore() {
     const data = JSON.parse(raw);
     if (!data || typeof data !== 'object') return fallback;
     const gallery = (Array.isArray(data.gallery) ? data.gallery : [])
-      .slice(0, MAX_GALLERY)
       .map(normalizeDesign)
       .filter(Boolean);
     const draft = data.draft ? normalizeDesign(data.draft) : defaultDesign();
@@ -2150,13 +2181,13 @@ function pleatMarkup(waistHalf, hemHalf, y0, y1, color) {
   return s.join('');
 }
 
-function upperMarkup(g, fill) {
+function upperMarkup(g, fill, hideSleeves) {
   const def = TYPES.upper[g.type];
   const hemY = lengthY('upper', g.type, g.length);
   const halfHem = torsoHalf(hemY, g.fit);
   let s = '<path d="' + bodyPath(g.neckline, g.fit, hemY) + '" fill="' + fill + '" ' + LINE + '/>';
   const sleeve = g.type === 'hoodie' ? 'long' : g.sleeve;
-  s += sleeveMarkup(sleeve, fill, g.accent);
+  if (!hideSleeves) s += sleeveMarkup(sleeve, fill, g.accent);
 
   if (g.type === 'shirt') {
     s += mirrorPair(collarShape(g.accent));
@@ -2179,11 +2210,11 @@ function upperMarkup(g, fill) {
   return s;
 }
 
-function dressMarkup(g, fill) {
+function dressMarkup(g, fill, hideSleeves) {
   const hemY = lengthY('dress', g.type, g.length);
   const side = dressRightPoints(g, hemY);
   let s = '<path d="' + pathWithTop(necklineTop(g.neckline), side.pts) + '" fill="' + fill + '" ' + LINE + '/>';
-  s += sleeveMarkup(g.sleeve, fill, g.accent);
+  if (!hideSleeves) s += sleeveMarkup(g.sleeve, fill, g.accent);
   s += '<path d="M' + f(210 - side.waistHalf) + ' 322 Q210 325 ' + f(210 + side.waistHalf) + ' 322" fill="none" stroke="' + shade(g.color, -.3) + '" stroke-width="1.1" opacity=".35"/>';
 
   if (g.details.pleat) s += pleatMarkup(side.waistHalf, side.hemHalf, 330, hemY - 8, g.color);
@@ -2394,7 +2425,7 @@ function buildLookInner(design, uid) {
   parts.push(hairBackMarkup(design.model));
   if (design.slots.outer && design.slots.outer.details.hood) {
     parts.push(hoodBackMarkup(design.slots.outer, fills.outer));
-  } else if (design.mode === 'separates' && design.slots.upper.type === 'hoodie') {
+  } else if (!design.slots.outer && design.mode === 'separates' && design.slots.upper.type === 'hoodie') {
     parts.push(hoodBackMarkup(design.slots.upper, fills.upper));
   }
   parts.push(legsMarkup(design.model));
@@ -2402,13 +2433,13 @@ function buildLookInner(design, uid) {
   parts.push(neckMarkup(design.model));
 
   if (design.mode === 'dress') {
-    parts.push(dressMarkup(design.slots.dress, fills.dress));
+    parts.push(dressMarkup(design.slots.dress, fills.dress, !!design.slots.outer));
   } else {
     const low = design.slots.lower;
     const lowerMarkup = low.type === 'skirt' ? skirtMarkup(low, fills.lower) : pantsMarkup(low, fills.lower);
     parts.push(lowerMarkup.body);
     parts.push(lowerMarkup.overlay);
-    parts.push(upperMarkup(design.slots.upper, fills.upper));
+    parts.push(upperMarkup(design.slots.upper, fills.upper, !!design.slots.outer));
   }
   parts.push(shoesMarkup(design));
   if (design.slots.outer) parts.push(outerMarkup(design.slots.outer, fills.outer));
@@ -3347,10 +3378,6 @@ function saveToGallery(opts) {
     updateSaveUI();
     return true;
   }
-  if (!existing && store.gallery.length >= MAX_GALLERY) {
-    toast('衣橱已经放满 ' + MAX_GALLERY + ' 件啦，先拿出几件吧');
-    return false;
-  }
   const now = Date.now();
   const copy = clone(store.draft);
   copy.updatedAt = now;
@@ -3392,7 +3419,7 @@ function renderCloset() {
       buildLookInner(item, 'gallery-' + i) + '</svg>';
     const summary = lookPieces(item).slice(0, 2).map(function(p){ return p.label; }).join(' + ');
     return '<div class="closet-item" data-id="' + esc(item.id) + '">' +
-      '<div class="closet-thumb">' + svg + '</div>' +
+      '<button class="closet-thumb" type="button" data-action="zoom" aria-label="放大看《' + esc(designTitle(item)) + '》" title="点击放大看">' + svg + '</button>' +
       '<div class="closet-info">' +
       '<span class="closet-title" title="' + esc(designTitle(item)) + '">' + esc(designTitle(item)) + '</span>' +
       '<span class="closet-meta">' + esc(designAuthor(item)) + ' · ' + esc(summary) + '</span>' +
@@ -3407,6 +3434,19 @@ function renderCloset() {
 function openCloset() {
   renderCloset();
   openModal('closetModal', 'newDesignBtn');
+}
+
+function openLookZoom(id) {
+  const item = findGallery(id);
+  if (!item) return;
+  const title = designTitle(item);
+  const pieces = lookPieces(item).slice(0, 4).map(function(p){ return p.label; }).join(' · ');
+  $('lookZoomArt').innerHTML = '<svg class="look-svg" viewBox="0 0 560 640" role="img" aria-label="' + esc(title) + '">' +
+    buildLookInner(item, 'zoom-' + item.id) + '</svg>';
+  $('lookZoomTitle').textContent = title;
+  $('lookZoomMeta').textContent = designAuthor(item) + (pieces ? ' · ' + pieces : '');
+  $('lookZoomOpen').dataset.id = item.id;
+  openModal('lookZoomModal');
 }
 
 function openGalleryItem(id) {
@@ -3442,10 +3482,6 @@ function newDesign() {
 function copyGalleryItem(id) {
   const item = findGallery(id);
   if (!item) return;
-  if (store.gallery.length >= MAX_GALLERY) {
-    toast('衣橱已经放满 ' + MAX_GALLERY + ' 件啦，先拿出几件吧');
-    return;
-  }
   const copy = clone(item);
   copy.id = newId();
   copy.updatedAt = Date.now();
@@ -3454,7 +3490,7 @@ function copyGalleryItem(id) {
   persistNow();
   renderCloset();
   updateSaveUI();
-  toast('复制好啦，衣橱里现在有两件啦');
+  toast('复制好啦，衣橱里多了一件');
 }
 
 function deleteGalleryItem(id) {
@@ -3480,9 +3516,15 @@ function bindClosetEvents() {
       if (actionBtn.dataset.action === 'open') openGalleryItem(id);
       else if (actionBtn.dataset.action === 'copy') copyGalleryItem(id);
       else if (actionBtn.dataset.action === 'delete') deleteGalleryItem(id);
+      else if (actionBtn.dataset.action === 'zoom') openLookZoom(id);
     });
   }
   if ($('newDesignBtn')) $('newDesignBtn').addEventListener('click', newDesign);
+  if ($('lookZoomOpen')) $('lookZoomOpen').addEventListener('click', function(){
+    const id = this.dataset.id;
+    closeModal('lookZoomModal');
+    if (id) openGalleryItem(id);
+  });
 }
 
 /* ======================= 作品卡弹层 ======================= */

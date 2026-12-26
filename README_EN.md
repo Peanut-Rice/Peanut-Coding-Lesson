@@ -110,7 +110,7 @@ It is not a syntax lesson; it is a playful entry point to 3D graphics that a chi
 - Details and accessories: pockets, belts, bows, ruffles, pleats, hoods, buttons / zips and turned-up cuffs; Mary Janes, sneakers or boots, plus hats, bags and hair accessories
 - Four skin tones, four hairstyles (long, twin tails, bun, bob) and six hair colours
 - Inspiration cards: spring outing, rainy day, stage, sports day and free design; each changes the stage backdrop and gives a small prompt
-- **Runway show**: the "little fashion show" brings the look title and backdrop onstage; **Closet**: save multiple looks locally, then reopen, copy or delete them
+- **Runway show**: the "little fashion show" brings the look title and backdrop onstage; **Closet**: save looks locally with no item limit, click a thumbnail to enlarge it, then reopen, copy or delete them
 - **Look card**: write a title, a young designer and a design note; export PNG / SVG, or print / save as PDF (portrait A4)
 - Built-in "How to play" and an optional "For teachers / parents" guide; the latter includes a 60-minute flow, prompts, differentiation, saving and boundary notes, and is printable. The main flow needs no adult to start
 - Single-file, fully offline, portrait-phone friendly, supports reduced motion; all artwork is original inline SVG with no external images, fonts or scripts
@@ -307,7 +307,7 @@ The original repositories do not include licence files; this note is a credit an
 - Open `服装设计工坊：把想象穿在身上.html`; the model starts in a berry floral dress
 - Choose "连衣裙" or "上衣 + 下装" on the design desk, then change the shape, fabric and details; add outerwear, shoes, hats and bags
 - Pick an inspiration card and change the model, then click "走秀" for the little fashion show; "作品卡" lets you add a title and design note
-- Click "收进衣橱" to save; saved looks can be reopened, copied or deleted, and everything stays on this device
+- Click "收进衣橱" to save; the closet has no item limit, click a thumbnail to enlarge it, and saved looks can be reopened, copied or deleted. Everything stays on this device
 - The top-right "给老师 / 家长" button opens the printable guide
 
 ### The Cabinet (a growing cabinet: zoetrope / frost window / pin screen / wheel / marbling / koi / murmuration / bamboo whirligig / glass workshop)
