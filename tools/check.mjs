@@ -10,6 +10,9 @@
  * 3. 文件体积别失控。
  *
  * 只需要 Node 18+，不需要安装任何依赖。
+ *
+ * 这里只检查能自动化的技术底线。内容、入口、版权和交付的共同约束见
+ * 根目录的 CONTENT_GUIDELINES.md。
  */
 import { readdirSync, readFileSync, existsSync, statSync } from 'node:fs';
 import { join, dirname, resolve } from 'node:path';

@@ -366,6 +366,8 @@ The Labubu 3D page embeds Three.js (MIT) and the Cormorant Garamond / Jost typef
 
 Contributions and suggestions are welcome!
 
+Adding a lesson, page, or Cabinet toy? Read the [content guidelines](CONTENT_GUIDELINES.md) (Chinese) and the [contributing guide](CONTRIBUTING.md) first.
+
 ---
 
 **Let's start learning!** 🎉

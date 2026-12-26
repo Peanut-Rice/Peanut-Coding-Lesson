@@ -368,6 +368,8 @@ MIT License - 可随意使用和修改
 
 欢迎提交建议和改进意见！
 
+准备新增课程、页面或奇趣阁玩具？先读[内容制作规范](CONTENT_GUIDELINES.md)，再按[贡献指南](CONTRIBUTING.md)提交。
+
 ---
 
 **开始学习吧！** 🎉
