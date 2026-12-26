@@ -2089,6 +2089,26 @@ function sleeveMarkup(sleeve, fill, accent) {
   return mirrorPair(m);
 }
 
+// 无袖款也要让裙身/衣身盖住肩顶；只裁出两侧肩片，保住领口细节。
+const SLEEVELESS_SHOULDER_CLIP = 'M140 0 H190 V 218 C182 228 171 234 160 232 L140 212 Z';
+
+function shoulderCoverInfo(design) {
+  if (design.slots.outer) return null;
+  if (design.mode === 'dress') {
+    const g = design.slots.dress;
+    if (g.sleeve !== 'none') return null;
+    const hemY = lengthY('dress', g.type, g.length);
+    return {
+      body: pathWithTop(necklineTop(g.neckline), dressRightPoints(g, hemY).pts),
+      fill: 'dress'
+    };
+  }
+  const g = design.slots.upper;
+  if (!g || g.sleeve !== 'none') return null;
+  const hemY = lengthY('upper', g.type, g.length);
+  return { body: bodyPath(g.neckline, g.fit, hemY), fill: 'upper' };
+}
+
 function lapelShape(fill) {
   return '<path d="M192 198 L174 204 L184 222 L200 242 L210 232 L202 208 Z" fill="' + fill + '" ' + LINE + '/>';
 }
@@ -2359,6 +2379,15 @@ function buildLookInner(design, uid) {
   }
   if (design.slots.outer) addFill('outer', design.slots.outer);
 
+  const shoulder = shoulderCoverInfo(design);
+  const shoulderClipId = shoulder ? uid + '-shoulders' : null;
+  if (shoulder) {
+    defs.push('<clipPath id="' + shoulderClipId + '">' +
+      '<path d="' + SLEEVELESS_SHOULDER_CLIP + '"/>' +
+      '<path d="' + SLEEVELESS_SHOULDER_CLIP + '" transform="translate(420 0) scale(-1 1)"/>' +
+      '</clipPath>');
+  }
+
   const parts = [];
   parts.push(bg.markup);
   parts.push('<g class="look-model" transform="translate(70 0)"><g class="model-shell">');
@@ -2384,6 +2413,10 @@ function buildLookInner(design, uid) {
   parts.push(shoesMarkup(design));
   if (design.slots.outer) parts.push(outerMarkup(design.slots.outer, fills.outer));
   parts.push(armsMarkup(design.model));
+  if (shoulder) {
+    parts.push('<path d="' + shoulder.body + '" fill="' + fills[shoulder.fill] + '" ' + LINE +
+      ' clip-path="url(#' + shoulderClipId + ')"/>');
+  }
   if (design.slots.outer) {
     parts.push(sleeveMarkup('long', fills.outer, design.slots.outer.accent));
   } else if (design.mode === 'dress') {
